@@ -3,7 +3,7 @@
   "info": {
     "title": "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统 API",
     "description": "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统后端服务（核心 B 第 1 周全栈底座）。严格对齐 contracts/mysql_schema.sql（10 张表）与 contracts/3C业务指标口径.md。",
-    "version": "1.2.0-phase2"
+    "version": "1.3.0-phase3"
   },
   "paths": {
     "/api/v1/dashboard/overview": {
@@ -1144,6 +1144,204 @@
         }
       }
     },
+    "/api/v1/ml/status": {
+      "get": {
+        "tags": [
+          "Phase 3: ML 模型推理与重训"
+        ],
+        "summary": "获取 ABSA ONNX 与时序预测模型产物及实验指标状态",
+        "operationId": "read_ml_status_api_v1_ml_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ml/analyze-review": {
+      "post": {
+        "tags": [
+          "Phase 3: ML 模型推理与重训"
+        ],
+        "summary": "使用 ONNX 毫秒级分析单条英文 3C 评论缺陷与情感",
+        "operationId": "post_analyze_review_api_v1_ml_analyze_review_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewAnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewAnalyzeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ml/retrain-forecast": {
+      "post": {
+        "tags": [
+          "Phase 3: ML 模型推理与重训"
+        ],
+        "summary": "触发基于 BYOD seller_join 真实销量的轻量 GRU+Attention 重训",
+        "operationId": "post_retrain_forecast_api_v1_ml_retrain_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ForecastRetrainRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastRetrainResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/seller-csv/template": {
+      "get": {
+        "tags": [
+          "Phase 3: BYOD 卖家经营数据导入"
+        ],
+        "summary": "下载 BYOD 标准卖家 CSV 模板或 90 天演示数据",
+        "operationId": "download_csv_template_api_v1_ingest_seller_csv_template_get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "sales",
+                "inventory",
+                "demo_sales",
+                "demo_inventory"
+              ],
+              "type": "string",
+              "description": "模板类型：sales / inventory / demo_sales / demo_inventory",
+              "default": "sales",
+              "title": "Kind"
+            },
+            "description": "模板类型：sales / inventory / demo_sales / demo_inventory"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/seller-csv": {
+      "post": {
+        "tags": [
+          "Phase 3: BYOD 卖家经营数据导入"
+        ],
+        "summary": "上传 BYOD 卖家经营/库存 CSV 并幂等写入 MySQL",
+        "operationId": "upload_seller_csv_api_v1_ingest_seller_csv_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_seller_csv_api_v1_ingest_seller_csv_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsvIngestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "tags": [
@@ -1473,6 +1671,39 @@
           "status"
         ],
         "title": "AlertStatusUpdateRequest"
+      },
+      "Body_upload_seller_csv_api_v1_ingest_seller_csv_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File",
+            "description": "CSV 文件（UTF-8）"
+          },
+          "dataset_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "sales",
+                  "inventory"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Type",
+            "description": "数据表类型：auto（自动识别表头）/ sales / inventory",
+            "default": "auto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_seller_csv_api_v1_ingest_seller_csv_post"
       },
       "CitationCard": {
         "properties": {
@@ -2162,6 +2393,67 @@
         ],
         "title": "CopilotToolSpec"
       },
+      "CsvIngestResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "partial",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "dataset_type": {
+            "type": "string",
+            "enum": [
+              "sales",
+              "inventory"
+            ],
+            "title": "Dataset Type"
+          },
+          "rows_received": {
+            "type": "integer",
+            "title": "Rows Received"
+          },
+          "rows_written": {
+            "type": "integer",
+            "title": "Rows Written"
+          },
+          "rows_skipped": {
+            "type": "integer",
+            "title": "Rows Skipped"
+          },
+          "affected_skus": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Affected Skus"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "dataset_type",
+          "rows_received",
+          "rows_written",
+          "rows_skipped",
+          "message"
+        ],
+        "title": "CsvIngestResponse"
+      },
       "DailyMetricPoint": {
         "properties": {
           "metric_date": {
@@ -2537,6 +2829,151 @@
           "model_version"
         ],
         "title": "ForecastPoint"
+      },
+      "ForecastRetrainRequest": {
+        "properties": {
+          "sku_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku Ids",
+            "description": "可选限定重训的 SKU 列表"
+          }
+        },
+        "type": "object",
+        "title": "ForecastRetrainRequest"
+      },
+      "ForecastRetrainResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "no_data",
+              "insufficient_data",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "target_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Type"
+          },
+          "data_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Source"
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "updated_skus": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Updated Skus"
+          },
+          "rows_written": {
+            "type": "integer",
+            "title": "Rows Written",
+            "default": 0
+          },
+          "train_mae": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train Mae"
+          },
+          "train_smape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train Smape"
+          },
+          "train_picp_80": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train Picp 80"
+          },
+          "elapsed_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsed Seconds"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "message"
+        ],
+        "title": "ForecastRetrainResponse"
       },
       "HTTPValidationError": {
         "properties": {
@@ -2939,6 +3376,99 @@
           "calculation_note"
         ],
         "title": "ReplenishmentItem"
+      },
+      "ReviewAnalyzeRequest": {
+        "properties": {
+          "review_text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 2,
+            "title": "Review Text",
+            "description": "待分析英文 3C 评论原文"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating",
+            "description": "可选星级（1-5），辅助风险等级判定"
+          }
+        },
+        "type": "object",
+        "required": [
+          "review_text"
+        ],
+        "title": "ReviewAnalyzeRequest"
+      },
+      "ReviewAnalyzeResponse": {
+        "properties": {
+          "defect_label": {
+            "type": "string",
+            "title": "Defect Label"
+          },
+          "defect_name_zh": {
+            "type": "string",
+            "title": "Defect Name Zh"
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "title": "Sentiment"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Risk Level"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "sentiment_confidence": {
+            "type": "number",
+            "title": "Sentiment Confidence"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "attribution_source": {
+            "type": "string",
+            "title": "Attribution Source",
+            "default": "model_prediction"
+          },
+          "latency_ms": {
+            "type": "number",
+            "title": "Latency Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "defect_label",
+          "defect_name_zh",
+          "sentiment",
+          "risk_level",
+          "confidence",
+          "sentiment_confidence",
+          "model_version",
+          "latency_ms"
+        ],
+        "title": "ReviewAnalyzeResponse"
       },
       "ReviewWithDefectItem": {
         "properties": {

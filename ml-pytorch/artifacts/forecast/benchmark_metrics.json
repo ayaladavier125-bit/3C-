@@ -1,0 +1,29 @@
+{
+  "benchmark_source": "synthetic_3c_panel_benchmark",
+  "lookback_days": 21,
+  "horizon_days": 14,
+  "train_windows": 504,
+  "test_windows": 126,
+  "elapsed_seconds": 11.03,
+  "models": {
+    "moving_avg_7d": {
+      "mae": 6.253,
+      "rmse": 7.775,
+      "smape": 0.1374,
+      "picp_80": null
+    },
+    "lightgbm_direct": {
+      "mae": 3.5128,
+      "rmse": 4.5444,
+      "smape": 0.082,
+      "picp_80": null
+    },
+    "pytorch_gru_attention_quantile": {
+      "mae": 5.9655,
+      "rmse": 7.3854,
+      "smape": 0.1315,
+      "picp_80": 0.826
+    }
+  },
+  "chart_path": "ml-pytorch\\artifacts\\forecast\\forecast_benchmark.png"
+}

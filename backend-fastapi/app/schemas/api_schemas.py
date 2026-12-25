@@ -430,5 +430,53 @@ class CopilotChatResponse(BaseModel):
     suggested_ticket_payload: Optional[TicketCreateRequest] = None
 
 
+# ---------- Phase 3: ONNX 在线推理、BYOD 上传与轻量重训 ----------
+class ReviewAnalyzeRequest(BaseModel):
+    review_text: str = Field(..., min_length=2, max_length=4000, description="待分析英文 3C 评论原文")
+    rating: Optional[int] = Field(None, ge=1, le=5, description="可选星级（1-5），辅助风险等级判定")
+
+
+class ReviewAnalyzeResponse(BaseModel):
+    defect_label: str
+    defect_name_zh: str
+    sentiment: Literal["negative", "neutral", "positive"]
+    risk_level: Literal["low", "medium", "high"]
+    confidence: float
+    sentiment_confidence: float
+    model_version: str
+    attribution_source: str = "model_prediction"
+    latency_ms: float
+
+
+class CsvIngestResponse(BaseModel):
+    status: Literal["completed", "partial", "failed"]
+    dataset_type: Literal["sales", "inventory"]
+    rows_received: int
+    rows_written: int
+    rows_skipped: int
+    affected_skus: list[str] = Field(default_factory=list)
+    errors: list[str] = Field(default_factory=list)
+    message: str
+
+
+class ForecastRetrainRequest(BaseModel):
+    sku_ids: Optional[list[str]] = Field(None, description="可选限定重训的 SKU 列表")
+
+
+class ForecastRetrainResponse(BaseModel):
+    status: Literal["completed", "no_data", "insufficient_data", "failed"]
+    model_version: Optional[str] = None
+    target_type: Optional[str] = None
+    data_source: Optional[str] = None
+    generated_at: Optional[str] = None
+    updated_skus: list[str] = Field(default_factory=list)
+    rows_written: int = 0
+    train_mae: Optional[float] = None
+    train_smape: Optional[float] = None
+    train_picp_80: Optional[float] = None
+    elapsed_seconds: Optional[float] = None
+    message: str
+
+
 DashboardOverviewResponse.model_rebuild()
 AlertDetailResponse.model_rebuild()

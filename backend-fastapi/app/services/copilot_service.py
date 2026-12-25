@@ -1118,7 +1118,7 @@ def _run_rule_tool_chat(db: Session, payload: CopilotChatRequest) -> CopilotChat
         )
 
     # 场景 F：全盘缺陷归因分布
-    if ask_reviews_or_defects and not ask_top_ranking and any(k in msg_lower for k in ("分布", "占比", "类型", "归因", "defect")):
+    if ask_reviews_or_defects and any(k in msg_lower for k in ("分布", "占比", "类型", "defect")) and not any(k in msg_lower for k in ("top", "前三", "前 3", "黑榜", "红榜", "排行")):
         tools_invoked.append("query_defect_breakdown")
         defects = get_defect_breakdown(db, include_positive=False)
         lines = ["### 全盘 3C 非好评缺陷归因分布"]

@@ -327,3 +327,41 @@ export interface CompetitorSyncResponse {
   message: string
   warnings: string[]
 }
+
+export interface CsvIngestResponse {
+  status: 'completed' | 'partial' | 'failed'
+  dataset_type: 'sales' | 'inventory'
+  rows_received: number
+  rows_written: number
+  rows_skipped: number
+  affected_skus: string[]
+  errors: string[]
+  message: string
+}
+
+export interface ForecastRetrainResponse {
+  status: 'completed' | 'no_data' | 'insufficient_data' | 'failed'
+  model_version: string | null
+  target_type: string | null
+  data_source: string | null
+  generated_at: string | null
+  updated_skus: string[]
+  rows_written: number
+  train_mae: number | null
+  train_smape: number | null
+  train_picp_80: number | null
+  elapsed_seconds: number | null
+  message: string
+}
+
+export interface ReviewAnalyzeResponse {
+  defect_label: string
+  defect_name_zh: string
+  sentiment: 'negative' | 'neutral' | 'positive'
+  risk_level: 'low' | 'medium' | 'high'
+  confidence: number
+  sentiment_confidence: number
+  model_version: string
+  attribution_source: string
+  latency_ms: number
+}

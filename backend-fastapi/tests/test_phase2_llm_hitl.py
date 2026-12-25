@@ -312,7 +312,19 @@ class TestPhase2AntiHallucination12Questions(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
+        from unittest.mock import patch
+
+        # 单元测试中隔离外部真实 LLM（避免消耗用户 Token 与受公网抖动影响）
+        cls._patcher = patch(
+            "app.services.copilot_service.OpenAICompatibleLlmClient.is_configured",
+            return_value=False,
+        )
+        cls._patcher.start()
         cls.client = TestClient(app)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._patcher.stop()
 
     def test_12_grounded_scenarios_match_db_apis(self) -> None:
         overview = self.client.get("/api/v1/dashboard/overview").json()
@@ -334,18 +346,29 @@ class TestPhase2AntiHallucination12Questions(unittest.TestCase):
         self.assertIn("SIM-888", r2.json()["reply_markdown"])
         self.assertIn("暂无数据", r2.json()["reply_markdown"])
 
-        # Q3: 真实存在但缺库存且缺预测的 SKU（SIM-005）
+        # Q3: SIM-005（动态与数据库真值对齐：未导入 BYOD 时答“暂无”，导入后答真实数字）
+        fc_sim005 = self.client.get("/api/v1/forecasts/SIM-005").json()
         r3 = self.client.post("/api/v1/copilot/chat", json={"message": "查看 SIM-005 的 14 天销量预测和库存补货建议"})
         self.assertEqual(r3.status_code, 200)
-        self.assertIn("暂无", r3.json()["reply_markdown"])
-        self.assertIsNone(r3.json()["suggested_ticket_payload"])
+        rep_005 = fc_sim005["replenishment"]
+        if not rep_005["has_forecast"] and not rep_005["has_inventory"]:
+            self.assertIn("暂无", r3.json()["reply_markdown"])
+            self.assertIsNone(r3.json()["suggested_ticket_payload"])
+        else:
+            if rep_005["available_units"] is not None:
+                self.assertIn(str(rep_005["available_units"]), r3.json()["reply_markdown"])
+            if rep_005["suggested_replenishment_units"] is not None:
+                self.assertIn(str(rep_005["suggested_replenishment_units"]), r3.json()["reply_markdown"])
 
-        # Q4: 有库存但缺预测的 SKU（SIM-002）
+        # Q4: SIM-002（动态与数据库真值对齐）
         r4 = self.client.post("/api/v1/copilot/chat", json={"message": "SIM-002 现有多少库存？需要补货吗？"})
         self.assertEqual(r4.status_code, 200)
-        avail_002 = fc_sim002["replenishment"]["available_units"]
-        self.assertIn(str(avail_002), r4.json()["reply_markdown"])
-        self.assertIn("暂无", r4.json()["reply_markdown"])
+        rep_002 = fc_sim002["replenishment"]
+        self.assertIn(str(rep_002["available_units"]), r4.json()["reply_markdown"])
+        if not rep_002["has_forecast"]:
+            self.assertIn("暂无", r4.json()["reply_markdown"])
+        elif rep_002["suggested_replenishment_units"] is not None:
+            self.assertIn(str(rep_002["suggested_replenishment_units"]), r4.json()["reply_markdown"])
 
         # Q5: 有库存且有 14 天预测的 SKU（SIM-001）
         r5 = self.client.post("/api/v1/copilot/chat", json={"message": "检查 SIM-001 的 14 天销量预测与断货补货建议"})

@@ -1,0 +1,3 @@
+sku_id,snapshot_at,on_hand_units,reserved_units,inbound_units,inbound_eta_date,lead_time_days,safety_stock_units
+SIM-001,2026-12-25 00:00:00,120,15,60,2027-01-03,7,35
+SIM-002,2026-12-25 00:00:00,260,20,0,,9,45

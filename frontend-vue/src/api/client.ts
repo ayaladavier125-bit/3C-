@@ -9,9 +9,12 @@ import type {
   CompetitorSyncResponse,
   CopilotChatResponse,
   CopilotToolSpec,
+  CsvIngestResponse,
   DashboardOverviewResponse,
+  ForecastRetrainResponse,
   HealthResponse,
   ReplenishmentItem,
+  ReviewAnalyzeResponse,
   SkuForecastDetailResponse,
   TicketCreateRequest,
   TicketItem,
@@ -134,6 +137,42 @@ export const api = {
   async syncCompetitors(payload?: CompetitorSyncRequest): Promise<CompetitorSyncResponse> {
     const { data } = await http.post<CompetitorSyncResponse>('/competitors/sync', payload ?? {}, {
       timeout: 45000,
+    })
+    return data
+  },
+
+  getCsvTemplateUrl(kind: 'sales' | 'inventory' | 'demo_sales' | 'demo_inventory'): string {
+    const base = import.meta.env.VITE_API_BASE_URL || '/api/v1'
+    return `${base}/ingest/seller-csv/template?kind=${kind}`
+  },
+
+  async uploadSellerCsv(
+    file: File,
+    datasetType: 'auto' | 'sales' | 'inventory' = 'auto',
+  ): Promise<CsvIngestResponse> {
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('dataset_type', datasetType)
+    const { data } = await http.post<CsvIngestResponse>('/ingest/seller-csv', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 60000,
+    })
+    return data
+  },
+
+  async retrainForecast(skuIds?: string[]): Promise<ForecastRetrainResponse> {
+    const { data } = await http.post<ForecastRetrainResponse>(
+      '/ml/retrain-forecast',
+      skuIds?.length ? { sku_ids: skuIds } : {},
+      { timeout: 180000 },
+    )
+    return data
+  },
+
+  async analyzeReview(reviewText: string, rating?: number): Promise<ReviewAnalyzeResponse> {
+    const { data } = await http.post<ReviewAnalyzeResponse>('/ml/analyze-review', {
+      review_text: reviewText,
+      rating,
     })
     return data
   },

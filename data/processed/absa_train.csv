@@ -1,0 +1,1311 @@
+review_text,defect_label,sentiment,risk_level,source
+Fulfillment sent an empty envelope with nothing inside.,logistics_delivery,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Needs better quality control.",connectivity,neutral,low,curated_3c_train_v1
+The 20000mAh portable battery cable broke apart at the connector joint within one week. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my MagSafe power bank. Would not recommend.",battery_power,negative,high,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered.,logistics_delivery,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+The USB-C PD 3.1 cord is not as described — it only outputs 30W instead of advertised 65W. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest. Not worth the price.,description_mismatch,neutral,low,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Very disappointed.,heating_safety,negative,high,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+"The battery swelled up and popped the seam open on the first try, huge fire risk.",heating_safety,negative,high,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port.,heating_safety,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories.,packaging_damage,negative,high,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Not worth the price.,heating_safety,negative,high,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the wireless earbuds. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+CarPlay disconnects constantly using this USB-C PD 3.1 cord on the highway. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package.,logistics_delivery,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Would not recommend.",description_mismatch,negative,medium,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the ANC headphones. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged.,packaging_damage,negative,high,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently after two days. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered.,logistics_delivery,negative,medium,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently within one week. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly.,connectivity,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the ANC headphones.,battery_power,neutral,low,curated_3c_train_v1
+Prongs bent easily when pulling the wireless earbuds out of a standard wall outlet.,quality_material,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Best MagSafe power bank I have owned — reliable battery life and clean minimal design. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the MagSafe power bank after two days. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly.,connectivity,negative,medium,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the 100W USB-C wall adapter. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port. Please fix this batch.,heating_safety,negative,high,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Inner plastic blister cracked completely and the 100W USB-C wall adapter rattled loose inside. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+"The battery swelled up and popped the seam open after three charges, huge fire risk.",heating_safety,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+The 20000mAh portable battery completely bricked and refuses to turn on or hold a charge. Support has not replied yet.,battery_power,negative,high,curated_3c_train_v1
+The 100W USB-C wall adapter cable broke apart at the connector joint within one week.,quality_material,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent.,connectivity,negative,medium,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my Qi2 wireless charger. Very disappointed.",battery_power,negative,high,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount.",description_mismatch,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+The Qi2 wireless charger is not as described — it only outputs 30W instead of advertised 65W. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the magnetic phone case. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Not worth the price.,description_mismatch,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out.,logistics_delivery,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the USB-C PD 3.1 cord.,battery_power,neutral,low,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Support has not replied yet.",description_mismatch,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the Qi2 wireless charger.,battery_power,negative,high,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke.,packaging_damage,negative,high,curated_3c_train_v1
+Shipping took longer than promised by four business days.,logistics_delivery,neutral,low,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged.,battery_power,negative,high,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+The 20000mAh portable battery is not as described — it only outputs 30W instead of advertised 65W. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+Love this fast charging station! Sturdy braided build and charges my MacBook at full 65W speed. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+CarPlay disconnects constantly using this 20000mAh portable battery on the highway.,connectivity,negative,medium,curated_3c_train_v1
+The 100W USB-C wall adapter completely bricked and refuses to turn on or hold a charge. Would not recommend.,battery_power,negative,high,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+The foldable travel charger is not as described — it only outputs 30W instead of advertised 65W. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the Qi2 wireless charger. Very disappointed.,battery_power,negative,high,curated_3c_train_v1
+The USB-C PD 3.1 cord stopped charging my phone after three charges. Would not recommend.,battery_power,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the braided USB4 cable.,positive_praise,positive,low,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke.,packaging_damage,negative,high,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Very disappointed.",description_mismatch,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this ANC headphones. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this foldable travel charger.,heating_safety,negative,high,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Inner plastic blister cracked completely and the fast charging station rattled loose inside. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside.,logistics_delivery,negative,medium,curated_3c_train_v1
+Shipping took longer than promised by four business days. Returning it today.,logistics_delivery,neutral,low,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently after two days. Please fix this batch.,connectivity,negative,medium,curated_3c_train_v1
+The 65W GaN charger completely bricked and refuses to turn on or hold a charge. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+The 20000mAh portable battery is not as described — it only outputs 30W instead of advertised 65W.,description_mismatch,negative,medium,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+Love this MagSafe power bank! Sturdy braided build and charges my MacBook at full 65W speed.,positive_praise,positive,low,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the 100W USB-C wall adapter.,positive_praise,positive,low,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed. Returning it today.",description_mismatch,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+The magnetic phone case is not as described — it only outputs 30W instead of advertised 65W. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+The 20000mAh portable battery completely bricked and refuses to turn on or hold a charge. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Very disappointed.,heating_safety,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely after a month of light use, only the trickle port still gives power.",battery_power,negative,high,curated_3c_train_v1
+Best braided USB4 cable I have owned — reliable battery life and clean minimal design. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the Qi2 wireless charger. Needs better quality control.,battery_power,neutral,low,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall.,heating_safety,negative,high,curated_3c_train_v1
+Prongs bent easily when pulling the magnetic phone case out of a standard wall outlet. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+The fast charging station overheats severely after ten minutes and is too hot to touch. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+Love this fast charging station! Sturdy braided build and charges my MacBook at full 65W speed. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Love this MagSafe power bank! Sturdy braided build and charges my MacBook at full 65W speed.,positive_praise,positive,low,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+The 20000mAh portable battery cable broke apart at the connector joint within one week. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Love this 100W USB-C wall adapter! Sturdy braided build and charges my MacBook at full 65W speed. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Prongs bent easily when pulling the 20000mAh portable battery out of a standard wall outlet. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+Best foldable travel charger I have owned — reliable battery life and clean minimal design. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+Zero power output from the USB-C port on the wireless earbuds last night. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+"PD 3.1 output died completely after three charges, only the trickle port still gives power. Returning it today.",battery_power,negative,high,curated_3c_train_v1
+CarPlay disconnects constantly using this 20000mAh portable battery on the highway. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Inner plastic blister cracked completely and the 100W USB-C wall adapter rattled loose inside.,packaging_damage,negative,high,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all.,description_mismatch,negative,medium,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this foldable travel charger. Returning it today.,heating_safety,negative,high,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+"Noticeably warm while charging two laptops, definitely hotter than expected.",heating_safety,neutral,high,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet. Very disappointed.,heating_safety,negative,high,curated_3c_train_v1
+Battery capacity of this ANC headphones dies before lunch and barely holds 40 percent charge.,battery_power,negative,high,curated_3c_train_v1
+Best 65W GaN charger I have owned — reliable battery life and clean minimal design. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+The braided USB4 cable is not as described — it only outputs 30W instead of advertised 65W.,description_mismatch,negative,medium,curated_3c_train_v1
+Shipping took longer than promised by four business days.,logistics_delivery,neutral,low,curated_3c_train_v1
+The Qi2 wireless charger cable broke apart at the connector joint last night. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+Love this 100W USB-C wall adapter! Sturdy braided build and charges my MacBook at full 65W speed. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Best wireless earbuds I have owned — reliable battery life and clean minimal design. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+The MagSafe power bank overheats severely after ten minutes and is too hot to touch. Support has not replied yet.,heating_safety,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+The 100W USB-C wall adapter stopped charging my phone right out of the box. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief.,quality_material,negative,medium,curated_3c_train_v1
+Shipping took longer than promised by four business days. Would not recommend.,logistics_delivery,neutral,low,curated_3c_train_v1
+Prongs bent easily when pulling the MagSafe power bank out of a standard wall outlet.,quality_material,negative,medium,curated_3c_train_v1
+The braided USB4 cable completely bricked and refuses to turn on or hold a charge. Would not recommend.,battery_power,negative,high,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Great value for the money.",positive_praise,positive,low,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this braided USB4 cable. Please fix this batch.,heating_safety,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly.,positive_praise,positive,low,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged.,packaging_damage,negative,high,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+"The battery swelled up and popped the seam open on the first try, huge fire risk. Please fix this batch.",heating_safety,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone. Needs better quality control.,description_mismatch,negative,medium,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+The foldable travel charger is not as described — it only outputs 30W instead of advertised 65W. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Please fix this batch.,quality_material,neutral,low,curated_3c_train_v1
+The 65W GaN charger is not as described — it only outputs 30W instead of advertised 65W. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Love this ANC headphones! Sturdy braided build and charges my MacBook at full 65W speed. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these ANC headphones during my business trip.,connectivity,negative,medium,curated_3c_train_v1
+The 65W GaN charger overheats severely after ten minutes and is too hot to touch. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord.,description_mismatch,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Needs better quality control.",packaging_damage,negative,high,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Very disappointed.,quality_material,neutral,low,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest.,description_mismatch,neutral,low,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package.,logistics_delivery,negative,medium,curated_3c_train_v1
+Zero power output from the USB-C port on the wireless earbuds during my business trip.,battery_power,negative,high,curated_3c_train_v1
+The 65W GaN charger cable broke apart at the connector joint within one week. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+The braided USB4 cable is not as described — it only outputs 30W instead of advertised 65W. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Love this fast charging station! Sturdy braided build and charges my MacBook at full 65W speed. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this braided USB4 cable.,heating_safety,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match.",positive_praise,positive,low,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these magnetic phone case during my business trip. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Needs better quality control.,description_mismatch,negative,medium,curated_3c_train_v1
+The Qi2 wireless charger stopped charging my phone after a month of light use. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories.,packaging_damage,negative,high,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Prongs bent easily when pulling the magnetic phone case out of a standard wall outlet. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished.,quality_material,negative,medium,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord.,description_mismatch,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently right out of the box.,connectivity,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Inner plastic blister cracked completely and the 100W USB-C wall adapter rattled loose inside.,packaging_damage,negative,high,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use.,quality_material,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Returning it today.,quality_material,neutral,low,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Not worth the price.,description_mismatch,negative,medium,curated_3c_train_v1
+Zero power output from the USB-C port on the Qi2 wireless charger during my business trip. Please fix this batch.,battery_power,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this 100W USB-C wall adapter. Not worth the price.,heating_safety,negative,high,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use.,quality_material,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open within one week, huge fire risk. Would not recommend.",heating_safety,negative,high,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord.,description_mismatch,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+The fast charging station cable broke apart at the connector joint within one week. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out.,logistics_delivery,negative,medium,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Zero power output from the USB-C port on the foldable travel charger during my business trip.,battery_power,negative,high,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+Best braided USB4 cable I have owned — reliable battery life and clean minimal design. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Magnetic ring peeled right off the back of the wireless earbuds on the first try. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these foldable travel charger during my business trip. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+Best 65W GaN charger I have owned — reliable battery life and clean minimal design. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall.,heating_safety,negative,high,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these 100W USB-C wall adapter after a month of light use. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Please fix this batch.,quality_material,neutral,low,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this braided USB4 cable.,heating_safety,negative,high,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+The MagSafe power bank is not as described — it only outputs 30W instead of advertised 65W. Not worth the price.,description_mismatch,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open right out of the box, huge fire risk. Please fix this batch.",heating_safety,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the foldable travel charger. Very disappointed.,battery_power,negative,high,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the foldable travel charger. Very disappointed.,battery_power,neutral,low,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact.,packaging_damage,neutral,high,curated_3c_train_v1
+Best 65W GaN charger I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Returning it today.,packaging_damage,neutral,high,curated_3c_train_v1
+Prongs bent easily when pulling the magnetic phone case out of a standard wall outlet. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+Prongs bent easily when pulling the 20000mAh portable battery out of a standard wall outlet. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Best ANC headphones I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these foldable travel charger after three charges. Please fix this batch.,connectivity,negative,medium,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged.,battery_power,negative,high,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the Qi2 wireless charger.,battery_power,negative,high,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall.,heating_safety,negative,high,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+The USB-C PD 3.1 cord stopped charging my phone during my business trip. Please fix this batch.,battery_power,negative,high,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my fast charging station. Not worth the price.",battery_power,negative,high,curated_3c_train_v1
+CarPlay disconnects constantly using this foldable travel charger on the highway.,connectivity,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+The Qi2 wireless charger cable broke apart at the connector joint during my business trip.,quality_material,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open after two days, huge fire risk. Please fix this batch.",heating_safety,negative,high,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest.,description_mismatch,neutral,low,curated_3c_train_v1
+Inner plastic blister cracked completely and the Qi2 wireless charger rattled loose inside. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging.,heating_safety,negative,high,curated_3c_train_v1
+Shipping took longer than promised by four business days.,logistics_delivery,neutral,low,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact.,packaging_damage,neutral,high,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Support has not replied yet.",packaging_damage,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+CarPlay disconnects constantly using this ANC headphones on the highway. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging.,heating_safety,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all.,description_mismatch,negative,medium,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories.,packaging_damage,negative,high,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the fast charging station. Not worth the price.,battery_power,neutral,low,curated_3c_train_v1
+Inner plastic blister cracked completely and the wireless earbuds rattled loose inside.,packaging_damage,negative,high,curated_3c_train_v1
+Magnetic ring peeled right off the back of the 20000mAh portable battery after a month of light use. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Very disappointed.,packaging_damage,neutral,high,curated_3c_train_v1
+The Qi2 wireless charger cable broke apart at the connector joint after a month of light use. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all.,description_mismatch,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection.",packaging_damage,negative,high,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet.,heating_safety,negative,high,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Very disappointed.,logistics_delivery,negative,medium,curated_3c_train_v1
+Battery capacity of this 65W GaN charger dies before lunch and barely holds 40 percent charge. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely within one week, only the trickle port still gives power. Would not recommend.",battery_power,negative,high,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Please fix this batch.,quality_material,neutral,low,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all.,description_mismatch,negative,medium,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged.,battery_power,negative,high,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently after a month of light use.,connectivity,negative,medium,curated_3c_train_v1
+The 65W GaN charger stopped charging my phone within one week. Would not recommend.,battery_power,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the foldable travel charger. Please fix this batch.,battery_power,neutral,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside.,logistics_delivery,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently right out of the box. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+The USB-C PD 3.1 cord completely bricked and refuses to turn on or hold a charge. Very disappointed.,battery_power,negative,high,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Please fix this batch.,packaging_damage,neutral,high,curated_3c_train_v1
+The ANC headphones completely bricked and refuses to turn on or hold a charge. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+Works great and arrived in good condition.,positive_praise,positive,low,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+Best 20000mAh portable battery I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+Zero power output from the USB-C port on the braided USB4 cable right out of the box.,battery_power,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier.,logistics_delivery,negative,medium,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the 65W GaN charger.,battery_power,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest.,description_mismatch,neutral,low,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Battery capacity of this ANC headphones dies before lunch and barely holds 40 percent charge. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection.",packaging_damage,negative,high,curated_3c_train_v1
+Battery capacity of this 100W USB-C wall adapter dies before lunch and barely holds 40 percent charge.,battery_power,negative,high,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the wireless earbuds.,battery_power,neutral,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Please fix this batch.,logistics_delivery,negative,medium,curated_3c_train_v1
+The ANC headphones stopped charging my phone after two days. Very disappointed.,battery_power,negative,high,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the Qi2 wireless charger. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+The foldable travel charger stopped charging my phone after a month of light use. Support has not replied yet.,battery_power,negative,high,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the 20000mAh portable battery.,positive_praise,positive,low,curated_3c_train_v1
+"The battery swelled up and popped the seam open after three charges, huge fire risk. Please fix this batch.",heating_safety,negative,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+"PD 3.1 output died completely after two days, only the trickle port still gives power. Needs better quality control.",battery_power,negative,high,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently right out of the box.,connectivity,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the MagSafe power bank. Support has not replied yet.,battery_power,neutral,low,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match.",positive_praise,positive,low,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the MagSafe power bank.,battery_power,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open. Very disappointed.,packaging_damage,negative,high,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Support has not replied yet.,heating_safety,negative,high,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently last night. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+Best ANC headphones I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the Qi2 wireless charger right out of the box.,quality_material,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection.",packaging_damage,negative,high,curated_3c_train_v1
+The fast charging station stopped charging my phone after three charges.,battery_power,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall.,heating_safety,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Returning it today.",connectivity,neutral,low,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Very disappointed.,packaging_damage,negative,high,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the braided USB4 cable on the first try.,quality_material,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely during my business trip, only the trickle port still gives power. Support has not replied yet.",battery_power,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Returning it today.,packaging_damage,neutral,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Shipping took longer than promised by four business days. Not worth the price.,logistics_delivery,neutral,low,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Very disappointed.,logistics_delivery,negative,medium,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief.,quality_material,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest. Not worth the price.,description_mismatch,neutral,low,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my USB-C PD 3.1 cord. Needs better quality control.",battery_power,negative,high,curated_3c_train_v1
+The braided USB4 cable cable broke apart at the connector joint after a month of light use.,quality_material,negative,medium,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room.,connectivity,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely last night, only the trickle port still gives power. Very disappointed.",battery_power,negative,high,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+The braided USB4 cable completely bricked and refuses to turn on or hold a charge.,battery_power,negative,high,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently right out of the box. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Battery capacity of this wireless earbuds dies before lunch and barely holds 40 percent charge. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Please fix this batch.",description_mismatch,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open last night, huge fire risk. Very disappointed.",heating_safety,negative,high,curated_3c_train_v1
+Works great and arrived in good condition.,positive_praise,positive,low,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly.,positive_praise,positive,low,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the fast charging station. Not worth the price.,battery_power,neutral,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the MagSafe power bank. Please fix this batch.,battery_power,neutral,low,curated_3c_train_v1
+Prongs bent easily when pulling the MagSafe power bank out of a standard wall outlet.,quality_material,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely after a month of light use, only the trickle port still gives power. Please fix this batch.",battery_power,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+Magnetic ring peeled right off the back of the ANC headphones during my business trip. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Please fix this batch.,connectivity,negative,medium,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely.,logistics_delivery,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out.,logistics_delivery,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+The ANC headphones cable broke apart at the connector joint last night. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Very disappointed.",description_mismatch,negative,medium,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin.,quality_material,neutral,low,curated_3c_train_v1
+Works great and arrived in good condition. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use.,quality_material,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Not worth the price.",packaging_damage,negative,high,curated_3c_train_v1
+Love this 65W GaN charger! Sturdy braided build and charges my MacBook at full 65W speed. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Very disappointed.",description_mismatch,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Please fix this batch.,logistics_delivery,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently last night.,connectivity,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently after two days.,connectivity,negative,medium,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Best MagSafe power bank I have owned — reliable battery life and clean minimal design. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair.,packaging_damage,negative,high,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the 65W GaN charger.,battery_power,negative,high,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Very disappointed.,heating_safety,negative,high,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection.",packaging_damage,negative,high,curated_3c_train_v1
+Zero power output from the USB-C port on the Qi2 wireless charger during my business trip.,battery_power,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all.,description_mismatch,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Battery capacity of this 20000mAh portable battery dies before lunch and barely holds 40 percent charge. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+The wireless earbuds stopped charging my phone within one week.,battery_power,negative,high,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Very disappointed.,packaging_damage,neutral,high,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room.,connectivity,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Very disappointed.",connectivity,neutral,low,curated_3c_train_v1
+Battery capacity of this 100W USB-C wall adapter dies before lunch and barely holds 40 percent charge. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Inner plastic blister cracked completely and the 100W USB-C wall adapter rattled loose inside.,packaging_damage,negative,high,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely after two days, only the trickle port still gives power.",battery_power,negative,high,curated_3c_train_v1
+Works great and arrived in good condition. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Shipping took longer than promised by four business days. Not worth the price.,logistics_delivery,neutral,low,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match.",positive_praise,positive,low,curated_3c_train_v1
+The MagSafe power bank overheats severely after ten minutes and is too hot to touch.,heating_safety,negative,high,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+Works great and arrived in good condition. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all.,description_mismatch,negative,medium,curated_3c_train_v1
+The fast charging station stopped charging my phone within one week.,battery_power,negative,high,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the fast charging station right out of the box. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+Best Qi2 wireless charger I have owned — reliable battery life and clean minimal design. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Love this 65W GaN charger! Sturdy braided build and charges my MacBook at full 65W speed. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount.",description_mismatch,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition.,positive_praise,positive,low,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Needs better quality control.,packaging_damage,neutral,high,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this MagSafe power bank.,heating_safety,negative,high,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Returning it today.",packaging_damage,negative,high,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier.,logistics_delivery,negative,medium,curated_3c_train_v1
+Prongs bent easily when pulling the MagSafe power bank out of a standard wall outlet. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the magnetic phone case after a month of light use. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged.,battery_power,negative,high,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this 65W GaN charger.,heating_safety,negative,high,curated_3c_train_v1
+Love this wireless earbuds! Sturdy braided build and charges my MacBook at full 65W speed. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+Best braided USB4 cable I have owned — reliable battery life and clean minimal design. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package.,logistics_delivery,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+Zero power output from the USB-C port on the foldable travel charger within one week. Please fix this batch.,battery_power,negative,high,curated_3c_train_v1
+The Qi2 wireless charger completely bricked and refuses to turn on or hold a charge.,battery_power,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Great value for the money.",positive_praise,positive,low,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Prongs bent easily when pulling the 20000mAh portable battery out of a standard wall outlet. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent.,connectivity,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Not worth the price.,packaging_damage,neutral,high,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin.,quality_material,neutral,low,curated_3c_train_v1
+The braided USB4 cable is not as described — it only outputs 30W instead of advertised 65W. Not worth the price.,description_mismatch,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+The fast charging station is not as described — it only outputs 30W instead of advertised 65W. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Love this USB-C PD 3.1 cord! Sturdy braided build and charges my MacBook at full 65W speed.,positive_praise,positive,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the USB-C PD 3.1 cord. Needs better quality control.,battery_power,neutral,low,curated_3c_train_v1
+Magnetic ring peeled right off the back of the Qi2 wireless charger during my business trip. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+The foldable travel charger stopped charging my phone after two days.,battery_power,negative,high,curated_3c_train_v1
+"The battery swelled up and popped the seam open after three charges, huge fire risk. Please fix this batch.",heating_safety,negative,high,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+Zero power output from the USB-C port on the foldable travel charger last night. Support has not replied yet.,battery_power,negative,high,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the ANC headphones right out of the box.,quality_material,negative,medium,curated_3c_train_v1
+CarPlay disconnects constantly using this fast charging station on the highway. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly.,positive_praise,positive,low,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged.,packaging_damage,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Returning it today.",packaging_damage,negative,high,curated_3c_train_v1
+"PD 3.1 output died completely during my business trip, only the trickle port still gives power. Support has not replied yet.",battery_power,negative,high,curated_3c_train_v1
+Best 20000mAh portable battery I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the braided USB4 cable. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside.,logistics_delivery,negative,medium,curated_3c_train_v1
+Shipping took longer than promised by four business days.,logistics_delivery,neutral,low,curated_3c_train_v1
+Love this wireless earbuds! Sturdy braided build and charges my MacBook at full 65W speed. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the foldable travel charger.,battery_power,negative,high,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port.,heating_safety,negative,high,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+The magnetic phone case cable broke apart at the connector joint after a month of light use. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Would not recommend.",description_mismatch,negative,medium,curated_3c_train_v1
+The foldable travel charger completely bricked and refuses to turn on or hold a charge. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+"The battery swelled up and popped the seam open within one week, huge fire risk. Very disappointed.",heating_safety,negative,high,curated_3c_train_v1
+The magnetic phone case stopped charging my phone last night.,battery_power,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+CarPlay disconnects constantly using this fast charging station on the highway.,connectivity,negative,medium,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+Battery capacity of this magnetic phone case dies before lunch and barely holds 40 percent charge. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair.,packaging_damage,negative,high,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the MagSafe power bank. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these 65W GaN charger after three charges. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package.,logistics_delivery,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+Battery capacity of this ANC headphones dies before lunch and barely holds 40 percent charge.,battery_power,negative,high,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin.,quality_material,neutral,low,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke.,packaging_damage,negative,high,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+Inner plastic blister cracked completely and the MagSafe power bank rattled loose inside. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories.,packaging_damage,negative,high,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently after three charges.,connectivity,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Please fix this batch.,quality_material,neutral,low,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord.,description_mismatch,negative,medium,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet. Not worth the price.,heating_safety,negative,high,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet.,heating_safety,negative,high,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+Works great and arrived in good condition.,positive_praise,positive,low,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke.,packaging_damage,negative,high,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the ANC headphones. Returning it today.,battery_power,neutral,low,curated_3c_train_v1
+Inner plastic blister cracked completely and the 20000mAh portable battery rattled loose inside. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+CarPlay disconnects constantly using this 20000mAh portable battery on the highway.,connectivity,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port.,heating_safety,negative,high,curated_3c_train_v1
+The ANC headphones overheats severely after ten minutes and is too hot to touch. Support has not replied yet.,heating_safety,negative,high,curated_3c_train_v1
+The braided USB4 cable completely bricked and refuses to turn on or hold a charge. Support has not replied yet.,battery_power,negative,high,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged. Would not recommend.,battery_power,negative,high,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+Shipping took longer than promised by four business days. Needs better quality control.,logistics_delivery,neutral,low,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Needs better quality control.",connectivity,neutral,low,curated_3c_train_v1
+Zero power output from the USB-C port on the braided USB4 cable after a month of light use. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+Best ANC headphones I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+Best ANC headphones I have owned — reliable battery life and clean minimal design. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+The 20000mAh portable battery is not as described — it only outputs 30W instead of advertised 65W. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin.,quality_material,neutral,low,curated_3c_train_v1
+CarPlay disconnects constantly using this magnetic phone case on the highway. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief.,quality_material,negative,medium,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the Qi2 wireless charger.,positive_praise,positive,low,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly.,connectivity,negative,medium,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my MagSafe power bank. Not worth the price.",battery_power,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly.,positive_praise,positive,low,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec.,description_mismatch,negative,medium,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly.,positive_praise,positive,low,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord.,description_mismatch,negative,medium,curated_3c_train_v1
+The 100W USB-C wall adapter is not as described — it only outputs 30W instead of advertised 65W. Not worth the price.,description_mismatch,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition.,positive_praise,positive,low,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open. Very disappointed.,packaging_damage,negative,high,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke.,packaging_damage,negative,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside.,logistics_delivery,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Needs better quality control.,description_mismatch,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging.,heating_safety,negative,high,curated_3c_train_v1
+Works great and arrived in good condition. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my Qi2 wireless charger. Not worth the price.",battery_power,negative,high,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest. Support has not replied yet.,description_mismatch,neutral,low,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Support has not replied yet.,packaging_damage,neutral,high,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+Best foldable travel charger I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+The USB-C PD 3.1 cord cable broke apart at the connector joint after a month of light use. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+The ANC headphones cable broke apart at the connector joint after two days.,quality_material,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the MagSafe power bank. Please fix this batch.,battery_power,neutral,low,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Please fix this batch.,logistics_delivery,negative,medium,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open after three charges, huge fire risk.",heating_safety,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these 65W GaN charger last night.,connectivity,negative,medium,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port. Please fix this batch.,heating_safety,negative,high,curated_3c_train_v1
+"PD 3.1 output died completely after three charges, only the trickle port still gives power. Would not recommend.",battery_power,negative,high,curated_3c_train_v1
+Best MagSafe power bank I have owned — reliable battery life and clean minimal design. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Needs better quality control.,description_mismatch,negative,medium,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room.,connectivity,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Not worth the price.,heating_safety,negative,high,curated_3c_train_v1
+The 65W GaN charger cable broke apart at the connector joint within one week. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Battery capacity of this 20000mAh portable battery dies before lunch and barely holds 40 percent charge. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Please fix this batch.,quality_material,neutral,low,curated_3c_train_v1
+Works great and arrived in good condition. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount.",description_mismatch,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact.,packaging_damage,neutral,high,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this Qi2 wireless charger. Please fix this batch.,heating_safety,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly.,positive_praise,positive,low,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Love this 65W GaN charger! Sturdy braided build and charges my MacBook at full 65W speed. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Not worth the price.",description_mismatch,negative,medium,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Please fix this batch.",connectivity,neutral,low,curated_3c_train_v1
+Inner plastic blister cracked completely and the 20000mAh portable battery rattled loose inside.,packaging_damage,negative,high,curated_3c_train_v1
+Works great and arrived in good condition. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Prongs bent easily when pulling the wireless earbuds out of a standard wall outlet. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Returning it today.",description_mismatch,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely. Very disappointed.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Please fix this batch.",connectivity,neutral,low,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the magnetic phone case. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Shipping took longer than promised by four business days.,logistics_delivery,neutral,low,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Love this USB-C PD 3.1 cord! Sturdy braided build and charges my MacBook at full 65W speed. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the ANC headphones.,positive_praise,positive,low,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone.,description_mismatch,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+"PD 3.1 output died completely during my business trip, only the trickle port still gives power. Support has not replied yet.",battery_power,negative,high,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Great value for the money.",positive_praise,positive,low,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Please fix this batch.,connectivity,negative,medium,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my 65W GaN charger. Please fix this batch.",battery_power,negative,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the 20000mAh portable battery. Please fix this batch.,battery_power,neutral,low,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package.,logistics_delivery,negative,medium,curated_3c_train_v1
+Battery capacity of this 65W GaN charger dies before lunch and barely holds 40 percent charge. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Support has not replied yet.",packaging_damage,negative,high,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged.,packaging_damage,negative,high,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open right out of the box, huge fire risk. Very disappointed.",heating_safety,negative,high,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin.,quality_material,neutral,low,curated_3c_train_v1
+Magnetic ring peeled right off the back of the braided USB4 cable after three charges.,quality_material,negative,medium,curated_3c_train_v1
+Zero power output from the USB-C port on the USB-C PD 3.1 cord during my business trip.,battery_power,negative,high,curated_3c_train_v1
+Inner plastic blister cracked completely and the 20000mAh portable battery rattled loose inside. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+The fast charging station is not as described — it only outputs 30W instead of advertised 65W. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port.,heating_safety,negative,high,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone.,description_mismatch,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the fast charging station after three charges.,quality_material,negative,medium,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly.,connectivity,negative,medium,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the fast charging station.,battery_power,neutral,low,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Love this fast charging station! Sturdy braided build and charges my MacBook at full 65W speed.,positive_praise,positive,low,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the ANC headphones. Please fix this batch.,battery_power,negative,high,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Best 20000mAh portable battery I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the 100W USB-C wall adapter. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Love this foldable travel charger! Sturdy braided build and charges my MacBook at full 65W speed.,positive_praise,positive,low,curated_3c_train_v1
+Prongs bent easily when pulling the magnetic phone case out of a standard wall outlet.,quality_material,negative,medium,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Please fix this batch.,heating_safety,negative,high,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+Prongs bent easily when pulling the 20000mAh portable battery out of a standard wall outlet. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open.,packaging_damage,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Needs better quality control.",connectivity,neutral,low,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet.,heating_safety,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+Prongs bent easily when pulling the Qi2 wireless charger out of a standard wall outlet. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Please fix this batch.",description_mismatch,negative,medium,curated_3c_train_v1
+Shipping took longer than promised by four business days. Support has not replied yet.,logistics_delivery,neutral,low,curated_3c_train_v1
+Shipping took longer than promised by four business days. Returning it today.,logistics_delivery,neutral,low,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room.,connectivity,negative,medium,curated_3c_train_v1
+Battery capacity of this ANC headphones dies before lunch and barely holds 40 percent charge.,battery_power,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Would not recommend.",connectivity,neutral,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone.,description_mismatch,negative,medium,curated_3c_train_v1
+Prongs bent easily when pulling the magnetic phone case out of a standard wall outlet. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the 65W GaN charger last night. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open on the first try, huge fire risk. Not worth the price.",heating_safety,negative,high,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec.,description_mismatch,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier.,logistics_delivery,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Needs better quality control.",description_mismatch,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Returning it today.",connectivity,neutral,low,curated_3c_train_v1
+Zero power output from the USB-C port on the Qi2 wireless charger after two days. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package.,logistics_delivery,negative,medium,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Best foldable travel charger I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+The USB-C PD 3.1 cord cable broke apart at the connector joint on the first try. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+The wireless earbuds is not as described — it only outputs 30W instead of advertised 65W. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently last night.,connectivity,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Please fix this batch.,heating_safety,negative,high,curated_3c_train_v1
+Battery capacity of this USB-C PD 3.1 cord dies before lunch and barely holds 40 percent charge. Support has not replied yet.,battery_power,negative,high,curated_3c_train_v1
+"Noticeably warm while charging two laptops, definitely hotter than expected. Needs better quality control.",heating_safety,neutral,high,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently after three charges.,connectivity,negative,medium,curated_3c_train_v1
+The ANC headphones is not as described — it only outputs 30W instead of advertised 65W.,description_mismatch,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed. Returning it today.",description_mismatch,negative,medium,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently during my business trip. Support has not replied yet.,connectivity,negative,medium,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this USB-C PD 3.1 cord. Returning it today.,heating_safety,negative,high,curated_3c_train_v1
+Prongs bent easily when pulling the 20000mAh portable battery out of a standard wall outlet. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Not worth the price.",connectivity,neutral,low,curated_3c_train_v1
+Zero power output from the USB-C port on the foldable travel charger within one week. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely within one week, only the trickle port still gives power.",battery_power,negative,high,curated_3c_train_v1
+The Qi2 wireless charger is not as described — it only outputs 30W instead of advertised 65W. Needs better quality control.,description_mismatch,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection.",packaging_damage,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Needs better quality control.",description_mismatch,negative,medium,curated_3c_train_v1
+Love this foldable travel charger! Sturdy braided build and charges my MacBook at full 65W speed.,positive_praise,positive,low,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Great value for the money.",positive_praise,positive,low,curated_3c_train_v1
+Prongs bent easily when pulling the USB-C PD 3.1 cord out of a standard wall outlet.,quality_material,negative,medium,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent.,connectivity,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Very disappointed.,packaging_damage,negative,high,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the USB-C PD 3.1 cord.,battery_power,neutral,low,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Great value for the money.",positive_praise,positive,low,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone.,description_mismatch,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair.,packaging_damage,negative,high,curated_3c_train_v1
+Battery capacity of this magnetic phone case dies before lunch and barely holds 40 percent charge.,battery_power,negative,high,curated_3c_train_v1
+The fast charging station completely bricked and refuses to turn on or hold a charge. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+Best MagSafe power bank I have owned — reliable battery life and clean minimal design. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+Best 20000mAh portable battery I have owned — reliable battery life and clean minimal design. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Inner plastic blister cracked completely and the foldable travel charger rattled loose inside.,packaging_damage,negative,high,curated_3c_train_v1
+The ANC headphones cable broke apart at the connector joint last night. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec.,description_mismatch,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match.",positive_praise,positive,low,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port.,heating_safety,negative,high,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my braided USB4 cable. Not worth the price.",battery_power,negative,high,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier.,logistics_delivery,negative,medium,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Please fix this batch.,connectivity,negative,medium,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open last night, huge fire risk. Would not recommend.",heating_safety,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Needs better quality control.",connectivity,neutral,low,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet. Returning it today.,heating_safety,negative,high,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec.,description_mismatch,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet.,heating_safety,negative,high,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this USB-C PD 3.1 cord. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair.,packaging_damage,negative,high,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Works great and arrived in good condition.,positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Please fix this batch.",description_mismatch,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Very disappointed.,heating_safety,negative,high,curated_3c_train_v1
+Shipping took longer than promised by four business days.,logistics_delivery,neutral,low,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my ANC headphones.",battery_power,negative,high,curated_3c_train_v1
+Best 100W USB-C wall adapter I have owned — reliable battery life and clean minimal design. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open.,packaging_damage,negative,high,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Please fix this batch.,connectivity,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Great value for the money.",positive_praise,positive,low,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match.",positive_praise,positive,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the braided USB4 cable. Very disappointed.,battery_power,neutral,low,curated_3c_train_v1
+"The battery swelled up and popped the seam open during my business trip, huge fire risk. Returning it today.",heating_safety,negative,high,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the Qi2 wireless charger.,battery_power,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Battery capacity of this ANC headphones dies before lunch and barely holds 40 percent charge. Please fix this batch.,battery_power,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Great value for the money.",positive_praise,positive,low,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Would not recommend.,description_mismatch,negative,medium,curated_3c_train_v1
+The MagSafe power bank stopped charging my phone on the first try. Very disappointed.,battery_power,negative,high,curated_3c_train_v1
+The fast charging station cable broke apart at the connector joint right out of the box.,quality_material,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+CarPlay disconnects constantly using this MagSafe power bank on the highway. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+The ANC headphones cable broke apart at the connector joint within one week.,quality_material,negative,medium,curated_3c_train_v1
+Battery capacity of this 20000mAh portable battery dies before lunch and barely holds 40 percent charge. Support has not replied yet.,battery_power,negative,high,curated_3c_train_v1
+Love this 20000mAh portable battery! Sturdy braided build and charges my MacBook at full 65W speed. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Zero power output from the USB-C port on the USB-C PD 3.1 cord right out of the box.,battery_power,negative,high,curated_3c_train_v1
+The 20000mAh portable battery cable broke apart at the connector joint after a month of light use.,quality_material,negative,medium,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly.,connectivity,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Very disappointed.,packaging_damage,negative,high,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match.",positive_praise,positive,low,curated_3c_train_v1
+The braided USB4 cable completely bricked and refuses to turn on or hold a charge.,battery_power,negative,high,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection.",packaging_damage,negative,high,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the fast charging station. Very disappointed.,battery_power,neutral,low,curated_3c_train_v1
+Battery capacity of this 20000mAh portable battery dies before lunch and barely holds 40 percent charge. Please fix this batch.,battery_power,negative,high,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging.,heating_safety,negative,high,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount.",description_mismatch,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest.,description_mismatch,neutral,low,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out.,logistics_delivery,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Very disappointed.,packaging_damage,negative,high,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly.,connectivity,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use.,quality_material,negative,medium,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the fast charging station after two days. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the fast charging station. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging.,heating_safety,negative,high,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Would definitely buy again.",positive_praise,positive,low,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+Best 100W USB-C wall adapter I have owned — reliable battery life and clean minimal design. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging.,heating_safety,negative,high,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest.,description_mismatch,neutral,low,curated_3c_train_v1
+"Noticeably warm while charging two laptops, definitely hotter than expected. Returning it today.",heating_safety,neutral,high,curated_3c_train_v1
+Works great and arrived in good condition. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Best 65W GaN charger I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Needs better quality control.",packaging_damage,negative,high,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief.,quality_material,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount.",description_mismatch,negative,medium,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest. Very disappointed.,description_mismatch,neutral,low,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged.,battery_power,negative,high,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open.,packaging_damage,negative,high,curated_3c_train_v1
+Battery capacity of this USB-C PD 3.1 cord dies before lunch and barely holds 40 percent charge. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+"Noticeably warm while charging two laptops, definitely hotter than expected. Very disappointed.",heating_safety,neutral,high,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly.,connectivity,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection.",packaging_damage,negative,high,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this foldable travel charger. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+Zero power output from the USB-C port on the MagSafe power bank after a month of light use. Support has not replied yet.,battery_power,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Very disappointed.,packaging_damage,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night.",positive_praise,positive,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Returning it today.,logistics_delivery,negative,medium,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port.,heating_safety,negative,high,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief.,quality_material,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished.,quality_material,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+False advertising: does not support Qi2 15W fast charging on my iPhone.,description_mismatch,negative,medium,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly.,connectivity,negative,medium,curated_3c_train_v1
+"Noticeably warm while charging two laptops, definitely hotter than expected. Not worth the price.",heating_safety,neutral,high,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Love this braided USB4 cable! Sturdy braided build and charges my MacBook at full 65W speed. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec.,description_mismatch,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Zero power output from the USB-C port on the 20000mAh portable battery right out of the box.,battery_power,negative,high,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these braided USB4 cable on the first try. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the 20000mAh portable battery. Would not recommend.,battery_power,neutral,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside.,logistics_delivery,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open after two days, huge fire risk. Support has not replied yet.",heating_safety,negative,high,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this fast charging station.,heating_safety,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged.,packaging_damage,negative,high,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the MagSafe power bank. Very disappointed.,battery_power,negative,high,curated_3c_train_v1
+The USB-C PD 3.1 cord overheats severely after ten minutes and is too hot to touch. Support has not replied yet.,heating_safety,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin.,quality_material,neutral,low,curated_3c_train_v1
+The foldable travel charger completely bricked and refuses to turn on or hold a charge. Very disappointed.,battery_power,negative,high,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Highly recommend!",positive_praise,positive,low,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open.,packaging_damage,negative,high,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely on the first try, only the trickle port still gives power. Needs better quality control.",battery_power,negative,high,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room.,connectivity,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly.,positive_praise,positive,low,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+Best Qi2 wireless charger I have owned — reliable battery life and clean minimal design. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Inner plastic blister cracked completely and the fast charging station rattled loose inside. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Support has not replied yet.,heating_safety,negative,high,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered.,logistics_delivery,negative,medium,curated_3c_train_v1
+The MagSafe power bank is not as described — it only outputs 30W instead of advertised 65W. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Inner plastic blister cracked completely and the MagSafe power bank rattled loose inside.,packaging_damage,negative,high,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+"Noticeably warm while charging two laptops, definitely hotter than expected. Would not recommend.",heating_safety,neutral,high,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these MagSafe power bank after a month of light use. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+Shipping took longer than promised by four business days. Very disappointed.,logistics_delivery,neutral,low,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these fast charging station after two days. Please fix this batch.,connectivity,negative,medium,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely.,logistics_delivery,negative,medium,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room.,connectivity,negative,medium,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the Qi2 wireless charger.,battery_power,neutral,low,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+Best magnetic phone case I have owned — reliable battery life and clean minimal design. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the braided USB4 cable. Support has not replied yet.,battery_power,neutral,low,curated_3c_train_v1
+Zero power output from the USB-C port on the USB-C PD 3.1 cord after two days.,battery_power,negative,high,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Not worth the price.",connectivity,neutral,low,curated_3c_train_v1
+Works great and arrived in good condition.,positive_praise,positive,low,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging.,heating_safety,negative,high,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Please fix this batch.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection.",packaging_damage,negative,high,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+The USB-C PD 3.1 cord is not as described — it only outputs 30W instead of advertised 65W. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Made a loud buzzing noise and got scorching hot charging a single tablet. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+Prongs bent easily when pulling the wireless earbuds out of a standard wall outlet. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Needs better quality control.,description_mismatch,negative,medium,curated_3c_train_v1
+The wireless earbuds stopped charging my phone after three charges. Would not recommend.,battery_power,negative,high,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these 20000mAh portable battery during my business trip. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port.,heating_safety,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Not worth the price.",connectivity,neutral,low,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Not worth the price.,packaging_damage,negative,high,curated_3c_train_v1
+Magnetic ring peeled right off the back of the magnetic phone case during my business trip. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the 65W GaN charger. Please fix this batch.,battery_power,negative,high,curated_3c_train_v1
+The fast charging station is not as described — it only outputs 30W instead of advertised 65W. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the Qi2 wireless charger after two days. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+CarPlay disconnects constantly using this 20000mAh portable battery on the highway.,connectivity,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently after three charges.,connectivity,negative,medium,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+The ANC headphones stopped charging my phone after a month of light use. Not worth the price.,battery_power,negative,high,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Would not recommend.,connectivity,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount.",description_mismatch,negative,medium,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the ANC headphones.,positive_praise,positive,low,curated_3c_train_v1
+The ANC headphones stopped charging my phone after a month of light use.,battery_power,negative,high,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory. Very disappointed.,quality_material,negative,medium,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved.,connectivity,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+Best 100W USB-C wall adapter I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Very disappointed.",connectivity,neutral,low,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Please fix this batch.,logistics_delivery,negative,medium,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged. Support has not replied yet.,battery_power,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Very disappointed.,packaging_damage,negative,high,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all. Needs better quality control.,description_mismatch,negative,medium,curated_3c_train_v1
+Shipping took longer than promised by four business days. Would not recommend.,logistics_delivery,neutral,low,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Please fix this batch.,packaging_damage,neutral,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside.,logistics_delivery,negative,medium,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke.,packaging_damage,negative,high,curated_3c_train_v1
+Works great and arrived in good condition. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Not worth the price.,heating_safety,negative,high,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Needs better quality control.,quality_material,negative,medium,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port. Needs better quality control.,heating_safety,negative,high,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+Works great and arrived in good condition. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake. Returning it today.",connectivity,neutral,low,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises.,positive_praise,positive,low,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest. Support has not replied yet.,description_mismatch,neutral,low,curated_3c_train_v1
+Shipping took longer than promised by four business days.,logistics_delivery,neutral,low,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package.,logistics_delivery,negative,medium,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest. Very disappointed.,description_mismatch,neutral,low,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my wireless earbuds. Not worth the price.",battery_power,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the foldable travel charger on the first try.,quality_material,negative,medium,curated_3c_train_v1
+Thermal throttling kicks in constantly and the casing melts near the USB port. Please fix this batch.,heating_safety,negative,high,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged.,battery_power,negative,high,curated_3c_train_v1
+"PD 3.1 output died completely last night, only the trickle port still gives power.",battery_power,negative,high,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier.,logistics_delivery,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+The fast charging station overheats severely after ten minutes and is too hot to touch.,heating_safety,negative,high,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Would not recommend.,quality_material,neutral,low,curated_3c_train_v1
+Best ANC headphones I have owned — reliable battery life and clean minimal design. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+The ANC headphones completely bricked and refuses to turn on or hold a charge.,battery_power,negative,high,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these 65W GaN charger after three charges.,connectivity,negative,medium,curated_3c_train_v1
+Outer carton was smashed flat during shipping and the seal was torn open. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief.,quality_material,negative,medium,curated_3c_train_v1
+The parcel arrived two weeks late and missed the trip completely. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+It takes forever to recharge and drains overnight even when unplugged. Please fix this batch.,battery_power,negative,high,curated_3c_train_v1
+"PD 3.1 output died completely during my business trip, only the trickle port still gives power. Would not recommend.",battery_power,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+The braided USB4 cable cable broke apart at the connector joint within one week. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Would not recommend.",packaging_damage,negative,high,curated_3c_train_v1
+"The battery swelled up and popped the seam open on the first try, huge fire risk.",heating_safety,negative,high,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all.,description_mismatch,negative,medium,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Please fix this batch.",packaging_damage,negative,high,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my USB-C PD 3.1 cord. Needs better quality control.",battery_power,negative,high,curated_3c_train_v1
+Hinge feels wobbly and loose; the build quality is rough and poorly finished. Support has not replied yet.,quality_material,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+CarPlay disconnects constantly using this USB-C PD 3.1 cord on the highway. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my wireless earbuds. Please fix this batch.",battery_power,negative,high,curated_3c_train_v1
+Color and dimensions do not match the listing pictures at all.,description_mismatch,negative,medium,curated_3c_train_v1
+Love this 20000mAh portable battery! Sturdy braided build and charges my MacBook at full 65W speed. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Prongs bent easily when pulling the ANC headphones out of a standard wall outlet.,quality_material,negative,medium,curated_3c_train_v1
+Prongs bent easily when pulling the 65W GaN charger out of a standard wall outlet.,quality_material,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier.,logistics_delivery,negative,medium,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this USB-C PD 3.1 cord.,heating_safety,negative,high,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title. Please fix this batch.,description_mismatch,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out.,logistics_delivery,negative,medium,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec.,description_mismatch,negative,medium,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Not worth the price.",description_mismatch,negative,medium,curated_3c_train_v1
+Magnetic ring peeled right off the back of the foldable travel charger after a month of light use. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+Cable length is only 3 feet instead of the 6 feet stated in the title.,description_mismatch,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent. Returning it today.,connectivity,negative,medium,curated_3c_train_v1
+"The battery swelled up and popped the seam open last night, huge fire risk. Returning it today.",heating_safety,negative,high,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+The MagSafe power bank completely bricked and refuses to turn on or hold a charge.,battery_power,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell.,packaging_damage,negative,high,curated_3c_train_v1
+Best 100W USB-C wall adapter I have owned — reliable battery life and clean minimal design. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+"PD 3.1 output died completely after three charges, only the trickle port still gives power. Please fix this batch.",battery_power,negative,high,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this Qi2 wireless charger.,heating_safety,negative,high,curated_3c_train_v1
+Battery capacity of this Qi2 wireless charger dies before lunch and barely holds 40 percent charge. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the Qi2 wireless charger.,battery_power,negative,high,curated_3c_train_v1
+"The battery swelled up and popped the seam open after three charges, huge fire risk. Not worth the price.",heating_safety,negative,high,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room.,connectivity,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out.,logistics_delivery,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Best foldable travel charger I have owned — reliable battery life and clean minimal design. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+Zero power output from the USB-C port on the wireless earbuds during my business trip.,battery_power,negative,high,curated_3c_train_v1
+Bluetooth keeps disconnecting during calls with these 20000mAh portable battery on the first try. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Support has not replied yet.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Not worth the price.,description_mismatch,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match. Five stars from me.",positive_praise,positive,low,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+Best fast charging station I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the wireless earbuds.,positive_praise,positive,low,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the wireless earbuds. Support has not replied yet.,battery_power,neutral,low,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging. Not worth the price.,heating_safety,negative,high,curated_3c_train_v1
+Shipping took longer than promised by four business days.,logistics_delivery,neutral,low,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use.,quality_material,negative,medium,curated_3c_train_v1
+"Very satisfied with the performance, no overheating and exact spec match.",positive_praise,positive,low,curated_3c_train_v1
+Best wireless earbuds I have owned — reliable battery life and clean minimal design. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories.,packaging_damage,negative,high,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the ANC headphones. Would definitely buy again.,positive_praise,positive,low,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall.,heating_safety,negative,high,curated_3c_train_v1
+Fulfillment sent an empty envelope with nothing inside. Very disappointed.,logistics_delivery,negative,medium,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly.,connectivity,negative,medium,curated_3c_train_v1
+The outer box had a small dent but the inner foam kept it intact. Please fix this batch.,packaging_damage,neutral,high,curated_3c_train_v1
+Terrible packaging — flimsy mailer bag offered no cushion so the box broke. Support has not replied yet.,packaging_damage,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+Shipping took longer than promised by four business days. Support has not replied yet.,logistics_delivery,neutral,low,curated_3c_train_v1
+"Arrived early in neat protective packaging, excellent build quality.",positive_praise,positive,low,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories.,packaging_damage,negative,high,curated_3c_train_v1
+"PD 3.1 output died completely during my business trip, only the trickle port still gives power.",battery_power,negative,high,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory.,quality_material,negative,medium,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Returning it today.,heating_safety,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent.,connectivity,negative,medium,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin. Support has not replied yet.,quality_material,neutral,low,curated_3c_train_v1
+"MagSafe magnets are way weaker than advertised, falls off my car mount. Needs better quality control.",description_mismatch,negative,medium,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Very disappointed.,logistics_delivery,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely after three charges, only the trickle port still gives power. Not worth the price.",battery_power,negative,high,curated_3c_train_v1
+My phone gave a high temperature warning immediately on this 20000mAh portable battery. Support has not replied yet.,heating_safety,negative,high,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently after a month of light use.,connectivity,negative,medium,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+Best braided USB4 cable I have owned — reliable battery life and clean minimal design. Works with my laptop and phone.,positive_praise,positive,low,curated_3c_train_v1
+Best USB-C PD 3.1 cord I have owned — reliable battery life and clean minimal design. Highly recommend!,positive_praise,positive,low,curated_3c_train_v1
+Inner plastic blister cracked completely and the braided USB4 cable rattled loose inside.,packaging_damage,negative,high,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories. Please fix this batch.,packaging_damage,negative,high,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Support has not replied yet.,description_mismatch,negative,medium,curated_3c_train_v1
+Box arrived crumpled with torn cardboard flaps and loose accessories.,packaging_damage,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Best 20000mAh portable battery I have owned — reliable battery life and clean minimal design. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord.,description_mismatch,negative,medium,curated_3c_train_v1
+Works decently but slightly bulkier than the listing photos suggest. Support has not replied yet.,description_mismatch,neutral,low,curated_3c_train_v1
+"The battery swelled up and popped the seam open on the first try, huge fire risk. Would not recommend.",heating_safety,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently on the first try.,connectivity,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely after a month of light use, only the trickle port still gives power. Needs better quality control.",battery_power,negative,high,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord. Returning it today.,description_mismatch,negative,medium,curated_3c_train_v1
+Smells like burning plastic and sparked once when plugged into the wall. Would not recommend.,heating_safety,negative,high,curated_3c_train_v1
+Scratched aluminum finish with sharp seams straight from the factory. Would not recommend.,quality_material,negative,medium,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier.,logistics_delivery,negative,medium,curated_3c_train_v1
+The magnetic phone case completely bricked and refuses to turn on or hold a charge. Needs better quality control.,battery_power,negative,high,curated_3c_train_v1
+Corners of the box were completely destroyed and scratched the product shell. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the Qi2 wireless charger.,positive_praise,positive,low,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use.,quality_material,negative,medium,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+Received a crushed retail box that looked already opened and damaged. Returning it today.,packaging_damage,negative,high,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently right out of the box. Needs better quality control.,connectivity,negative,medium,curated_3c_train_v1
+Only one side pairs to my phone while the other stays silent.,connectivity,negative,medium,curated_3c_train_v1
+"Noticeably warm while charging two laptops, definitely hotter than expected. Would not recommend.",heating_safety,neutral,high,curated_3c_train_v1
+"Fast charging never triggers, stuck at 5W slow trickle charge on my foldable travel charger. Please fix this batch.",battery_power,negative,high,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Very disappointed.,logistics_delivery,negative,medium,curated_3c_train_v1
+Charging speed drops slightly when two devices are connected to the 20000mAh portable battery. Needs better quality control.,battery_power,neutral,low,curated_3c_train_v1
+Delivery was delayed twice with no tracking updates from the carrier. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Exceeds expectations.",positive_praise,positive,low,curated_3c_train_v1
+The magnetic phone case is not as described — it only outputs 30W instead of advertised 65W. Very disappointed.,description_mismatch,negative,medium,curated_3c_train_v1
+Dangerous overheating hazard — the GaN block burned my fingers during charging.,heating_safety,negative,high,curated_3c_train_v1
+Shipping took longer than promised by four business days. Returning it today.,logistics_delivery,neutral,low,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair. Needs better quality control.,packaging_damage,negative,high,curated_3c_train_v1
+Works great and arrived in good condition.,positive_praise,positive,low,curated_3c_train_v1
+Love this MagSafe power bank! Sturdy braided build and charges my MacBook at full 65W speed. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+"Package came torn, dented, and soaking wet with zero bubble wrap protection. Would not recommend.",packaging_damage,negative,high,curated_3c_train_v1
+Battery capacity of this wireless earbuds dies before lunch and barely holds 40 percent charge.,battery_power,negative,high,curated_3c_train_v1
+Missing the USB-C cable and manual inside the sealed package. Needs better quality control.,logistics_delivery,negative,medium,curated_3c_train_v1
+Charge level jumps from 80% straight to 12% after unplugging the MagSafe power bank.,battery_power,negative,high,curated_3c_train_v1
+Best MagSafe power bank I have owned — reliable battery life and clean minimal design. Exceeds expectations.,positive_praise,positive,low,curated_3c_train_v1
+The USB-C connector is loose and drops data connection whenever moved. Very disappointed.,connectivity,negative,medium,curated_3c_train_v1
+Battery capacity of this braided USB4 cable dies before lunch and barely holds 40 percent charge.,battery_power,negative,high,curated_3c_train_v1
+Received the wrong color and wrong wattage model than what I ordered. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+Audio lag and bluetooth dropouts happen when walking across the room.,connectivity,negative,medium,curated_3c_train_v1
+Battery capacity of this foldable travel charger dies before lunch and barely holds 40 percent charge.,battery_power,negative,high,curated_3c_train_v1
+Qi2 magnetic alignment disconnects wireless charging intermittently last night. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Love this fast charging station! Sturdy braided build and charges my MacBook at full 65W speed.,positive_praise,positive,low,curated_3c_train_v1
+Crystal clear sound and rock solid Bluetooth 5.3 connection on the 65W GaN charger. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Not worth the price.,logistics_delivery,negative,medium,curated_3c_train_v1
+Solid everyday accessory that does exactly what the listing promises. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+Listing photos showed a braided cable but I received a plain rubber cord.,description_mismatch,negative,medium,curated_3c_train_v1
+Actual capacity tested at 11000mAh instead of the claimed 20000mAh spec. Needs better quality control.,description_mismatch,negative,medium,curated_3c_train_v1
+"Product page promised ANC silence and multi-point, neither feature works as listed.",description_mismatch,negative,medium,curated_3c_train_v1
+"Super fast GaN charging, compact foldable plug, and runs cool all night. Works with my laptop and phone.",positive_praise,positive,low,curated_3c_train_v1
+The fast charging station overheats severely after ten minutes and is too hot to touch.,heating_safety,negative,high,curated_3c_train_v1
+The plug wiggles inside the port and loses handshake signal randomly. Not worth the price.,connectivity,negative,medium,curated_3c_train_v1
+Battery capacity of this magnetic phone case dies before lunch and barely holds 40 percent charge. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+Inner plastic blister cracked completely and the ANC headphones rattled loose inside. Would not recommend.,packaging_damage,negative,high,curated_3c_train_v1
+"Noticeably warm while charging two laptops, definitely hotter than expected. Very disappointed.",heating_safety,neutral,high,curated_3c_train_v1
+Cheap flimsy plastic casing cracked in half during normal daily use. Please fix this batch.,quality_material,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely within one week, only the trickle port still gives power.",battery_power,negative,high,curated_3c_train_v1
+"Initial pairing took two tries, slightly finicky Bluetooth handshake.",connectivity,neutral,low,curated_3c_train_v1
+CarPlay disconnects constantly using this 65W GaN charger on the highway. Please fix this batch.,connectivity,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing. Returning it today.,quality_material,negative,medium,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out.,logistics_delivery,negative,medium,curated_3c_train_v1
+Button stopped clicking and fell inside the shell after light pressing.,quality_material,negative,medium,curated_3c_train_v1
+Braided jacket frayed quickly and exposed bare copper wire near the strain relief. Not worth the price.,quality_material,negative,medium,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Great value for the money.,positive_praise,positive,low,curated_3c_train_v1
+The Qi2 wireless charger completely bricked and refuses to turn on or hold a charge. Returning it today.,battery_power,negative,high,curated_3c_train_v1
+The fast charging station cable broke apart at the connector joint right out of the box.,quality_material,negative,medium,curated_3c_train_v1
+"PD 3.1 output died completely last night, only the trickle port still gives power.",battery_power,negative,high,curated_3c_train_v1
+The box arrived crushed and the inner tray was bent beyond repair.,packaging_damage,negative,high,curated_3c_train_v1
+Left earbud loses pairing every few minutes and will not reconnect smoothly.,connectivity,negative,medium,curated_3c_train_v1
+The matte finish picks up fingerprints easily and feels a bit thin.,quality_material,neutral,low,curated_3c_train_v1
+MagSafe magnet holds firmly and Qi2 wireless charging works seamlessly. Five stars from me.,positive_praise,positive,low,curated_3c_train_v1
+Package sat at the warehouse for over a week before finally shipping out. Would not recommend.,logistics_delivery,negative,medium,curated_3c_train_v1
+Seller shipped only one item even though I paid for a two-pack bundle.,logistics_delivery,negative,medium,curated_3c_train_v1
+Best magnetic phone case I have owned — reliable battery life and clean minimal design.,positive_praise,positive,low,curated_3c_train_v1

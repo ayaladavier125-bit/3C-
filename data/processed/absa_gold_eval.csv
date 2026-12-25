@@ -1,0 +1,203 @@
+review_text,defect_label,sentiment,risk_level,source
+"Update: Finish arrived scratched with a loose, rattling wall prong.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"After testing, Compact, durable, and great value for traveling with multiple devices. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Shipment arrived ten days past the ETA and ruined my travel plans. Disappointed.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Refuses to power up my laptop and the battery indicator is dead.",battery_power,negative,high,curated_3c_gold_eval_v1
+"Honestly, Shipped box came completely squashed and the inner holder was shattered. Hope seller improves this.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Honestly, Shipped box came completely squashed and the inner holder was shattered. Hope seller improves this.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"After testing, Connector snapped clean off the cable housing after normal bending. Hope seller improves this.",quality_material,negative,medium,curated_3c_gold_eval_v1
+Arrived promptly in sturdy packaging and matches the listing perfectly.,positive_praise,positive,low,curated_3c_gold_eval_v1
+Opened the dented mailer to find a smashed box with no protective padding. Disappointed.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Honestly, Connector snapped clean off the cable housing after normal bending. Disappointed.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Does not match the photos — matte black requested, glossy gray received. Hope seller improves this.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Update: Delivers full fast charging speed, feels well-built, and stays cool. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Won't hold a charge past noon even after staying plugged in overnight. Disappointed.",battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Arrived promptly in sturdy packaging and matches the listing perfectly.",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Cardboard carton was torn apart and crushed flat on delivery. Disappointed.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"After testing, Cord keeps losing connection unless I hold the plug at an exact angle. Hope seller improves this.",connectivity,negative,medium,curated_3c_gold_eval_v1
+Update: Arrived promptly in sturdy packaging and matches the listing perfectly. Love it!,positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Too hot to unplug with bare hands during normal 65W charging.",heating_safety,negative,high,curated_3c_gold_eval_v1
+"Honestly, Connector snapped clean off the cable housing after normal bending. Hope seller improves this.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"After testing, Shell plastic cracked open and the internal latch feels cheap and fragile. Disappointed.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"After testing, Box was missing the travel pouch and charging cord promised in the kit. Hope seller improves this.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Does not match the photos — matte black requested, glossy gray received.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Cord keeps losing connection unless I hold the plug at an exact angle.,connectivity,negative,medium,curated_3c_gold_eval_v1
+Update: Box was missing the travel pouch and charging cord promised in the kit. Hope seller improves this.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"Delivers full fast charging speed, feels well-built, and stays cool. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Charging rate crawls slowly and never enters fast PD mode. Disappointed.",battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Nylon sleeve frayed right near the tip exposing wires underneath.",quality_material,negative,medium,curated_3c_gold_eval_v1
+Shell plastic cracked open and the internal latch feels cheap and fragile. Disappointed.,quality_material,negative,medium,curated_3c_gold_eval_v1
+"After testing, Shipment arrived ten days past the ETA and ruined my travel plans. Disappointed.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"After testing, Stopped outputting wattage on the primary USB-C slot within days.",battery_power,negative,high,curated_3c_gold_eval_v1
+Update: Audio cuts in and out whenever I turn my head outdoors. Hope seller improves this.,connectivity,negative,medium,curated_3c_gold_eval_v1
+Opened the dented mailer to find a smashed box with no protective padding. Hope seller improves this.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Compact, durable, and great value for traveling with multiple devices.",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Nylon sleeve frayed right near the tip exposing wires underneath. Hope seller improves this.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Compact, durable, and great value for traveling with multiple devices.",positive_praise,positive,low,curated_3c_gold_eval_v1
+Update: Won't hold a charge past noon even after staying plugged in overnight. Disappointed.,battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Carrier delayed my package repeatedly with missing scan updates. Hope seller improves this.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"After testing, Enclosure bloated slightly and radiated intense heat while idle. Disappointed.",heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Shipment arrived ten days past the ETA and ruined my travel plans.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"After testing, Constantly drops bluetooth signal during Zoom calls on my laptop.",connectivity,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Compact, durable, and great value for traveling with multiple devices. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+Wrong item shipped — ordered black 100W and got a white 20W plug. Disappointed.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Super reliable connection, clear audio, and comfortable for long flights.",positive_praise,positive,low,curated_3c_gold_eval_v1
+Update: Unit sparked at the socket and triggered an overheating safety shutoff. Hope seller improves this.,heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Constantly drops bluetooth signal during Zoom calls on my laptop. Hope seller improves this.",connectivity,negative,medium,curated_3c_gold_eval_v1
+Update: Won't hold a charge past noon even after staying plugged in overnight.,battery_power,negative,high,curated_3c_gold_eval_v1
+Update: Arrived promptly in sturdy packaging and matches the listing perfectly.,positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Enclosure bloated slightly and radiated intense heat while idle. Disappointed.",heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Nylon sleeve frayed right near the tip exposing wires underneath. Hope seller improves this.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"Update: Super reliable connection, clear audio, and comfortable for long flights. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Compact, durable, and great value for traveling with multiple devices. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Cardboard carton was torn apart and crushed flat on delivery.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Honestly, Shipped box came completely squashed and the inner holder was shattered.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Honestly, Compact, durable, and great value for traveling with multiple devices.",positive_praise,positive,low,curated_3c_gold_eval_v1
+Update: Refuses to power up my laptop and the battery indicator is dead. Disappointed.,battery_power,negative,high,curated_3c_gold_eval_v1
+"Honestly, Cord keeps losing connection unless I hold the plug at an exact angle. Hope seller improves this.",connectivity,negative,medium,curated_3c_gold_eval_v1
+Update: Shipped box came completely squashed and the inner holder was shattered. Hope seller improves this.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Honestly, Compact, durable, and great value for traveling with multiple devices. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Box was missing the travel pouch and charging cord promised in the kit.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Update: Wrong item shipped — ordered black 100W and got a white 20W plug. Disappointed.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"After testing, Outer sleeve ripped open with crushed corners on arrival.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+Shell plastic cracked open and the internal latch feels cheap and fragile. Disappointed.,quality_material,negative,medium,curated_3c_gold_eval_v1
+"After testing, Does not match the photos — matte black requested, glossy gray received. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Wrong item shipped — ordered black 100W and got a white 20W plug. Disappointed.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Pairing fails randomly and requires resetting the earbuds every morning. Disappointed.",connectivity,negative,medium,curated_3c_gold_eval_v1
+"After testing, Finish arrived scratched with a loose, rattling wall prong. Hope seller improves this.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Shipped box came completely squashed and the inner holder was shattered. Hope seller improves this.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Delivers full fast charging speed, feels well-built, and stays cool.",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Finish arrived scratched with a loose, rattling wall prong.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Opened the dented mailer to find a smashed box with no protective padding. Disappointed.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+Update: Enclosure bloated slightly and radiated intense heat while idle.,heating_safety,negative,high,curated_3c_gold_eval_v1
+Cardboard carton was torn apart and crushed flat on delivery. Disappointed.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+Tested output is half the wattage advertised in the product title. Disappointed.,description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Refuses to power up my laptop and the battery indicator is dead.",battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Stopped outputting wattage on the primary USB-C slot within days.",battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Super reliable connection, clear audio, and comfortable for long flights.",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Enclosure bloated slightly and radiated intense heat while idle. Hope seller improves this.",heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Pairing fails randomly and requires resetting the earbuds every morning.",connectivity,negative,medium,curated_3c_gold_eval_v1
+Nylon sleeve frayed right near the tip exposing wires underneath.,quality_material,negative,medium,curated_3c_gold_eval_v1
+Box was missing the travel pouch and charging cord promised in the kit.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Nylon sleeve frayed right near the tip exposing wires underneath. Hope seller improves this.,quality_material,negative,medium,curated_3c_gold_eval_v1
+Update: Cord keeps losing connection unless I hold the plug at an exact angle. Hope seller improves this.,connectivity,negative,medium,curated_3c_gold_eval_v1
+"After testing, Shipment arrived ten days past the ETA and ruined my travel plans.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Update: Carrier delayed my package repeatedly with missing scan updates.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Update: Connector snapped clean off the cable housing after normal bending.,quality_material,negative,medium,curated_3c_gold_eval_v1
+"After testing, Charging rate crawls slowly and never enters fast PD mode. Hope seller improves this.",battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Connector snapped clean off the cable housing after normal bending. Disappointed.",quality_material,negative,medium,curated_3c_gold_eval_v1
+Update: Stopped outputting wattage on the primary USB-C slot within days. Disappointed.,battery_power,negative,high,curated_3c_gold_eval_v1
+Update: Listing claimed Qi2 certification yet it charges at basic 5W speed.,description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Update: Pairing fails randomly and requires resetting the earbuds every morning. Hope seller improves this.,connectivity,negative,medium,curated_3c_gold_eval_v1
+Update: Pairing fails randomly and requires resetting the earbuds every morning.,connectivity,negative,medium,curated_3c_gold_eval_v1
+Update: Constantly drops bluetooth signal during Zoom calls on my laptop. Disappointed.,connectivity,negative,medium,curated_3c_gold_eval_v1
+"After testing, Listing claimed Qi2 certification yet it charges at basic 5W speed. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Update: Tested output is half the wattage advertised in the product title. Hope seller improves this.,description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Too hot to unplug with bare hands during normal 65W charging. Hope seller improves this.",heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Refuses to power up my laptop and the battery indicator is dead. Disappointed.",battery_power,negative,high,curated_3c_gold_eval_v1
+Shipped box came completely squashed and the inner holder was shattered. Disappointed.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+Got dangerously scorching hot after fifteen minutes and smelled burnt. Disappointed.,heating_safety,negative,high,curated_3c_gold_eval_v1
+Tested output is half the wattage advertised in the product title.,description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"After testing, Refuses to power up my laptop and the battery indicator is dead.",battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Carrier delayed my package repeatedly with missing scan updates. Hope seller improves this.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"After testing, Real cable length is shorter than the advertised specification. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"After testing, Does not match the photos — matte black requested, glossy gray received. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"After testing, Tested output is half the wattage advertised in the product title. Hope seller improves this.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Carrier delayed my package repeatedly with missing scan updates. Disappointed.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"After testing, Connector snapped clean off the cable housing after normal bending. Hope seller improves this.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"After testing, Stopped outputting wattage on the primary USB-C slot within days. Hope seller improves this.",battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Charging rate crawls slowly and never enters fast PD mode. Hope seller improves this.",battery_power,negative,high,curated_3c_gold_eval_v1
+Update: Unit sparked at the socket and triggered an overheating safety shutoff.,heating_safety,negative,high,curated_3c_gold_eval_v1
+"Honestly, Finish arrived scratched with a loose, rattling wall prong.",quality_material,negative,medium,curated_3c_gold_eval_v1
+Too hot to unplug with bare hands during normal 65W charging.,heating_safety,negative,high,curated_3c_gold_eval_v1
+"Honestly, Listing claimed Qi2 certification yet it charges at basic 5W speed. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"After testing, Listing claimed Qi2 certification yet it charges at basic 5W speed. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"After testing, Arrived promptly in sturdy packaging and matches the listing perfectly. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Carrier delayed my package repeatedly with missing scan updates. Hope seller improves this.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Wrong item shipped — ordered black 100W and got a white 20W plug. Hope seller improves this.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Charging rate crawls slowly and never enters fast PD mode.,battery_power,negative,high,curated_3c_gold_eval_v1
+Shell plastic cracked open and the internal latch feels cheap and fragile. Hope seller improves this.,quality_material,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Listing claimed Qi2 certification yet it charges at basic 5W speed. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Update: Delivers full fast charging speed, feels well-built, and stays cool. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Real cable length is shorter than the advertised specification.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Audio cuts in and out whenever I turn my head outdoors. Hope seller improves this.,connectivity,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Wrong item shipped — ordered black 100W and got a white 20W plug. Hope seller improves this.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Arrived promptly in sturdy packaging and matches the listing perfectly.",positive_praise,positive,low,curated_3c_gold_eval_v1
+Update: Constantly drops bluetooth signal during Zoom calls on my laptop.,connectivity,negative,medium,curated_3c_gold_eval_v1
+Outer sleeve ripped open with crushed corners on arrival. Disappointed.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+Update: Audio cuts in and out whenever I turn my head outdoors. Hope seller improves this.,connectivity,negative,medium,curated_3c_gold_eval_v1
+"After testing, Enclosure bloated slightly and radiated intense heat while idle. Disappointed.",heating_safety,negative,high,curated_3c_gold_eval_v1
+Unit sparked at the socket and triggered an overheating safety shutoff. Disappointed.,heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Real cable length is shorter than the advertised specification.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Delivers full fast charging speed, feels well-built, and stays cool. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+Update: Won't hold a charge past noon even after staying plugged in overnight. Disappointed.,battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Constantly drops bluetooth signal during Zoom calls on my laptop.",connectivity,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Cord keeps losing connection unless I hold the plug at an exact angle.",connectivity,negative,medium,curated_3c_gold_eval_v1
+"After testing, Got dangerously scorching hot after fifteen minutes and smelled burnt.",heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Carrier delayed my package repeatedly with missing scan updates. Hope seller improves this.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Stopped outputting wattage on the primary USB-C slot within days. Disappointed.,battery_power,negative,high,curated_3c_gold_eval_v1
+"Honestly, Shell plastic cracked open and the internal latch feels cheap and fragile.",quality_material,negative,medium,curated_3c_gold_eval_v1
+Nylon sleeve frayed right near the tip exposing wires underneath. Disappointed.,quality_material,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Tested output is half the wattage advertised in the product title. Hope seller improves this.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"After testing, Charging rate crawls slowly and never enters fast PD mode. Hope seller improves this.",battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Unit sparked at the socket and triggered an overheating safety shutoff. Disappointed.",heating_safety,negative,high,curated_3c_gold_eval_v1
+"Does not match the photos — matte black requested, glossy gray received. Hope seller improves this.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Update: Opened the dented mailer to find a smashed box with no protective padding. Disappointed.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+"After testing, Opened the dented mailer to find a smashed box with no protective padding.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+Update: Got dangerously scorching hot after fifteen minutes and smelled burnt. Disappointed.,heating_safety,negative,high,curated_3c_gold_eval_v1
+Shipped box came completely squashed and the inner holder was shattered.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+Update: Shipment arrived ten days past the ETA and ruined my travel plans. Disappointed.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"Update: Delivers full fast charging speed, feels well-built, and stays cool.",positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Connector snapped clean off the cable housing after normal bending. Disappointed.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"After testing, Tested output is half the wattage advertised in the product title. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Unit sparked at the socket and triggered an overheating safety shutoff. Disappointed.,heating_safety,negative,high,curated_3c_gold_eval_v1
+Cord keeps losing connection unless I hold the plug at an exact angle. Disappointed.,connectivity,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Won't hold a charge past noon even after staying plugged in overnight. Hope seller improves this.",battery_power,negative,high,curated_3c_gold_eval_v1
+Update: Shipment arrived ten days past the ETA and ruined my travel plans. Disappointed.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Audio cuts in and out whenever I turn my head outdoors. Hope seller improves this.,connectivity,negative,medium,curated_3c_gold_eval_v1
+Update: Constantly drops bluetooth signal during Zoom calls on my laptop.,connectivity,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Outer sleeve ripped open with crushed corners on arrival.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+Stopped outputting wattage on the primary USB-C slot within days. Disappointed.,battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Pairing fails randomly and requires resetting the earbuds every morning. Disappointed.",connectivity,negative,medium,curated_3c_gold_eval_v1
+Cardboard carton was torn apart and crushed flat on delivery. Disappointed.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+Update: Outer sleeve ripped open with crushed corners on arrival. Hope seller improves this.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+Update: Arrived promptly in sturdy packaging and matches the listing perfectly.,positive_praise,positive,low,curated_3c_gold_eval_v1
+"Super reliable connection, clear audio, and comfortable for long flights. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Finish arrived scratched with a loose, rattling wall prong. Hope seller improves this.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Wrong item shipped — ordered black 100W and got a white 20W plug.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Opened the dented mailer to find a smashed box with no protective padding. Disappointed.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Honestly, Box was missing the travel pouch and charging cord promised in the kit. Hope seller improves this.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Update: Too hot to unplug with bare hands during normal 65W charging. Hope seller improves this.,heating_safety,negative,high,curated_3c_gold_eval_v1
+"Honestly, Shell plastic cracked open and the internal latch feels cheap and fragile.",quality_material,negative,medium,curated_3c_gold_eval_v1
+Update: Shipment arrived ten days past the ETA and ruined my travel plans. Disappointed.,logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Update: Pairing fails randomly and requires resetting the earbuds every morning. Disappointed.,connectivity,negative,medium,curated_3c_gold_eval_v1
+"Update: Super reliable connection, clear audio, and comfortable for long flights. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+Charging rate crawls slowly and never enters fast PD mode. Disappointed.,battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Box was missing the travel pouch and charging cord promised in the kit. Hope seller improves this.",logistics_delivery,negative,medium,curated_3c_gold_eval_v1
+Too hot to unplug with bare hands during normal 65W charging.,heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Real cable length is shorter than the advertised specification. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Arrived promptly in sturdy packaging and matches the listing perfectly.",positive_praise,positive,low,curated_3c_gold_eval_v1
+Real cable length is shorter than the advertised specification. Disappointed.,description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Outer sleeve ripped open with crushed corners on arrival. Disappointed.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Compact, durable, and great value for traveling with multiple devices.",positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Listing claimed Qi2 certification yet it charges at basic 5W speed. Hope seller improves this.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"After testing, Delivers full fast charging speed, feels well-built, and stays cool.",positive_praise,positive,low,curated_3c_gold_eval_v1
+Got dangerously scorching hot after fifteen minutes and smelled burnt. Disappointed.,heating_safety,negative,high,curated_3c_gold_eval_v1
+"After testing, Super reliable connection, clear audio, and comfortable for long flights. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+Update: Refuses to power up my laptop and the battery indicator is dead. Hope seller improves this.,battery_power,negative,high,curated_3c_gold_eval_v1
+"Delivers full fast charging speed, feels well-built, and stays cool.",positive_praise,positive,low,curated_3c_gold_eval_v1
+Constantly drops bluetooth signal during Zoom calls on my laptop. Hope seller improves this.,connectivity,negative,medium,curated_3c_gold_eval_v1
+"After testing, Outer sleeve ripped open with crushed corners on arrival.",packaging_damage,negative,high,curated_3c_gold_eval_v1
+"After testing, Does not match the photos — matte black requested, glossy gray received. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Update: Audio cuts in and out whenever I turn my head outdoors. Hope seller improves this.,connectivity,negative,medium,curated_3c_gold_eval_v1
+Tested output is half the wattage advertised in the product title.,description_mismatch,negative,medium,curated_3c_gold_eval_v1
+Cardboard carton was torn apart and crushed flat on delivery. Hope seller improves this.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+Cardboard carton was torn apart and crushed flat on delivery. Disappointed.,packaging_damage,negative,high,curated_3c_gold_eval_v1
+"Honestly, Audio cuts in and out whenever I turn my head outdoors. Disappointed.",connectivity,negative,medium,curated_3c_gold_eval_v1
+"After testing, Refuses to power up my laptop and the battery indicator is dead. Disappointed.",battery_power,negative,high,curated_3c_gold_eval_v1
+Update: Won't hold a charge past noon even after staying plugged in overnight.,battery_power,negative,high,curated_3c_gold_eval_v1
+"After testing, Finish arrived scratched with a loose, rattling wall prong. Disappointed.",quality_material,negative,medium,curated_3c_gold_eval_v1
+"Update: Super reliable connection, clear audio, and comfortable for long flights.",positive_praise,positive,low,curated_3c_gold_eval_v1
+"Honestly, Super reliable connection, clear audio, and comfortable for long flights. Love it!",positive_praise,positive,low,curated_3c_gold_eval_v1
+"After testing, Real cable length is shorter than the advertised specification. Disappointed.",description_mismatch,negative,medium,curated_3c_gold_eval_v1
+"Honestly, Got dangerously scorching hot after fifteen minutes and smelled burnt. Disappointed.",heating_safety,negative,high,curated_3c_gold_eval_v1

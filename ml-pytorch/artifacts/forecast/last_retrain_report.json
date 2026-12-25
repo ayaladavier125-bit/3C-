@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "model_version": "gru-attn-q-20261225130258",
+  "target_type": "actual_sales_units",
+  "data_source": "model_prediction",
+  "generated_at": "2026-12-25T13:02:58.142864",
+  "updated_skus": [
+    "SIM-001",
+    "SIM-002",
+    "SIM-003",
+    "SIM-004",
+    "SIM-005"
+  ],
+  "rows_written": 70,
+  "train_mae": 3.5817,
+  "train_smape": 0.1092,
+  "train_picp_80": 0.7939,
+  "elapsed_seconds": 9.59,
+  "message": "已完成 5 个 SKU 的轻量 GRU+Attention 分位数模型重训，共写入 70 条 14 天真实销量预测（target_type=actual_sales_units）。"
+}

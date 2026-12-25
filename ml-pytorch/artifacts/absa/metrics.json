@@ -1,0 +1,196 @@
+{
+  "model_version": "absa-dual-task-onnx-v1.0.0",
+  "data_origin": "generated_curated_3c_v1",
+  "train_size": 1310,
+  "gold_eval_size": 202,
+  "elapsed_seconds": 9.58,
+  "benchmarks": {
+    "mock_rules_1_0_0": {
+      "defect": {
+        "accuracy": 0.7772,
+        "macro_precision": 0.8391,
+        "macro_recall": 0.7838,
+        "macro_f1": 0.7801,
+        "weighted_f1": 0.7734
+      },
+      "sentiment": {
+        "accuracy": 0.8713,
+        "macro_precision": 0.7607,
+        "macro_recall": 0.8221,
+        "macro_f1": 0.7849,
+        "weighted_f1": 0.878
+      }
+    },
+    "tfidf_logreg": {
+      "defect": {
+        "accuracy": 0.9109,
+        "macro_precision": 0.897,
+        "macro_recall": 0.8986,
+        "macro_f1": 0.8947,
+        "weighted_f1": 0.9066
+      },
+      "sentiment": {
+        "accuracy": 0.9653,
+        "macro_precision": 0.6552,
+        "macro_recall": 0.6022,
+        "macro_f1": 0.6254,
+        "weighted_f1": 0.9665
+      }
+    },
+    "pytorch_dual_task_onnx": {
+      "defect": {
+        "accuracy": 0.8119,
+        "macro_precision": 0.8657,
+        "macro_recall": 0.8087,
+        "macro_f1": 0.8097,
+        "weighted_f1": 0.821
+      },
+      "sentiment": {
+        "accuracy": 0.9901,
+        "macro_precision": 0.9942,
+        "macro_recall": 0.9688,
+        "macro_f1": 0.9809,
+        "weighted_f1": 0.99
+      },
+      "pytorch_onnx_max_abs_diff": 4.29e-06
+    }
+  },
+  "per_class_defect_onnx": {
+    "battery_power": {
+      "precision": 1.0,
+      "recall": 0.68,
+      "f1-score": 0.8095,
+      "support": 25.0
+    },
+    "connectivity": {
+      "precision": 1.0,
+      "recall": 0.64,
+      "f1-score": 0.7805,
+      "support": 25.0
+    },
+    "packaging_damage": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 25.0
+    },
+    "quality_material": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1-score": 0.8889,
+      "support": 25.0
+    },
+    "heating_safety": {
+      "precision": 0.413,
+      "recall": 0.95,
+      "f1-score": 0.5758,
+      "support": 20.0
+    },
+    "logistics_delivery": {
+      "precision": 0.75,
+      "recall": 0.48,
+      "f1-score": 0.5854,
+      "support": 25.0
+    },
+    "description_mismatch": {
+      "precision": 0.8214,
+      "recall": 0.92,
+      "f1-score": 0.8679,
+      "support": 25.0
+    },
+    "positive_praise": {
+      "precision": 0.9412,
+      "recall": 1.0,
+      "f1-score": 0.9697,
+      "support": 32.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      17,
+      0,
+      0,
+      0,
+      7,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      16,
+      0,
+      0,
+      2,
+      0,
+      5,
+      2
+    ],
+    [
+      0,
+      0,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      20,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      19,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      13,
+      12,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      23,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      32
+    ]
+  ],
+  "artifacts": {
+    "onnx_model": "ml-pytorch\\artifacts\\absa\\absa_model.onnx",
+    "tokenizer": "ml-pytorch\\artifacts\\absa\\tokenizer.json",
+    "label_map": "ml-pytorch\\artifacts\\absa\\label_map.json",
+    "confusion_matrix_png": "ml-pytorch\\artifacts\\absa\\confusion_matrix.png"
+  }
+}
