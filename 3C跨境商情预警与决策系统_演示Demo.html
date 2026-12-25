@@ -1,0 +1,4625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3C 跨境商情预警与决策系统 · FDE Decision Copilot</title>
+<style>
+  :root {
+    --bg:        #070B14;
+    --bg-grid:   rgba(34,211,238,.045);
+    --panel:     #0E1626;
+    --panel-2:   #121C30;
+    --line:      rgba(56,189,248,.14);
+    --text:      #E6F0FA;
+    --dim:       #8FA3BF;
+    --cyan:      #22D3EE;
+    --blue:      #3B82F6;
+    --red:       #F43F5E;
+    --amber:     #F5A524;
+    --green:     #22C55E;
+    --purple:    #A78BFA;
+
+    /* 层次与玻璃拟态派生变量 */
+    --surface-glass: linear-gradient(180deg, rgba(18, 28, 48, .82) 0%, rgba(11, 18, 32, .92) 100%);
+    --surface-raised: linear-gradient(180deg, rgba(24, 36, 62, .85) 0%, rgba(16, 25, 44, .92) 100%);
+    --border-subtle: rgba(148, 163, 184, .12);
+    --border-strong: rgba(56, 189, 248, .28);
+    --shadow-card: 0 12px 32px -12px rgba(2, 6, 16, .68), 0 1px 0 rgba(255, 255, 255, .04) inset;
+    --shadow-hover: 0 18px 40px -14px rgba(2, 6, 16, .82), 0 0 0 1px rgba(34, 211, 238, .22), 0 1px 0 rgba(255, 255, 255, .08) inset;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* 多层深空环境光 + 精致微点阵背景 */
+  body {
+    background-image:
+      radial-gradient(ellipse 68% 42% at 18% -6%, rgba(34, 211, 238, .11), transparent 64%),
+      radial-gradient(ellipse 56% 38% at 86% -4%, rgba(59, 130, 246, .10), transparent 62%),
+      radial-gradient(ellipse 48% 35% at 50% 105%, rgba(167, 139, 250, .06), transparent 65%),
+      radial-gradient(rgba(56, 189, 248, .13) 0.75px, transparent 0.75px),
+      repeating-linear-gradient(0deg, var(--bg-grid) 0px, var(--bg-grid) 1px, transparent 1px, transparent 48px),
+      repeating-linear-gradient(90deg, var(--bg-grid) 0px, var(--bg-grid) 1px, transparent 1px, transparent 48px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+    padding-bottom: 38px;
+  }
+
+  .num, td.num, th.num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(7, 11, 20, .5);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(143, 163, 191, .24);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, .45);
+  }
+
+  /* ==================== 顶部指挥台导航栏 ==================== */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 64px;
+    background: rgba(7, 11, 20, .78);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid rgba(148, 163, 184, .12);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .42);
+  }
+
+  .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 5%, rgba(34, 211, 238, .35) 35%, rgba(59, 130, 246, .35) 65%, transparent 95%);
+    pointer-events: none;
+  }
+
+  .header-inner {
+    max-width: 1680px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(34, 211, 238, .22), rgba(59, 130, 246, .14) 55%, rgba(167, 139, 250, .20));
+    border: 1px solid rgba(34, 211, 238, .35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(34, 211, 238, .22), inset 0 1px 0 rgba(255, 255, 255, .2);
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .25px;
+    background: linear-gradient(90deg, #F8FBFF 0%, #CBE8FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+  }
+
+  .brand-sub-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1px;
+  }
+
+  .brand-sub {
+    font-size: 10.5px;
+    color: var(--cyan);
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: .9;
+  }
+
+  .brand-ver {
+    font-size: 10px;
+    color: var(--dim);
+    padding: 0 5px;
+    border-radius: 4px;
+    background: rgba(148, 163, 184, .1);
+    border: 1px solid rgba(148, 163, 184, .16);
+  }
+
+  /* 现代胶囊式分段导航栏 */
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 11px;
+    background: rgba(14, 22, 38, .82);
+    border: 1px solid rgba(148, 163, 184, .13);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .45);
+    flex-shrink: 0;
+  }
+
+  .nav-tab {
+    position: relative;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--dim);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, .04);
+  }
+
+  .nav-tab:active {
+    transform: translateY(1px);
+  }
+
+  .nav-tab.active {
+    color: var(--cyan);
+    font-weight: 600;
+    background: linear-gradient(180deg, rgba(34, 211, 238, .15) 0%, rgba(34, 211, 238, .06) 100%);
+    border-color: rgba(34, 211, 238, .3);
+    box-shadow: 0 2px 12px rgba(34, 211, 238, .12), inset 0 1px 0 rgba(255, 255, 255, .1);
+  }
+
+  .nav-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    border-radius: 2px;
+  }
+
+  .nav-kbd {
+    font-size: 10px;
+    color: var(--dim);
+    background: rgba(7, 11, 20, .55);
+    border: 1px solid rgba(143, 163, 191, .18);
+    border-radius: 4px;
+    padding: 0 4px;
+    line-height: 15px;
+    opacity: .72;
+  }
+
+  .nav-tab.active .nav-kbd {
+    border-color: rgba(34, 211, 238, .38);
+    color: var(--cyan);
+    opacity: 1;
+  }
+
+  .notify-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 10px rgba(244, 63, 94, .95);
+    display: none;
+    flex-shrink: 0;
+  }
+
+  .notify-dot.show {
+    display: inline-block;
+    animation: pulseRed 1.6s ease-in-out infinite;
+  }
+
+  /* 顶部右侧遥测与危机按钮 */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .telemetry-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(14, 22, 38, .78);
+    border: 1px solid rgba(148, 163, 184, .12);
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  .telemetry-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .telemetry-item strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .telemetry-div {
+    width: 1px;
+    height: 10px;
+    background: rgba(148, 163, 184, .18);
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(34, 197, 94, .85);
+    animation: pulseGreen 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGreen {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .42; transform: scale(.8); }
+  }
+
+  @keyframes pulseRed {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .35; transform: scale(1.28); }
+  }
+
+  .clock {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(18, 28, 48, .85);
+    border: 1px solid rgba(148, 163, 184, .16);
+    padding: 5px 10px;
+    border-radius: 8px;
+    min-width: 78px;
+    text-align: center;
+    letter-spacing: .5px;
+  }
+
+  /* 通用精致按钮 */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+    color: var(--text);
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+    transition: all 170ms ease-out;
+  }
+
+  .btn:hover:not(:disabled) {
+    border-color: rgba(34, 211, 238, .48);
+    background: rgba(34, 211, 238, .12);
+    color: var(--cyan);
+    box-shadow: 0 4px 14px rgba(34, 211, 238, .14), inset 0 1px 0 rgba(255, 255, 255, .1);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+  }
+
+  .btn-cyan {
+    border-color: rgba(34, 211, 238, .38);
+    background: linear-gradient(180deg, rgba(34, 211, 238, .15) 0%, rgba(34, 211, 238, .06) 100%);
+    color: var(--cyan);
+  }
+
+  .btn-cyan:hover:not(:disabled) {
+    border-color: var(--cyan);
+    background: linear-gradient(180deg, rgba(34, 211, 238, .25) 0%, rgba(34, 211, 238, .12) 100%);
+    color: #fff;
+  }
+
+  .btn-primary {
+    border-color: rgba(34, 211, 238, .55);
+    background: linear-gradient(135deg, rgba(34, 211, 238, .28) 0%, rgba(59, 130, 246, .34) 100%);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgba(34, 211, 238, .42) 0%, rgba(59, 130, 246, .48) 100%);
+    box-shadow: 0 6px 20px rgba(34, 211, 238, .25), inset 0 1px 0 rgba(255, 255, 255, .2);
+  }
+
+  .btn-danger-outline {
+    border-color: rgba(244, 63, 94, .48);
+    background: linear-gradient(180deg, rgba(244, 63, 94, .16) 0%, rgba(244, 63, 94, .06) 100%);
+    color: #FDA4AF;
+    font-weight: 600;
+  }
+
+  .btn-danger-outline:hover:not(:disabled) {
+    border-color: var(--red);
+    background: linear-gradient(180deg, rgba(244, 63, 94, .28) 0%, rgba(244, 63, 94, .14) 100%);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(244, 63, 94, .32);
+  }
+
+  .btn-sm {
+    padding: 4px 10px;
+    font-size: 11.5px;
+    border-radius: 6px;
+  }
+
+  .btn-link {
+    background: transparent;
+    border: none;
+    color: var(--cyan);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 5px;
+    transition: background-color 160ms ease-out, color 160ms ease-out;
+  }
+
+  .btn-link:hover {
+    background: rgba(34, 211, 238, .1);
+    color: #fff;
+  }
+
+  /* ==================== 主内容容器 ==================== */
+  .main {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 14px 22px 20px;
+  }
+
+  .tab-panel {
+    display: none;
+    animation: panelFade 200ms ease-out;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes panelFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 精致卡片面板（玻璃拟态 + 顶边镜面高光） */
+  .card {
+    position: relative;
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    padding: 15px 18px;
+    min-width: 0;
+    overflow: hidden;
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .14), transparent);
+    pointer-events: none;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    min-height: 22px;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    color: var(--text);
+  }
+
+  .card-title::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--cyan), var(--blue));
+    box-shadow: 0 0 10px rgba(34, 211, 238, .65);
+    flex-shrink: 0;
+  }
+
+  .card-sub {
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  /* 架构卖点紧凑顶条 */
+  .arch-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(14, 22, 38, .85) 0%, rgba(18, 28, 48, .55) 50%, rgba(14, 22, 38, .85) 100%);
+    border: 1px solid rgba(56, 189, 248, .12);
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  .arch-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .arch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .arch-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .arch-pill b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* 网格布局 */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 13px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: 13px;
+    margin-bottom: 13px;
+  }
+
+  .grid-7-5 {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 13px;
+  }
+
+  .grid-8-4 {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  /* ==================== 旗舰级 KPI 卡片 ==================== */
+  .kpi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 112px;
+    padding: 13px 16px 12px;
+    transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .kpi-card.accent-cyan {
+    background: radial-gradient(circle at 92% 10%, rgba(34, 211, 238, .12), transparent 55%), var(--surface-glass);
+  }
+  .kpi-card.accent-red {
+    background: radial-gradient(circle at 92% 10%, rgba(244, 63, 94, .14), transparent 55%), var(--surface-glass);
+    border-color: rgba(244, 63, 94, .26);
+  }
+  .kpi-card.accent-green {
+    background: radial-gradient(circle at 92% 10%, rgba(34, 197, 94, .12), transparent 55%), var(--surface-glass);
+  }
+  .kpi-card.accent-purple {
+    background: radial-gradient(circle at 92% 10%, rgba(167, 139, 250, .12), transparent 55%), var(--surface-glass);
+  }
+
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .kpi-icon-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(34, 211, 238, .1);
+    border: 1px solid rgba(34, 211, 238, .22);
+    flex-shrink: 0;
+  }
+
+  .kpi-card.accent-red .kpi-icon-box {
+    background: rgba(244, 63, 94, .12);
+    border-color: rgba(244, 63, 94, .28);
+  }
+
+  .kpi-card.accent-green .kpi-icon-box {
+    background: rgba(34, 197, 94, .12);
+    border-color: rgba(34, 197, 94, .28);
+  }
+
+  .kpi-card.accent-purple .kpi-icon-box {
+    background: rgba(167, 139, 250, .12);
+    border-color: rgba(167, 139, 250, .28);
+  }
+
+  .kpi-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, .11);
+    border: 1px solid rgba(34, 211, 238, .24);
+    color: var(--cyan);
+  }
+
+  .kpi-tag.red {
+    background: rgba(244, 63, 94, .14);
+    border-color: rgba(244, 63, 94, .32);
+    color: #FDA4AF;
+  }
+
+  .kpi-tag.green {
+    background: rgba(34, 197, 94, .13);
+    border-color: rgba(34, 197, 94, .3);
+    color: #86EFAC;
+  }
+
+  .kpi-tag.purple {
+    background: rgba(167, 139, 250, .13);
+    border-color: rgba(167, 139, 250, .3);
+    color: #DDD6FE;
+  }
+
+  .kpi-mid {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 7px 0 6px;
+  }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.6px;
+    color: #F4F9FF;
+  }
+
+  .kpi-value.cyan {
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(34, 211, 238, .28);
+  }
+
+  .kpi-value.green {
+    color: var(--green);
+    text-shadow: 0 0 16px rgba(34, 197, 94, .25);
+  }
+
+  .kpi-value.danger {
+    color: var(--red);
+    text-shadow: 0 0 14px rgba(244, 63, 94, .5);
+  }
+
+  .kpi-unit {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--dim);
+    margin-left: 3px;
+  }
+
+  .kpi-spark {
+    width: 72px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .kpi-foot {
+    font-size: 11px;
+    color: var(--dim);
+    padding-top: 6px;
+    border-top: 1px solid rgba(148, 163, 184, .08);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kpi-foot strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .kpi-foot .danger-txt {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  /* 筛选 Chip 与 分段控件 */
+  .chip-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, .16);
+    background: rgba(14, 22, 38, .65);
+    color: var(--dim);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 160ms ease-out;
+    white-space: nowrap;
+  }
+
+  .chip:hover {
+    color: var(--text);
+    border-color: rgba(34, 211, 238, .38);
+    background: rgba(34, 211, 238, .06);
+  }
+
+  .chip.active {
+    color: var(--cyan);
+    border-color: rgba(34, 211, 238, .55);
+    background: rgba(34, 211, 238, .14);
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(34, 211, 238, .12);
+  }
+
+  .seg-group {
+    display: inline-flex;
+    background: rgba(7, 11, 20, .72);
+    border: 1px solid rgba(148, 163, 184, .15);
+    border-radius: 8px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--dim);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 160ms ease-out;
+  }
+
+  .seg-btn:hover {
+    color: var(--text);
+  }
+
+  .seg-btn.active {
+    background: linear-gradient(180deg, rgba(34, 211, 238, .22), rgba(34, 211, 238, .1));
+    color: var(--cyan);
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+  }
+
+  /* 语义状态胶囊 */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .badge::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .9;
+  }
+
+  .badge-nodot::before {
+    display: none;
+  }
+
+  .badge-red {
+    background: rgba(244, 63, 94, .13);
+    color: #FDA4AF;
+    border: 1px solid rgba(244, 63, 94, .34);
+  }
+
+  .badge-amber {
+    background: rgba(245, 165, 36, .13);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 165, 36, .34);
+  }
+
+  .badge-green {
+    background: rgba(34, 197, 94, .12);
+    color: #86EFAC;
+    border: 1px solid rgba(34, 197, 94, .32);
+  }
+
+  .badge-blue {
+    background: rgba(59, 130, 246, .14);
+    color: #93C5FD;
+    border: 1px solid rgba(59, 130, 246, .34);
+  }
+
+  .badge-gray {
+    background: rgba(143, 163, 191, .12);
+    color: var(--dim);
+    border: 1px solid rgba(143, 163, 191, .24);
+  }
+
+  .badge-cyan {
+    background: rgba(34, 211, 238, .12);
+    color: var(--cyan);
+    border: 1px solid rgba(34, 211, 238, .32);
+  }
+
+  /* ==================== 现代化无压迫表格 ==================== */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, .1);
+    background: rgba(7, 11, 20, .34);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+  }
+
+  thead th {
+    background: rgba(18, 28, 48, .92);
+    color: var(--dim);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    text-align: left;
+    padding: 0 13px;
+    height: 36px;
+    border-bottom: 1px solid rgba(56, 189, 248, .12);
+    white-space: nowrap;
+  }
+
+  thead th.num, tbody td.num {
+    text-align: right;
+  }
+
+  tbody tr {
+    height: 44px;
+    border-bottom: 1px solid rgba(148, 163, 184, .065);
+    transition: background-color 150ms ease-out;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: rgba(34, 211, 238, .055);
+  }
+
+  tbody td {
+    padding: 0 13px;
+    font-size: 12.5px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .asin-code {
+    color: var(--cyan);
+    font-size: 12px;
+    background: rgba(34, 211, 238, .07);
+    border: 1px solid rgba(34, 211, 238, .15);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  .danger-cell {
+    color: var(--red);
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(244, 63, 94, .45);
+  }
+
+  .dot-red {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(244, 63, 94, .9);
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .dos-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .dos-bar {
+    width: 44px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, .14);
+    overflow: hidden;
+    display: inline-block;
+  }
+
+  .dos-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--dim);
+    padding: 30px 12px;
+    font-size: 12.5px;
+  }
+
+  /* ==================== 图表容器与雷达升级 ==================== */
+  .chart-box {
+    position: relative;
+    width: 100%;
+  }
+
+  .chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    overflow: visible;
+  }
+
+  .chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-swatch {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+  }
+
+  .legend-swatch.dashed {
+    background: transparent;
+    border-top: 2px dashed var(--amber);
+    height: 0;
+  }
+
+  .legend-swatch.dashed-purple {
+    background: transparent;
+    border-top: 2px dashed var(--purple);
+    height: 0;
+  }
+
+  .legend-swatch.area-purple {
+    width: 13px;
+    height: 9px;
+    border-radius: 3px;
+    background: rgba(167, 139, 250, .28);
+    border: 1px solid rgba(167, 139, 250, .55);
+  }
+
+  .radar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .92fr);
+    gap: 10px;
+    align-items: center;
+  }
+
+  .radar-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .radar-legend-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  .radar-legend-row:hover,
+  .radar-legend-row.active {
+    background: rgba(34, 211, 238, .08);
+    border-color: rgba(34, 211, 238, .22);
+  }
+
+  .radar-legend-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .radar-legend-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .radar-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .radar-name {
+    font-size: 11.8px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .radar-code {
+    font-size: 10px;
+    color: var(--dim);
+    margin-left: 5px;
+    opacity: .75;
+  }
+
+  .radar-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .radar-mini-track {
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, .12);
+    overflow: hidden;
+  }
+
+  .radar-mini-fill {
+    height: 100%;
+    border-radius: 99px;
+    opacity: .85;
+  }
+
+  /* 实时告警摘要卡片 */
+  .alert-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .alert-summary-item {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, rgba(18, 28, 48, .78), rgba(13, 21, 37, .82));
+    border: 1px solid rgba(148, 163, 184, .1);
+    cursor: pointer;
+    transition: transform 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+  }
+
+  .alert-summary-item:hover {
+    transform: translateX(2px);
+    border-color: rgba(34, 211, 238, .36);
+    background: rgba(34, 211, 238, .07);
+  }
+
+  .alert-bar {
+    width: 3px;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+
+  .alert-bar.high {
+    background: var(--red);
+    box-shadow: 0 0 10px rgba(244, 63, 94, .75);
+  }
+
+  .alert-bar.mid {
+    background: var(--amber);
+    box-shadow: 0 0 8px rgba(245, 165, 36, .55);
+  }
+
+  .alert-summary-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .alert-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .alert-summary-meta {
+    font-size: 11.8px;
+    color: var(--dim);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* ==================== Tab 2 实时商情预警雷达 ==================== */
+  .rule-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    background: linear-gradient(90deg, rgba(34, 211, 238, .09), rgba(18, 28, 48, .75));
+    border: 1px solid rgba(34, 211, 238, .22);
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  .rule-banner strong {
+    color: var(--cyan);
+  }
+
+  .alert-row {
+    cursor: pointer;
+  }
+
+  .alert-row.expanded {
+    background: rgba(34, 211, 238, .09);
+  }
+
+  .alert-row.flash-new {
+    animation: alertFlash 1.2s ease-out;
+  }
+
+  @keyframes alertFlash {
+    0%   { background-color: rgba(244, 63, 94, .44); }
+    35%  { background-color: rgba(244, 63, 94, .16); }
+    68%  { background-color: rgba(244, 63, 94, .34); }
+    100% { background-color: transparent; }
+  }
+
+  .review-expand-row td {
+    padding: 0 !important;
+    background: rgba(7, 11, 20, .72);
+    white-space: normal;
+  }
+
+  .review-expand-box {
+    padding: 14px 16px 16px;
+    border-top: 1px dashed rgba(56, 189, 248, .22);
+    border-bottom: 1px solid rgba(56, 189, 248, .18);
+  }
+
+  .review-expand-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--cyan);
+    font-weight: 600;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .review-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: rgba(14, 22, 38, .9);
+    border: 1px solid rgba(148, 163, 184, .12);
+    border-left: 2px solid rgba(244, 63, 94, .65);
+  }
+
+  .review-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  .review-stars {
+    color: var(--amber);
+    letter-spacing: 1px;
+  }
+
+  .verified-tag {
+    font-size: 10.5px;
+    color: #86EFAC;
+    background: rgba(34, 197, 94, .12);
+    border: 1px solid rgba(34, 197, 94, .28);
+    padding: 0 7px;
+    border-radius: 4px;
+  }
+
+  .review-text {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .mini-metrics-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+  }
+
+  .mini-metric {
+    background: rgba(7, 11, 20, .48);
+    border: 1px solid rgba(148, 163, 184, .12);
+    border-radius: 9px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .mini-metric-label {
+    font-size: 11px;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+
+  .mini-metric-val {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .stream-meta-card {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: rgba(7, 11, 20, .42);
+    border: 1px solid rgba(148, 163, 184, .11);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .stream-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--dim);
+  }
+
+  .stream-meta-row strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ==================== 右侧 AI 根因诊断抽屉 ==================== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 14, .68);
+    backdrop-filter: blur(5px);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease-out;
+  }
+
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 520px;
+    max-width: 94vw;
+    background: linear-gradient(180deg, rgba(13, 21, 38, .97) 0%, rgba(8, 13, 25, .99) 100%);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(34, 211, 238, .28);
+    box-shadow: -20px 0 50px rgba(0, 0, 0, .68);
+    z-index: 210;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 240ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(148, 163, 184, .14);
+    background: rgba(18, 28, 48, .75);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .drawer-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .drawer-sub {
+    font-size: 11.5px;
+    color: var(--cyan);
+    margin-top: 3px;
+  }
+
+  .drawer-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, .18);
+    background: rgba(14, 22, 38, .8);
+    color: var(--dim);
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 160ms ease-out;
+  }
+
+  .drawer-close:hover {
+    color: #fff;
+    border-color: var(--cyan);
+    background: rgba(34, 211, 238, .12);
+  }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .trace-box {
+    background: rgba(7, 11, 20, .58);
+    border: 1px solid rgba(56, 189, 248, .16);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+
+  .trace-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dim);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .trace-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .trace-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: rgba(18, 28, 48, .72);
+    border: 1px solid rgba(148, 163, 184, .1);
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 200ms ease-out, transform 200ms ease-out, border-color 180ms ease-out;
+  }
+
+  .trace-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .trace-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .trace-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .spinner {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(34, 211, 238, .22);
+    border-top-color: var(--cyan);
+    animation: spin .75s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .check-ok {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .trace-call {
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trace-ms {
+    color: var(--dim);
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .diag-result {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 240ms ease-out, transform 240ms ease-out;
+  }
+
+  .diag-result.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .diag-section {
+    background: rgba(14, 22, 38, .75);
+    border: 1px solid rgba(148, 163, 184, .13);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+
+  .diag-section h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    color: var(--cyan);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .diag-conclusion {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .diag-conclusion strong {
+    color: var(--amber);
+  }
+
+  .evidence-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .evidence-list li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.55;
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .evidence-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 6px var(--cyan);
+  }
+
+  .source-tag {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    color: var(--cyan);
+    background: rgba(34, 211, 238, .08);
+    border: 1px solid rgba(34, 211, 238, .2);
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-top: 2px;
+  }
+
+  .diag-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .diag-actions .btn {
+    flex: 1;
+    height: 38px;
+    font-size: 12.5px;
+  }
+
+  .email-panel {
+    background: #060B15;
+    border: 1px solid rgba(34, 211, 238, .3);
+    border-radius: 10px;
+    overflow: hidden;
+    display: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+  }
+
+  .email-panel.show {
+    display: block;
+  }
+
+  .email-bar {
+    padding: 9px 13px;
+    background: linear-gradient(90deg, rgba(34, 197, 94, .12), rgba(34, 211, 238, .08));
+    border-bottom: 1px solid rgba(34, 211, 238, .18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: #86EFAC;
+  }
+
+  .email-pre {
+    padding: 14px 15px;
+    font-size: 11.8px;
+    line-height: 1.65;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+
+  /* ==================== Tab 3 销量预测与智能补货台 ==================== */
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    background: var(--surface-glass);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .sku-chips-scroll {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .forecast-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .health-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .health-item {
+    background: rgba(7, 11, 20, .46);
+    border: 1px solid rgba(148, 163, 184, .12);
+    border-radius: 9px;
+    padding: 10px 10px;
+  }
+
+  .health-label {
+    font-size: 11px;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+
+  .health-val {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .replenish-main {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+
+  .replenish-note {
+    font-size: 11.5px;
+    color: var(--dim);
+    line-height: 1.55;
+  }
+
+  .metrics-3col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .metric-pill {
+    background: rgba(7, 11, 20, .46);
+    border: 1px solid rgba(148, 163, 184, .12);
+    border-radius: 8px;
+    padding: 9px 6px;
+    text-align: center;
+  }
+
+  .metric-pill span {
+    display: block;
+    font-size: 10.5px;
+    color: var(--dim);
+    margin-bottom: 2px;
+  }
+
+  .metric-pill strong {
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .feature-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .feature-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .feature-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .feature-head span {
+    color: var(--dim);
+  }
+
+  .feature-head strong {
+    color: var(--cyan);
+  }
+
+  .progress-track {
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, .14);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    box-shadow: 0 0 10px rgba(34, 211, 238, .4);
+    transition: width 240ms ease-out;
+  }
+
+  /* ==================== Tab 4 AI 经营决策副驾驶 ==================== */
+  .copilot-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .chat-card {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 148px);
+    min-height: 550px;
+    max-height: 800px;
+    padding: 0;
+  }
+
+  .chat-top-bar {
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(148, 163, 184, .12);
+    background: rgba(18, 28, 48, .72);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .msg-row {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    max-width: 92%;
+  }
+
+  .msg-row.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+  }
+
+  .avatar-ai {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(34, 211, 238, .22), rgba(59, 130, 246, .2));
+    border: 1px solid rgba(34, 211, 238, .36);
+    box-shadow: 0 0 14px rgba(34, 211, 238, .18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .msg-bubble {
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .msg-row.agent .msg-bubble {
+    background: linear-gradient(180deg, rgba(18, 28, 48, .88), rgba(13, 21, 38, .92));
+    border: 1px solid rgba(148, 163, 184, .14);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+    color: var(--text);
+  }
+
+  .msg-row.user .msg-bubble {
+    background: linear-gradient(135deg, #22D3EE 0%, #38BDF8 100%);
+    color: #05101D;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(34, 211, 238, .24);
+  }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .quick-chip {
+    background: rgba(34, 211, 238, .08);
+    border: 1px solid rgba(34, 211, 238, .28);
+    color: var(--cyan);
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 160ms ease-out;
+  }
+
+  .quick-chip:hover {
+    background: rgba(34, 211, 238, .18);
+    border-color: var(--cyan);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .calling-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: rgba(18, 28, 48, .75);
+    border: 1px dashed rgba(34, 211, 238, .34);
+    color: var(--dim);
+    font-size: 12px;
+  }
+
+  .dots-bounce {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .dots-bounce span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: dotBounce 1s infinite ease-in-out;
+  }
+  .dots-bounce span:nth-child(2) { animation-delay: .15s; }
+  .dots-bounce span:nth-child(3) { animation-delay: .3s; }
+
+  @keyframes dotBounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: .35; }
+    40% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  .agent-card-table {
+    margin: 11px 0;
+    border: 1px solid rgba(56, 189, 248, .18);
+    border-radius: 9px;
+    overflow-x: auto;
+    background: rgba(7, 11, 20, .62);
+  }
+
+  .agent-card-table table {
+    min-width: 420px;
+  }
+
+  .agent-card-table thead th {
+    height: 33px;
+    font-size: 11px;
+    padding: 0 10px;
+  }
+
+  .agent-card-table tbody tr {
+    height: 36px;
+  }
+
+  .agent-card-table tbody td {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+
+  .agent-advice {
+    margin-top: 9px;
+    padding: 9px 12px;
+    border-left: 3px solid var(--cyan);
+    background: rgba(34, 211, 238, .07);
+    border-radius: 0 8px 8px 0;
+    font-size: 12.2px;
+    color: var(--text);
+  }
+
+  .agent-foot-tag {
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(148, 163, 184, .1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  .chat-input-bar {
+    padding: 13px 16px;
+    border-top: 1px solid rgba(148, 163, 184, .12);
+    background: rgba(14, 22, 38, .85);
+    display: flex;
+    gap: 10px;
+  }
+
+  .chat-input {
+    flex: 1;
+    height: 40px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, .18);
+    background: rgba(7, 11, 20, .82);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 0 14px;
+    outline: none;
+    transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+  }
+
+  .chat-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, .12);
+  }
+
+  .copilot-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tool-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .tool-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: rgba(7, 11, 20, .48);
+    border: 1px solid rgba(148, 163, 184, .11);
+    font-size: 12px;
+    transition: border-color 160ms ease-out;
+  }
+
+  .tool-item:hover {
+    border-color: rgba(34, 211, 238, .3);
+  }
+
+  .tool-perm {
+    font-size: 10.5px;
+    padding: 1px 7px;
+    border-radius: 5px;
+    background: rgba(143, 163, 191, .14);
+    color: var(--dim);
+  }
+
+  .tool-perm.write {
+    background: rgba(245, 165, 36, .16);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 165, 36, .34);
+  }
+
+  .tool-warn {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: rgba(244, 63, 94, .09);
+    border: 1px solid rgba(244, 63, 94, .26);
+    font-size: 11.5px;
+    color: #FDA4AF;
+  }
+
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 210px;
+    overflow-y: auto;
+  }
+
+  .log-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: rgba(7, 11, 20, .46);
+    border: 1px solid rgba(148, 163, 184, .1);
+  }
+
+  .log-item code {
+    color: var(--cyan);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .guard-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .guard-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(34, 197, 94, .09);
+    border: 1px solid rgba(34, 197, 94, .28);
+    font-size: 12px;
+  }
+
+  .guard-row strong {
+    color: #86EFAC;
+  }
+
+  /* ==================== Tab 5 工单 Kanban ==================== */
+  .kanban-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 18px;
+    background: var(--surface-glass);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .kanban-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  .kanban-col {
+    background: var(--surface-glass);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 480px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .kanban-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 11px;
+    margin-bottom: 13px;
+    border-bottom: 1px solid rgba(148, 163, 184, .12);
+  }
+
+  .kanban-col-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .col-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .col-count {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(7, 11, 20, .6);
+    border: 1px solid rgba(148, 163, 184, .16);
+    color: var(--text);
+  }
+
+  .kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .ticket-card {
+    position: relative;
+    background: var(--surface-raised);
+    border: 1px solid rgba(148, 163, 184, .13);
+    border-radius: 10px;
+    padding: 13px 14px 12px 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+    transition: transform 200ms ease-out, opacity 200ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .ticket-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 238, .38);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .42);
+  }
+
+  .ticket-card.leaving {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+
+  .ticket-card.entering {
+    animation: cardEnter 220ms ease-out;
+  }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .ticket-stripe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+  }
+
+  .stripe-P0 { background: var(--red); box-shadow: 0 0 10px rgba(244, 63, 94, .8); }
+  .stripe-P1 { background: var(--amber); }
+  .stripe-P2 { background: var(--blue); }
+  .stripe-P3 { background: var(--dim); }
+
+  .ticket-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .ticket-id {
+    font-size: 12px;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .ticket-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #F4F9FF;
+    margin-bottom: 2px;
+  }
+
+  .ticket-asin {
+    font-size: 11px;
+    color: var(--dim);
+    margin-bottom: 9px;
+  }
+
+  .ticket-meta-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+
+  .ticket-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 9px;
+    margin-top: 9px;
+    border-top: 1px solid rgba(148, 163, 184, .1);
+    font-size: 11.5px;
+  }
+
+  /* ==================== 悬浮 Tooltip 与 Toast ==================== */
+  .chart-tooltip {
+    position: fixed;
+    z-index: 300;
+    pointer-events: none;
+    background: rgba(9, 14, 26, .95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 211, 238, .42);
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: var(--text);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .62), 0 0 0 1px rgba(255, 255, 255, .05) inset;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 150ms ease-out, transform 150ms ease-out;
+    min-width: 162px;
+  }
+
+  .chart-tooltip.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tt-title {
+    font-size: 11.5px;
+    color: var(--cyan);
+    font-weight: 600;
+    margin-bottom: 5px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(148, 163, 184, .16);
+  }
+
+  .tt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 3px;
+  }
+
+  .toast-container {
+    position: fixed;
+    top: 76px;
+    right: 22px;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .toast {
+    pointer-events: auto;
+    min-width: 280px;
+    max-width: 430px;
+    padding: 11px 15px;
+    border-radius: 10px;
+    background: rgba(13, 21, 38, .96);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 211, 238, .42);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .58);
+    color: var(--text);
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transform: translateX(18px);
+    transition: opacity 200ms ease-out, transform 200ms ease-out;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .toast.danger {
+    border-color: rgba(244, 63, 94, .6);
+    background: rgba(30, 12, 22, .96);
+  }
+
+  .toast.success {
+    border-color: rgba(34, 197, 94, .54);
+  }
+
+  .toast-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    flex-shrink: 0;
+  }
+
+  .toast.danger .toast-dot { background: var(--red); box-shadow: 0 0 10px var(--red); }
+  .toast.success .toast-dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+  /* 底部状态栏 */
+  .footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 32px;
+    z-index: 90;
+    background: rgba(7, 11, 20, .88);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(148, 163, 184, .12);
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+
+  .footer-inner {
+    max-width: 1680px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* 响应式兼容 1366 与 1280 */
+  @media (max-width: 1480px) {
+    .telemetry-bar .telemetry-hide-md {
+      display: none;
+    }
+    .nav-tab {
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+    .kpi-value {
+      font-size: 24px;
+    }
+  }
+
+  @media (max-width: 1280px) {
+    .header-inner {
+      padding: 0 14px;
+      gap: 8px;
+    }
+    .brand-title {
+      font-size: 13.5px;
+    }
+    .telemetry-bar, .nav-kbd {
+      display: none;
+    }
+    .main {
+      padding: 12px 14px 20px;
+    }
+    .kpi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .grid-2, .grid-7-5, .grid-8-4, .copilot-wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kanban-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 顶部导航栏 -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.2L20.2 6.2V12.2C20.2 17.1 16.7 20.6 12 22C7.3 20.6 3.8 17.1 3.8 12.2V6.2L12 2.2Z" stroke="#22D3EE" stroke-width="1.6" fill="rgba(34,211,238,0.1)"/>
+            <path d="M7.6 13.6L10.6 10.4L13.1 12.8L16.6 8.8" stroke="#F4F9FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16.6" cy="8.8" r="1.8" fill="#22D3EE"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">3C 跨境商情预警与决策系统</div>
+          <div class="brand-sub-row">
+            <span class="brand-sub">FDE Decision Copilot</span>
+            <span class="brand-ver mono">v2.6</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="主导航">
+        <button class="nav-tab active" data-tab="overview">经营总览 <span class="nav-kbd">1</span></button>
+        <button class="nav-tab" data-tab="alerts">实时预警 <span class="nav-kbd">2</span><span class="notify-dot" id="navDotAlerts"></span></button>
+        <button class="nav-tab" data-tab="forecast">销量预测 <span class="nav-kbd">3</span></button>
+        <button class="nav-tab" data-tab="copilot">AI 副驾驶 <span class="nav-kbd">4</span></button>
+        <button class="nav-tab" data-tab="tickets">整改工单 <span class="nav-kbd">5</span><span class="notify-dot" id="navDotTickets"></span></button>
+      </nav>
+
+      <div class="header-right">
+        <div class="telemetry-bar">
+          <span class="telemetry-item"><span class="pulse-dot"></span>Kafka <strong>运行中</strong></span>
+          <span class="telemetry-div"></span>
+          <span class="telemetry-item"><span class="pulse-dot"></span>Streaming <strong>15m窗口</strong></span>
+          <span class="telemetry-div telemetry-hide-md"></span>
+          <span class="telemetry-item telemetry-hide-md"><span class="pulse-dot"></span>MySQL <strong>已同步</strong></span>
+        </div>
+        <div class="clock mono" id="liveClock">--:--:--</div>
+        <button class="btn btn-danger-outline" id="btnInjectCrisis" type="button">▶ 注入危机事件（演示）</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="main">
+
+    <!-- ==================== Tab 1 · 经营总览驾驶舱 ==================== -->
+    <section class="tab-panel active" id="panel-overview">
+      <div class="arch-strip">
+        <div class="arch-group">
+          <span class="arch-pill"><span class="arch-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></span><b>批流一体</b> Kafka + Spark Structured Streaming (15m / 1h 滑动窗)</span>
+          <span class="arch-pill"><span class="arch-dot" style="background:var(--purple);box-shadow:0 0 8px var(--purple)"></span><b>双模型驱动</b> PyTorch ABSA 归因 + PatchTST 置信预测</span>
+          <span class="arch-pill"><span class="arch-dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></span><b>受控 Agent</b> 5-Tool 白名单 · 严禁裸写 SQL · 严禁编造数字</span>
+        </div>
+        <span class="mono" style="color:var(--cyan);font-size:11px">DATA → INSIGHT → ACTION</span>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">近 14 天 GMV 与差评率走势</div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--cyan)"></span>日 GMV（万元）</span>
+              <span class="legend-item"><span class="legend-swatch dashed"></span>差评率（%）</span>
+            </div>
+          </div>
+          <div class="chart-box" id="gmvChartWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">八维缺陷分布雷达</div>
+            <span class="card-sub">PyTorch ABSA 细粒度归因 · 合计 100.0%</span>
+          </div>
+          <div class="radar-layout">
+            <div class="chart-box" id="radarChartWrap"></div>
+            <div class="radar-legend" id="radarLegend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-7-5">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">SKU 红黑榜</div>
+            <div class="chip-group" id="skuFilterChips">
+              <button class="chip active" data-filter="all" type="button">全部</button>
+              <button class="chip" data-filter="断货高危" type="button">断货高危</button>
+              <button class="chip" data-filter="滞销积压" type="button">滞销积压</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ASIN</th>
+                  <th>商品</th>
+                  <th class="num">30日销量</th>
+                  <th class="num">在库</th>
+                  <th class="num">可售天数</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="overviewSkuTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">实时告警摘要</div>
+            <button class="btn-link" id="btnGoAlerts" type="button">查看全部 →</button>
+          </div>
+          <div class="alert-summary-list" id="overviewAlertsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 2 · 实时商情预警雷达 ==================== -->
+    <section class="tab-panel" id="panel-alerts">
+      <div class="grid-8-4">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">实时流式商情告警队列</div>
+            <span class="card-sub">点击任意行可展开英文差评原文（Verified Purchase）</span>
+          </div>
+          <div class="rule-banner">
+            <span><strong>Spark Structured Streaming</strong> · 滑动窗口 15m / 1h · 阈值：差评率 &gt; 30% 或 连续 1 星 ≥ 5 条</span>
+            <span class="mono" id="alertTableCountLabel" style="color:var(--text)"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>触发时间</th>
+                  <th>ASIN</th>
+                  <th>商品</th>
+                  <th>告警类型</th>
+                  <th>窗口</th>
+                  <th class="num">触发值</th>
+                  <th class="num">阈值</th>
+                  <th>等级</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="alertsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">窗口差评率监控</div>
+            <span class="badge badge-red">30m 滚动</span>
+          </div>
+          <div class="chart-box" id="barChartWrap"></div>
+          <div class="mini-metrics-3" id="windowMiniMetrics"></div>
+          <div class="stream-meta-card">
+            <div class="stream-meta-row"><span>Kafka Topic</span><strong class="mono">amazon.reviews.3c.raw</strong></div>
+            <div class="stream-meta-row"><span>Watermark 容忍延迟</span><strong class="mono">30 秒</strong></div>
+            <div class="stream-meta-row"><span>最近 8 分钟状态</span><strong style="color:var(--red)">连续超阈值（触发 P0 规则）</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 3 · 销量预测与智能补货台 ==================== -->
+    <section class="tab-panel" id="panel-forecast">
+      <div class="toolbar-row">
+        <div class="sku-chips-scroll" id="forecastSkuChips"></div>
+        <div class="seg-group" id="horizonSwitch">
+          <button class="seg-btn" data-horizon="7" type="button">7 天</button>
+          <button class="seg-btn active" data-horizon="14" type="button">14 天</button>
+        </div>
+      </div>
+
+      <div class="grid-8-4" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" id="forecastChartTitle">历史销量 + PyTorch 预测曲线</div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--cyan)"></span>历史实际</span>
+              <span class="legend-item"><span class="legend-swatch dashed-purple"></span>预测值</span>
+              <span class="legend-item"><span class="legend-swatch area-purple"></span>95% 置信区间</span>
+            </div>
+          </div>
+          <div class="chart-box" id="forecastChartWrap"></div>
+        </div>
+
+        <div class="forecast-side">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">库存健康</div>
+              <span id="forecastHealthBadge"></span>
+            </div>
+            <div class="health-metrics" id="forecastHealthMetrics"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">补货建议</div>
+              <span class="card-sub">PatchTST 上界保护</span>
+            </div>
+            <div class="replenish-main" id="forecastReplenishMain"></div>
+            <div class="replenish-note" id="forecastReplenishNote"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">模型指标</div>
+              <span class="card-sub">PatchTST 回测评估</span>
+            </div>
+            <div class="metrics-3col" id="forecastModelMetrics"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">特征贡献</div>
+              <span class="card-sub">SHAP 归因权重</span>
+            </div>
+            <div class="feature-bars" id="forecastFeatureBars"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">断货高危 / 滞销积压 SKU 预警</div>
+          <span class="card-sub">点击任意行切换上方预测曲线</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ASIN</th>
+                <th>商品</th>
+                <th class="num">在库</th>
+                <th class="num">预测7日日均</th>
+                <th class="num">可售天数</th>
+                <th>状态</th>
+                <th>建议动作</th>
+              </tr>
+            </thead>
+            <tbody id="forecastAlertTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 4 · AI 经营决策副驾驶 ==================== -->
+    <section class="tab-panel" id="panel-copilot">
+      <div class="copilot-wrap">
+        <div class="card chat-card">
+          <div class="chat-top-bar">
+            <div class="card-title">AI 经营决策副驾驶</div>
+            <span class="badge badge-cyan">受控 5-Tool 白名单 · 禁止裸写 SQL</span>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <form class="chat-input-bar" id="chatForm">
+            <input class="chat-input" id="chatInput" type="text" placeholder="请输入中文经营问题，例如：哪些 SKU 未来 7 天有断货风险？" autocomplete="off">
+            <button class="btn btn-primary" id="chatSendBtn" type="submit">发送提问</button>
+          </form>
+        </div>
+
+        <div class="copilot-side">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">受控工具链</div>
+              <span class="card-sub">白名单 5 项</span>
+            </div>
+            <div class="tool-list" id="copilotToolList"></div>
+            <div class="tool-warn">安全边界：大模型无 SQL 权限，无法访问原始表结构，所有数字必须由受控工具返回。</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">本次会话调用记录</div>
+              <span class="card-sub">最近 8 条</span>
+            </div>
+            <div class="log-list" id="copilotCallLogs"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">防幻觉校验</div>
+              <span class="badge badge-green">实时对账</span>
+            </div>
+            <div class="guard-bars" id="copilotGuardBars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 5 · 供应链 / 运营整改工单看板 ==================== -->
+    <section class="tab-panel" id="panel-tickets">
+      <div class="kanban-summary" id="kanbanSummary"></div>
+      <div class="kanban-grid">
+        <div class="kanban-col">
+          <div class="kanban-col-head">
+            <div class="kanban-col-title"><span class="col-dot" style="background:var(--red);box-shadow:0 0 8px var(--red)"></span>待处理</div>
+            <span class="col-count num" id="countTodo">0</span>
+          </div>
+          <div class="kanban-cards" id="colTodo"></div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-col-head">
+            <div class="kanban-col-title"><span class="col-dot" style="background:var(--amber);box-shadow:0 0 8px var(--amber)"></span>处理中</div>
+            <span class="col-count num" id="countDoing">0</span>
+          </div>
+          <div class="kanban-cards" id="colDoing"></div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-col-head">
+            <div class="kanban-col-title"><span class="col-dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></span>已闭环</div>
+            <span class="col-count num" id="countDone">0</span>
+          </div>
+          <div class="kanban-cards" id="colDone"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右侧 AI 根因诊断抽屉 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="diagDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title" id="drawerTitle">AI 根因诊断</div>
+        <div class="drawer-sub">FDE 受控工具链 · 只读查询 + 幻觉对账通过</div>
+      </div>
+      <button class="drawer-close" id="btnCloseDrawer" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- 悬浮 Tooltip 与 Toast -->
+  <div class="chart-tooltip" id="chartTooltip"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 底部固定状态栏 -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>数据来源：Amazon Reviews'23 (3C 切片) · 回放集 replay_events.jsonl · 演示数据，非真实经营数据</div>
+      <div class="mono">最后更新 <span id="footerTime">--:--:--</span></div>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /**
+   * 集中式 Mock 数据源（全站所有页面、图表、表格、副驾驶均仅读取此对象，保证数字完全自洽）
+   */
+  const DATA = {
+    kpiMeta: {
+      monthlyGmv: 4286500,
+      monthlyGmvMom: '+12.4%',
+      savedLoss: 286400,
+      savedLossFormula: '高危SKU预测销量 × 客单价 × 退货率压降幅度',
+      absaF1: 0.86,
+      absaMeta: '黄金集 500 条 · 8:2 划分',
+      sparklines: {
+        gmv: [265, 280, 274, 298, 312, 326, 342],
+        alerts: [2, 3, 2, 4, 3, 5, 5],
+        saved: [140, 165, 190, 210, 238, 264, 286],
+        closed: [32, 36, 40, 38, 42, 40, 40],
+        f1: [0.79, 0.81, 0.82, 0.84, 0.85, 0.85, 0.86]
+      }
+    },
+
+    skus: [
+      {
+        asin: 'B0C9K2M7QF',
+        name: '65W GaN 快充头 2C1A',
+        price: 129,
+        sales30d: 3420,
+        stock: 4180,
+        dailyAvg: 114,
+        daysOfSupply: 36.7,
+        status: '健康',
+        trend: 1.0,
+        replenishQty: 2300,
+        etaDate: '12-26',
+        safetyStock: 1200,
+        actionText: '常规海运补货 2,300 件，维持安全水位',
+        metrics: { mae: 8.4, rmse: 12.7, mape: '6.3%' }
+      },
+      {
+        asin: 'B0C8L5T3RH',
+        name: 'TWS 蓝牙耳机 Pro',
+        price: 199,
+        sales30d: 2180,
+        stock: 1240,
+        dailyAvg: 72,
+        daysOfSupply: 7.0,
+        status: '断货高危',
+        trend: 1.5,
+        replenishQty: 2600,
+        etaDate: '12-13',
+        safetyStock: 1000,
+        actionText: '立即空运补货 800 件 + 海运 1,800 件',
+        metrics: { mae: 9.8, rmse: 14.5, mape: '7.1%' }
+      },
+      {
+        asin: 'B0CB7XQ9WD',
+        name: '100W USB-C 编织数据线 2m',
+        price: 39,
+        sales30d: 6850,
+        stock: 6850,
+        dailyAvg: 228,
+        daysOfSupply: 30.0,
+        status: '健康',
+        trend: 1.0,
+        replenishQty: 4200,
+        etaDate: '12-28',
+        safetyStock: 2000,
+        actionText: '按双周节奏补货 4,200 件，库存健康',
+        metrics: { mae: 11.2, rmse: 16.1, mape: '5.4%' }
+      },
+      {
+        asin: 'B0C5N8J2VK',
+        name: '20000mAh 快充充电宝',
+        price: 169,
+        sales30d: 980,
+        stock: 8900,
+        dailyAvg: 33,
+        daysOfSupply: 269.7,
+        status: '滞销积压',
+        trend: 0.6,
+        replenishQty: 0,
+        etaDate: '暂缓补货',
+        safetyStock: 600,
+        actionText: '启动清仓促销（Coupon 25%），目标清 4,000 件',
+        metrics: { mae: 4.6, rmse: 6.9, mape: '7.8%' }
+      },
+      {
+        asin: 'B0CD4P6YSL',
+        name: 'MagSafe 磁吸手机壳 iPhone 15',
+        price: 59,
+        sales30d: 1460,
+        stock: 2100,
+        dailyAvg: 63,
+        daysOfSupply: 33.3,
+        status: '健康',
+        trend: 1.0,
+        replenishQty: 1400,
+        etaDate: '12-29',
+        safetyStock: 750,
+        actionText: '关注包装差评趋势，常规补货 1,400 件',
+        metrics: { mae: 6.1, rmse: 9.2, mape: '6.6%' }
+      },
+      {
+        asin: 'B0CQ3H8ZK5',
+        name: '30W 迷你快充头',
+        price: 79,
+        sales30d: 2750,
+        stock: 620,
+        dailyAvg: 108,
+        daysOfSupply: 5.7,
+        status: '断货高危',
+        trend: 1.5,
+        replenishQty: 2300,
+        etaDate: '12-12',
+        safetyStock: 1200,
+        actionText: '立即补货 2,300 件（优先空派 600 件止血）',
+        metrics: { mae: 7.9, rmse: 11.8, mape: '6.0%' }
+      }
+    ],
+
+    trend14d: [
+      { date: '11-25', gmv: 26.4, badRate: 11.8 },
+      { date: '11-26', gmv: 27.8, badRate: 12.1 },
+      { date: '11-27', gmv: 28.5, badRate: 11.6 },
+      { date: '11-28', gmv: 30.2, badRate: 12.4 },
+      { date: '11-29', gmv: 32.9, badRate: 12.9 },
+      { date: '11-30', gmv: 31.4, badRate: 13.5 },
+      { date: '12-01', gmv: 29.6, badRate: 14.2 },
+      { date: '12-02', gmv: 30.8, badRate: 15.6 },
+      { date: '12-03', gmv: 31.7, badRate: 18.4 },
+      { date: '12-04', gmv: 33.1, badRate: 21.8 },
+      { date: '12-05', gmv: 32.4, badRate: 26.5 },
+      { date: '12-06', gmv: 31.2, badRate: 31.4 },
+      { date: '12-07', gmv: 30.5, badRate: 34.8 },
+      { date: '12-08', gmv: 32.1, badRate: 38.6 }
+    ],
+
+    defects: [
+      { code: 'battery_power',        label: '续航虚标/无法充电', pct: 24.6, color: '#22D3EE' },
+      { code: 'packaging_damage',     label: '包装破损',         pct: 21.7, color: '#F43F5E' },
+      { code: 'connectivity',         label: '蓝牙断连/接口松动', pct: 18.3, color: '#A78BFA' },
+      { code: 'quality_material',     label: '做工材质',         pct: 12.4, color: '#3B82F6' },
+      { code: 'logistics_delivery',   label: '物流错发漏发',     pct: 9.8,  color: '#F5A524' },
+      { code: 'heating_safety',       label: '发烫安全隐患',     pct: 6.2,  color: '#FB7185' },
+      { code: 'description_mismatch', label: '宣传不符',         pct: 4.5,  color: '#38BDF8' },
+      { code: 'positive_praise',      label: '纯正向好评',       pct: 2.5,  color: '#22C55E' }
+    ],
+
+    alerts: [
+      { id: 'AL-01', time: '14:32:18', asin: 'B0C9K2M7QF', type: '差评率突增', window: '1h',  value: '38.6%', threshold: '30%',  level: '高危' },
+      { id: 'AL-02', time: '14:27:05', asin: 'B0C8L5T3RH', type: '连续 1 星',  window: '15m', value: '7 条',  threshold: '5 条', level: '高危' },
+      { id: 'AL-03', time: '13:58:44', asin: 'B0CD4P6YSL', type: '差评率突增', window: '1h',  value: '32.4%', threshold: '30%',  level: '中危' },
+      { id: 'AL-04', time: '13:41:02', asin: 'B0CB7XQ9WD', type: '连续 1 星',  window: '15m', value: '5 条',  threshold: '5 条', level: '中危' },
+      { id: 'AL-05', time: '12:56:31', asin: 'B0CQ3H8ZK5', type: '差评率突增', window: '15m', value: '31.2%', threshold: '30%',  level: '中危' }
+    ],
+
+    window30m: [
+      11.2, 12.0, 10.8, 12.4, 13.1, 11.9, 12.6, 14.0, 13.5, 15.2,
+      16.1, 15.8, 17.4, 19.2, 18.7, 21.3, 22.8, 24.5, 25.1, 27.4,
+      28.6, 29.3, 31.4, 33.2, 34.9, 36.1, 35.8, 37.2, 38.1, 38.6
+    ],
+    windowSummary: {
+      badRate1h: '38.6%',
+      streak1Star: '23条',
+      baselineRate: '12.1%'
+    },
+
+    reviewsByAsin: {
+      B0C9K2M7QF: [
+        { stars: '★☆☆☆☆', date: '2026-12-06', verified: true, text: 'Box arrived completely crushed, the charger itself has a dent on the side. Works, but this is the third order in a row with damaged packaging.' },
+        { stars: '★☆☆☆☆', date: '2026-12-06', verified: true, text: 'Package was smashed and the adapter was loose in the bag. For $18 I expect way better protection. Returning it.' },
+        { stars: '★★☆☆☆', date: '2026-12-05', verified: true, text: 'Charging speed is fine but the retail box was torn open and the manual was missing. Looks like warehouse handling issue.' }
+      ],
+      B0C8L5T3RH: [
+        { stars: '★☆☆☆☆', date: '2026-12-08', verified: true, text: 'Right earbud keeps disconnecting every 5 minutes during calls. Resetting twice did not fix the Bluetooth drop issue.' },
+        { stars: '★☆☆☆☆', date: '2026-12-08', verified: true, text: 'Audio stutters constantly when phone is in my pocket. Very frustrating for a $28 pair of earbuds.' }
+      ],
+      B0CD4P6YSL: [
+        { stars: '★★☆☆☆', date: '2026-12-07', verified: true, text: 'Magnet ring is weaker than advertised, slips off my car mount on small bumps. Color looks slightly duller than photos.' },
+        { stars: '★☆☆☆☆', date: '2026-12-07', verified: true, text: 'Outer sleeve arrived scratched and corner lip does not sit flush with iPhone 15 camera module.' }
+      ],
+      B0CB7XQ9WD: [
+        { stars: '★☆☆☆☆', date: '2026-12-07', verified: true, text: 'Stopped fast charging after two weeks. USB-C connector feels loose inside my laptop port and drops power.' },
+        { stars: '★★☆☆☆', date: '2026-12-06', verified: true, text: 'Braided jacket is nice, but only negotiates 45W instead of the claimed 100W PD output.' }
+      ],
+      B0CQ3H8ZK5: [
+        { stars: '★☆☆☆☆', date: '2026-12-07', verified: true, text: 'Gets uncomfortably hot after 20 minutes of charging my phone. Worried about leaving it plugged in overnight.' },
+        { stars: '★★☆☆☆', date: '2026-12-06', verified: true, text: 'Compact size is great, but emits a faint high-pitched whine when idle and runs warmer than expected.' }
+      ]
+    },
+
+    diagnosis: {
+      defaultConclusion: '<strong>批次性包装防护不足</strong>，非产品本体质量问题。',
+      defaultEvidence: [
+        {
+          html: '1h 内新增 1 星 <strong>23 条</strong>，<code>packaging_damage</code> 占比 <strong>68.4%</strong>，基线 <strong>12.1%</strong>，偏离 <strong>+56.3pp</strong>',
+          source: 'ml_review_defects'
+        },
+        {
+          html: '差评时间集中在 <strong>14:05–14:30</strong>，关联 FBA 入库批次 <strong>LOT-2603-A</strong>（共涉及 1,120 件待发库存）',
+          source: 'dwd_fba_inbound_lot'
+        },
+        {
+          html: 'Listing 评分 <strong>4.6 → 4.3</strong>，自然转化率下滑 <strong>3.2pp</strong>，站内广告 ACOS <strong>+18%</strong>',
+          source: 'dws_listing_daily'
+        }
+      ],
+      defaultAdvice: '更换 EPE 珍珠棉内衬 + 5 层瓦楞外箱；对已发货订单批量发送安抚邮件；补 30 条 Vine 好评对冲排名下滑。',
+      byAsin: {
+        B0C8L5T3RH: {
+          conclusion: '<strong>固件蓝牙射频稳定性异常</strong>，集中出现在 V2.1.4 批次。',
+          evidence: [
+            { html: '15m 内连续 1 星 <strong>7 条</strong>，<code>connectivity</code> 占比 <strong>71.4%</strong>，较基线 <strong>18.3%</strong> 偏离 <strong>+53.1pp</strong>', source: 'ml_review_defects' },
+            { html: '高频提及右耳断连与通话卡顿，集中于近 48h 签收的 <strong>LOT-2602-B</strong> 批次', source: 'dwd_fba_inbound_lot' },
+            { html: '当前可售天数仅 <strong>7.0 天</strong>，若口碑继续下滑将叠加断货导致 BSR 跌出前 50', source: 'dws_inventory_snap' }
+          ],
+          advice: '研发团队紧急发布 V2.1.5 蓝牙连接修复固件并推送说明书指引；对近 7 日买家定向推送配对重置卡与无忧换新通道。'
+        },
+        B0CD4P6YSL: {
+          conclusion: '<strong>磁吸力度预期落差与轻度运输划痕</strong>叠加导致差评率抬升。',
+          evidence: [
+            { html: '1h 窗口差评率升至 <strong>32.4%</strong>（阈值 30%），<code>description_mismatch</code> 与 <code>packaging_damage</code> 合计占 <strong>64.2%</strong>', source: 'ml_review_defects' },
+            { html: '高发评论指向车载磁吸支架吸附偏弱，主图未注明推荐 MagSafe 认证支架', source: 'dws_listing_daily' },
+            { html: '当前在库 <strong>2,100 件</strong>（可售 33.3 天），具备迅速迭代详情页与包装贴膜条件', source: 'dws_inventory_snap' }
+          ],
+          advice: '更新 Listing A+ 磁吸承重测试对比图；出厂加贴防刮离型膜；针对反馈买家提供免费升级款磁吸环。'
+        }
+      }
+    },
+
+    email: `Subject: Our sincere apology for the damaged packaging on your recent order
+
+Dear Customer,
+
+Thank you for taking the time to tell us about the condition your charger arrived in.
+We are genuinely sorry — a crushed box is not the experience we want you to have, and
+we understand how frustrating it is to open a package that looks like it was mishandled.
+
+We have already flagged your order to our logistics team and started an internal review
+of the packaging protection for this batch. Your feedback directly helps us fix it.
+
+To make this right, we would like to offer you a full refund or a free replacement with
+reinforced packaging — whichever you prefer, no need to return the damaged item.
+
+Please reply to this message and we will process it within 24 hours.
+
+With apologies,
+Customer Success Team`,
+
+    forecastBase: {
+      historyDates: ['11-25','11-26','11-27','11-28','11-29','11-30','12-01','12-02','12-03','12-04','12-05','12-06','12-07','12-08'],
+      futureDates:  ['12-09','12-10','12-11','12-12','12-13','12-14','12-15','12-16','12-17','12-18','12-19','12-20','12-21','12-22'],
+      history:  [96, 102, 98, 110, 105, 118, 124, 131, 119, 127, 138, 145, 152, 148],
+      forecast: [156, 168, 175, 186, 192, 205, 218, 226, 231, 220, 208, 196, 188, 175],
+      ciStartHalf: 12,
+      ciEndHalf: 34,
+      featureImportance: [
+        { name: '滑动平均评分', value: 0.31 },
+        { name: '价格折扣比',   value: 0.26 },
+        { name: '评论热度',     value: 0.23 },
+        { name: '竞品价格指数', value: 0.20 }
+      ]
+    },
+
+    toolsWhitelist: [
+      { name: 'query_sku_overview',     perm: '只读', desc: '查询 SKU 销量、在库与可售天数' },
+      { name: 'query_recent_alerts',    perm: '只读', desc: '查询 15m/1h 滑动窗口实时告警' },
+      { name: 'query_defect_breakdown', perm: '只读', desc: '查询 ABSA 八维缺陷占比明细' },
+      { name: 'query_demand_forecast',  perm: '只读', desc: '查询 PatchTST 预测值与置信带' },
+      { name: 'create_action_ticket',   perm: '写入', desc: '派发整改工单至看板队列' }
+    ],
+
+    quickQuestions: [
+      '上月退货风险最高的 3 款产品主要亏在哪个缺陷？',
+      '哪些 SKU 未来 7 天有断货风险？建议补多少？',
+      '今天需要优先处理哪些告警？',
+      '对比 B0C9K2M7QF 与 B0CB7XQ9WD 的缺陷结构差异'
+    ],
+
+    tickets: [
+      { id: 'T-2026-0412', asin: 'B0C9K2M7QF', product: '65W GaN 快充头 2C1A', defect: '包装破损', priority: 'P0', owner: '供应链·张工', status: '待处理', sla: '剩余 18h' },
+      { id: 'T-2026-0411', asin: 'B0C8L5T3RH', product: 'TWS 蓝牙耳机 Pro',     defect: '蓝牙断连', priority: 'P1', owner: '研发品控·李工', status: '处理中', sla: '剩余 26h' },
+      { id: 'T-2026-0409', asin: 'B0CD4P6YSL', product: 'MagSafe 磁吸手机壳',   defect: '宣传不符', priority: 'P2', owner: '店铺运营·王工', status: '处理中', sla: '剩余 41h' },
+      { id: 'T-2026-0405', asin: 'B0C5N8J2VK', product: '20000mAh 快充充电宝',  defect: '滞销积压', priority: 'P2', owner: '店铺运营·王工', status: '已闭环', sla: '已完成' },
+      { id: 'T-2026-0403', asin: 'B0CB7XQ9WD', product: '100W 编织数据线',      defect: '物流延误', priority: 'P3', owner: '客服履约·赵工', status: '已闭环', sla: '已完成' }
+    ]
+  };
+
+  /* ==================== 运行时内存状态（纯内存管理） ==================== */
+  const state = {
+    activeTab: 'overview',
+    skuFilter: 'all',
+    expandedAlertId: null,
+    selectedSkuAsin: DATA.skus[0].asin,
+    forecastHorizon: 14,
+    crisisInjectCount: 0,
+    nextTicketSeq: 413,
+    hasUnreadTicketDot: false,
+    hasUnreadAlertDot: false,
+    drawerCurrentAsin: null,
+    drawerTimers: [],
+    drawerDoneMap: {},
+    drawerEmailShownMap: {},
+    drawerDispatchedMap: {},
+    chatBusy: false,
+    callLogs: [
+      { tool: 'query_sku_overview(scope="all")', ms: 68 }
+    ],
+    verifiedFieldsCount: 18
+  };
+
+  /* ==================== 通用工具函数 ==================== */
+  function $(id) { return document.getElementById(id); }
+
+  function formatNumber(n) { return Number(n).toLocaleString('zh-CN'); }
+
+  function formatCurrency(n) { return '¥' + formatNumber(n); }
+
+  function formatTimeNow() {
+    const d = new Date();
+    const pad = function (v) { return String(v).padStart(2, '0'); };
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+
+  function getSkuByAsin(asin) {
+    return DATA.skus.find(function (s) { return s.asin === asin; }) || DATA.skus[0];
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function statusBadgeHtml(status) {
+    if (status === '断货高危') return '<span class="badge badge-red">断货高危</span>';
+    if (status === '滞销积压') return '<span class="badge badge-amber">滞销积压</span>';
+    return '<span class="badge badge-green">健康</span>';
+  }
+
+  function priorityBadgeHtml(p) {
+    if (p === 'P0') return '<span class="badge badge-red">P0</span>';
+    if (p === 'P1') return '<span class="badge badge-amber">P1</span>';
+    if (p === 'P2') return '<span class="badge badge-blue">P2</span>';
+    return '<span class="badge badge-gray">P3</span>';
+  }
+
+  /**
+   * Catmull-Rom 转平滑三次贝塞尔 SVG Path，提升曲线视觉高级感
+   */
+  function buildSmoothPath(pts, tension) {
+    if (!pts || pts.length === 0) return '';
+    if (pts.length === 1) return 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    const t = tension || 0.22;
+    let d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const cp1x = p1[0] + (p2[0] - p0[0]) * t;
+      const cp1y = p1[1] + (p2[1] - p0[1]) * t;
+      const cp2x = p2[0] - (p3[0] - p1[0]) * t;
+      const cp2y = p2[1] - (p3[1] - p1[1]) * t;
+      d += ' C' + cp1x.toFixed(1) + ',' + cp1y.toFixed(1) + ' ' + cp2x.toFixed(1) + ',' + cp2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+    }
+    return d;
+  }
+
+  function showToast(message, type) {
+    const container = $('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast' + (type ? ' ' + type : '');
+    el.innerHTML = '<span class="toast-dot"></span><span>' + escapeHtml(message) + '</span>';
+    container.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('show'); });
+    setTimeout(function () {
+      el.classList.remove('show');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 240);
+    }, 3200);
+  }
+
+  const tooltipEl = $('chartTooltip');
+  function showTooltip(clientX, clientY, html) {
+    tooltipEl.innerHTML = html;
+    tooltipEl.classList.add('show');
+    const rect = tooltipEl.getBoundingClientRect();
+    let x = clientX + 16;
+    let y = clientY - rect.height - 14;
+    if (x + rect.width > window.innerWidth - 12) x = clientX - rect.width - 16;
+    if (y < 12) y = clientY + 18;
+    tooltipEl.style.left = x + 'px';
+    tooltipEl.style.top = y + 'px';
+  }
+
+  function hideTooltip() {
+    tooltipEl.classList.remove('show');
+  }
+
+  function computeSkuSeries(sku, horizon) {
+    const base = DATA.forecastBase;
+    const factor = sku.trend;
+    const scaleOffset = sku.asin === 'B0CB7XQ9WD' ? 1.45 : sku.asin === 'B0CD4P6YSL' ? 0.56 : sku.asin === 'B0CQ3H8ZK5' ? 0.88 : 1.0;
+    const k = factor * scaleOffset;
+
+    const history = base.history.map(function (v) { return Math.round(v * k); });
+    const rawForecast = base.forecast.slice(0, horizon).map(function (v) { return Math.round(v * k); });
+    const ciSpreadFactor = sku.status === '断货高危' ? 1.45 : sku.status === '滞销积压' ? 0.78 : 1.0;
+
+    const forecast = rawForecast.map(function (val, idx) {
+      const ratio = horizon > 1 ? idx / (base.forecast.length - 1) : 0;
+      const half = Math.round((base.ciStartHalf + (base.ciEndHalf - base.ciStartHalf) * ratio) * ciSpreadFactor * Math.max(0.65, scaleOffset));
+      return {
+        date: base.futureDates[idx],
+        value: val,
+        low: Math.max(5, val - half),
+        high: val + half
+      };
+    });
+
+    const pred7Avg = Math.round(
+      forecast.slice(0, Math.min(7, forecast.length)).reduce(function (acc, item) { return acc + item.value; }, 0) /
+      Math.min(7, forecast.length)
+    );
+
+    return {
+      historyDates: base.historyDates,
+      history: history,
+      forecast: forecast,
+      pred7Avg: pred7Avg
+    };
+  }
+
+  function switchTab(tabKey) {
+    state.activeTab = tabKey;
+    document.querySelectorAll('.nav-tab').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === tabKey);
+    });
+    document.querySelectorAll('.tab-panel').forEach(function (sec) {
+      sec.classList.toggle('active', sec.id === 'panel-' + tabKey);
+    });
+    if (tabKey === 'tickets' && state.hasUnreadTicketDot) {
+      state.hasUnreadTicketDot = false;
+      $('navDotTickets').classList.remove('show');
+    }
+    if (tabKey === 'alerts' && state.hasUnreadAlertDot) {
+      state.hasUnreadAlertDot = false;
+      $('navDotAlerts').classList.remove('show');
+    }
+    hideTooltip();
+  }
+
+  /* ==================== Tab 1 · 经营总览渲染 ==================== */
+  function buildSparklineSvg(points, strokeColor, uid) {
+    const w = 72, h = 28, pad = 3;
+    const min = Math.min.apply(null, points);
+    const max = Math.max.apply(null, points);
+    const span = max - min || 1;
+    const pts = points.map(function (v, i) {
+      const x = pad + (i / (points.length - 1)) * (w - pad * 2);
+      const y = h - pad - ((v - min) / span) * (h - pad * 2);
+      return [x, y];
+    });
+    const lineD = buildSmoothPath(pts, 0.2);
+    const last = pts[pts.length - 1];
+    const areaD = lineD + ' L' + last[0].toFixed(1) + ',' + h + ' L' + pad + ',' + h + ' Z';
+    return (
+      '<svg class="kpi-spark" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="sp_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="' + strokeColor + '" stop-opacity="0.34"/>' +
+            '<stop offset="100%" stop-color="' + strokeColor + '" stop-opacity="0.0"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<path d="' + areaD + '" fill="url(#sp_' + uid + ')"></path>' +
+        '<path d="' + lineD + '" fill="none" stroke="' + strokeColor + '" stroke-width="1.8" stroke-linecap="round"></path>' +
+        '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4" fill="' + strokeColor + '" fill-opacity="0.24"></circle>' +
+        '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2" fill="' + strokeColor + '"></circle>' +
+      '</svg>'
+    );
+  }
+
+  function renderKpis() {
+    const totalAlerts = DATA.alerts.length;
+    const highAlerts = DATA.alerts.filter(function (a) { return a.level === '高危'; }).length;
+    const totalTickets = DATA.tickets.length;
+    const closedTickets = DATA.tickets.filter(function (t) { return t.status === '已闭环'; }).length;
+    const closeRate = totalTickets > 0 ? ((closedTickets / totalTickets) * 100).toFixed(1) : '0.0';
+
+    const icons = {
+      gmv: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 17L10 11L14 15L20 7" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7H20V11" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      alert: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 19H3L12 3Z" stroke="#F43F5E" stroke-width="2" stroke-linejoin="round"/><path d="M12 9V13M12 16.5V17" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"/></svg>',
+      shield: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3L19 6V12C19 16.5 16 19.5 12 21C8 19.5 5 16.5 5 12V6L12 3Z" stroke="#22D3EE" stroke-width="2"/><path d="M9 12L11 14L15 10" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      ticket: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#22C55E" stroke-width="2"/><path d="M8.5 12.5L11 15L15.8 9.5" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      model: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#A78BFA" stroke-width="2"/><path d="M12 3V7M12 17V21M3 12H7M17 12H21" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/></svg>'
+    };
+
+    const cards = [
+      {
+        accent: 'accent-cyan',
+        icon: icons.gmv,
+        label: '本月 GMV',
+        tag: '<span class="kpi-tag">↗ ' + DATA.kpiMeta.monthlyGmvMom + '</span>',
+        valueHtml: '<span class="kpi-value num">' + formatCurrency(DATA.kpiMeta.monthlyGmv) + '</span>',
+        spark: buildSparklineSvg(DATA.kpiMeta.sparklines.gmv, '#22D3EE', 'gmv'),
+        foot: '实时追踪 <strong>' + DATA.skus.length + ' 款</strong> 核心 3C SKU'
+      },
+      {
+        accent: 'accent-red',
+        icon: icons.alert,
+        label: '实时告警',
+        tag: '<span class="kpi-tag red">高危 ' + highAlerts + '</span>',
+        valueHtml: '<span class="kpi-value danger num">' + totalAlerts + '<span class="kpi-unit">条</span></span>',
+        spark: buildSparklineSvg(DATA.kpiMeta.sparklines.alerts, '#F43F5E', 'alerts'),
+        foot: '其中高危 <span class="danger-txt">' + highAlerts + ' 条</span> · 15m/1h 滑动窗'
+      },
+      {
+        accent: 'accent-cyan',
+        icon: icons.shield,
+        label: '预计挽回退货损失',
+        tag: '<span class="kpi-tag">AI 止损</span>',
+        valueHtml: '<span class="kpi-value cyan num">' + formatCurrency(DATA.kpiMeta.savedLoss) + '</span>',
+        spark: buildSparklineSvg(DATA.kpiMeta.sparklines.saved, '#22D3EE', 'saved'),
+        foot: DATA.kpiMeta.savedLossFormula
+      },
+      {
+        accent: 'accent-green',
+        icon: icons.ticket,
+        label: '工单闭环率' + (state.hasUnreadTicketDot ? ' <span class="notify-dot show" title="有新派发工单"></span>' : ''),
+        tag: '<span class="kpi-tag green">' + closedTickets + '/' + totalTickets + ' 已闭环</span>',
+        valueHtml: '<span class="kpi-value green num">' + closeRate + '<span class="kpi-unit">%</span></span>',
+        spark: buildSparklineSvg(DATA.kpiMeta.sparklines.closed, '#22C55E', 'closed'),
+        foot: '待处理 <strong>' + DATA.tickets.filter(function (t) { return t.status === '待处理'; }).length + '</strong> · 处理中 <strong>' + DATA.tickets.filter(function (t) { return t.status === '处理中'; }).length + '</strong>'
+      },
+      {
+        accent: 'accent-purple',
+        icon: icons.model,
+        label: 'ABSA 模型 Macro-F1',
+        tag: '<span class="kpi-tag purple">PyTorch</span>',
+        valueHtml: '<span class="kpi-value num">' + DATA.kpiMeta.absaF1.toFixed(2) + '</span>',
+        spark: buildSparklineSvg(DATA.kpiMeta.sparklines.f1, '#A78BFA', 'f1'),
+        foot: DATA.kpiMeta.absaMeta
+      }
+    ];
+
+    $('kpiGrid').innerHTML = cards.map(function (c) {
+      return (
+        '<div class="card kpi-card ' + c.accent + '">' +
+          '<div class="kpi-top"><span class="kpi-label"><span class="kpi-icon-box">' + c.icon + '</span>' + c.label + '</span>' + c.tag + '</div>' +
+          '<div class="kpi-mid">' + c.valueHtml + c.spark + '</div>' +
+          '<div class="kpi-foot">' + c.foot + '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderGmvBadRateChart() {
+    const list = DATA.trend14d;
+    const W = 740, H = 246;
+    const padL = 48, padR = 44, padT = 16, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const gmvMin = 20, gmvMax = 38;
+    const rateMin = 0, rateMax = 45;
+
+    const xOf = function (i) { return padL + (i / (list.length - 1)) * plotW; };
+    const yGmv = function (v) { return padT + plotH - ((v - gmvMin) / (gmvMax - gmvMin)) * plotH; };
+    const yRate = function (v) { return padT + plotH - ((v - rateMin) / (rateMax - rateMin)) * plotH; };
+
+    let gridSvg = '';
+    const ySteps = 4;
+    for (let s = 0; s <= ySteps; s++) {
+      const y = padT + (plotH / ySteps) * s;
+      const gmvTick = (gmvMax - ((gmvMax - gmvMin) / ySteps) * s).toFixed(0);
+      const rateTick = (rateMax - ((rateMax - rateMin) / ySteps) * s).toFixed(0);
+      gridSvg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,0.09)" stroke-dasharray="3 5"/>';
+      gridSvg += '<text x="' + (padL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#8FA3BF" font-size="10.5">' + gmvTick + '万</text>';
+      gridSvg += '<text x="' + (W - padR + 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="start" fill="#F5A524" font-size="10.5" opacity="0.82">' + rateTick + '%</text>';
+    }
+
+    // 30% 差评告警参考线（标签置于左侧空白区，避免与右侧曲线重叠）
+    const warnY = yRate(30);
+    gridSvg +=
+      '<line x1="' + padL + '" y1="' + warnY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + warnY.toFixed(1) + '" stroke="rgba(244,63,94,0.34)" stroke-dasharray="4 4"/>' +
+      '<rect x="' + (padL + 6) + '" y="' + (warnY - 17).toFixed(1) + '" width="72" height="15" rx="4" fill="rgba(244,63,94,0.16)" stroke="rgba(244,63,94,0.42)"/>' +
+      '<text x="' + (padL + 42) + '" y="' + (warnY - 6.5).toFixed(1) + '" text-anchor="middle" fill="#FDA4AF" font-size="9.5" font-weight="600">差评阈值 30%</text>';
+
+    list.forEach(function (d, i) {
+      const x = xOf(i);
+      gridSvg += '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="rgba(148,163,184,0.045)"/>';
+      if (i % 2 === 0 || i === list.length - 1) {
+        gridSvg += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#8FA3BF" font-size="10.5">' + d.date + '</text>';
+      }
+    });
+
+    const gmvPoints = list.map(function (d, i) { return [xOf(i), yGmv(d.gmv)]; });
+    const ratePoints = list.map(function (d, i) { return [xOf(i), yRate(d.badRate)]; });
+
+    const gmvLineD = buildSmoothPath(gmvPoints, 0.22);
+    const gmvAreaD = gmvLineD + ' L' + xOf(list.length - 1).toFixed(1) + ',' + (padT + plotH) + ' L' + padL + ',' + (padT + plotH) + ' Z';
+    const rateLineD = buildSmoothPath(ratePoints, 0.22);
+
+    const lastG = gmvPoints[gmvPoints.length - 1];
+    const lastR = ratePoints[ratePoints.length - 1];
+
+    const hitW = plotW / list.length;
+    const hitRects = list.map(function (d, i) {
+      const rx = Math.max(padL, xOf(i) - hitW / 2);
+      return '<rect class="gmv-hit" data-idx="' + i + '" x="' + rx.toFixed(1) + '" y="' + padT + '" width="' + hitW.toFixed(1) + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>';
+    }).join('');
+
+    $('gmvChartWrap').innerHTML =
+      '<svg class="chart-svg" id="gmvSvg" viewBox="0 0 ' + W + ' ' + H + '">' +
+        '<defs>' +
+          '<linearGradient id="gmvAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#22D3EE" stop-opacity="0.32"/>' +
+            '<stop offset="55%" stop-color="#3B82F6" stop-opacity="0.10"/>' +
+            '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0.0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="gmvStrokeGrad" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%" stop-color="#3B82F6"/>' +
+            '<stop offset="55%" stop-color="#22D3EE"/>' +
+            '<stop offset="100%" stop-color="#67E8F9"/>' +
+          '</linearGradient>' +
+          '<filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">' +
+            '<feGaussianBlur stdDeviation="2.6" result="blur"/>' +
+            '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+          '</filter>' +
+        '</defs>' +
+        gridSvg +
+        '<path d="' + gmvAreaD + '" fill="url(#gmvAreaGrad)"/>' +
+        '<path d="' + gmvLineD + '" fill="none" stroke="url(#gmvStrokeGrad)" stroke-width="2.5" stroke-linecap="round" filter="url(#glowCyan)"/>' +
+        '<path d="' + rateLineD + '" fill="none" stroke="#F5A524" stroke-width="2.1" stroke-dasharray="6 4" stroke-linecap="round"/>' +
+        '<line id="gmvHoverLine" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + plotH) + '" stroke="rgba(34,211,238,0.5)" stroke-dasharray="2 3" opacity="0"/>' +
+        '<circle id="gmvHoverDot1" cx="' + lastG[0].toFixed(1) + '" cy="' + lastG[1].toFixed(1) + '" r="4.2" fill="#22D3EE" stroke="#070B14" stroke-width="2" opacity="0"/>' +
+        '<circle id="gmvHoverDot2" cx="' + lastR[0].toFixed(1) + '" cy="' + lastR[1].toFixed(1) + '" r="4.2" fill="#F5A524" stroke="#070B14" stroke-width="2" opacity="0"/>' +
+        '<circle cx="' + lastG[0].toFixed(1) + '" cy="' + lastG[1].toFixed(1) + '" r="7" fill="#22D3EE" fill-opacity="0.22"/>' +
+        '<circle cx="' + lastG[0].toFixed(1) + '" cy="' + lastG[1].toFixed(1) + '" r="3.4" fill="#22D3EE" stroke="#070B14" stroke-width="1.6"/>' +
+        '<circle cx="' + lastR[0].toFixed(1) + '" cy="' + lastR[1].toFixed(1) + '" r="6.5" fill="#F5A524" fill-opacity="0.24"/>' +
+        '<circle cx="' + lastR[0].toFixed(1) + '" cy="' + lastR[1].toFixed(1) + '" r="3.2" fill="#F5A524" stroke="#070B14" stroke-width="1.6"/>' +
+        hitRects +
+      '</svg>';
+  }
+
+  function renderRadarChart() {
+    const defects = DATA.defects;
+    // 扩大 viewBox 宽度与留白，彻底消除任何文字裁切
+    const W = 440, H = 250;
+    const cx = W / 2, cy = H / 2 + 2;
+    const maxR = 82;
+    const maxVal = 28;
+    const n = defects.length;
+
+    const pointAt = function (idx, r) {
+      const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+      return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
+    };
+
+    let gridSvg = '';
+    [0.33, 0.66, 1.0].forEach(function (ratio, ringIdx) {
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const p = pointAt(i, maxR * ratio);
+        pts.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
+      }
+      gridSvg += '<polygon points="' + pts.join(' ') + '" fill="' + (ringIdx === 2 ? 'rgba(34,211,238,0.03)' : 'none') + '" stroke="rgba(56,189,248,' + (ringIdx === 2 ? '0.24' : '0.13') + ')" stroke-width="1"/>';
+    });
+
+    let axesSvg = '';
+    const dataPts = [];
+    defects.forEach(function (d, i) {
+      const end = pointAt(i, maxR);
+      axesSvg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + end[0].toFixed(1) + '" y2="' + end[1].toFixed(1) + '" stroke="rgba(148,163,184,0.14)" stroke-dasharray="2 3"/>';
+
+      const valR = Math.min(maxR, (d.pct / maxVal) * maxR);
+      const dp = pointAt(i, valR);
+      dataPts.push(dp);
+
+      const lblR = maxR + 18;
+      const lbl = pointAt(i, lblR);
+      const anchor = Math.abs(lbl[0] - cx) < 10 ? 'middle' : lbl[0] > cx ? 'start' : 'end';
+      const yOff = lbl[1] < cy - maxR * 0.8 ? -4 : lbl[1] > cy + maxR * 0.8 ? 8 : 0;
+      const shortZh = d.label.split('/')[0];
+      axesSvg +=
+        '<text x="' + lbl[0].toFixed(1) + '" y="' + (lbl[1] + yOff - 1).toFixed(1) + '" text-anchor="' + anchor + '" fill="#E6F0FA" font-size="10.5" font-weight="600">' + shortZh + '</text>' +
+        '<text x="' + lbl[0].toFixed(1) + '" y="' + (lbl[1] + yOff + 10).toFixed(1) + '" text-anchor="' + anchor + '" fill="#8FA3BF" font-size="8.6">' + d.code + '</text>';
+    });
+
+    const polyStr = dataPts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    const dotsStr = dataPts.map(function (p, idx) {
+      return (
+        '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6.5" fill="' + defects[idx].color + '" fill-opacity="0.22"/>' +
+        '<circle class="radar-pt" data-idx="' + idx + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.4" fill="' + defects[idx].color + '" stroke="#070B14" stroke-width="1.5" style="cursor:pointer"/>'
+      );
+    }).join('');
+
+    $('radarChartWrap').innerHTML =
+      '<svg class="chart-svg" id="radarSvg" viewBox="0 0 ' + W + ' ' + H + '">' +
+        '<defs>' +
+          '<radialGradient id="radarFillGrad" cx="50%" cy="50%" r="55%">' +
+            '<stop offset="0%" stop-color="#22D3EE" stop-opacity="0.36"/>' +
+            '<stop offset="100%" stop-color="#3B82F6" stop-opacity="0.14"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        gridSvg +
+        axesSvg +
+        '<polygon points="' + polyStr + '" fill="url(#radarFillGrad)" stroke="#22D3EE" stroke-width="2" stroke-linejoin="round"/>' +
+        dotsStr +
+      '</svg>';
+
+    const maxPct = defects[0].pct;
+    $('radarLegend').innerHTML = defects.map(function (d, idx) {
+      const barW = Math.max(8, Math.round((d.pct / maxPct) * 100));
+      return (
+        '<div class="radar-legend-row" data-idx="' + idx + '">' +
+          '<div class="radar-legend-head">' +
+            '<div class="radar-legend-left">' +
+              '<span class="radar-dot" style="background:' + d.color + ';box-shadow:0 0 6px ' + d.color + '"></span>' +
+              '<span class="radar-name">' + d.label + '<span class="radar-code mono">' + d.code + '</span></span>' +
+            '</div>' +
+            '<span class="radar-pct num">' + d.pct.toFixed(1) + '%</span>' +
+          '</div>' +
+          '<div class="radar-mini-track"><div class="radar-mini-fill" style="width:' + barW + '%;background:' + d.color + '"></div></div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderOverviewSkuTable() {
+    const filtered = DATA.skus.filter(function (s) {
+      if (state.skuFilter === 'all') return true;
+      return s.status === state.skuFilter;
+    });
+
+    if (filtered.length === 0) {
+      $('overviewSkuTbody').innerHTML = '<tr><td colspan="6" class="empty-state">当前筛选条件下无数据</td></tr>';
+      return;
+    }
+
+    $('overviewSkuTbody').innerHTML = filtered.map(function (s) {
+      const isDanger = s.daysOfSupply < 8;
+      const isSlow = s.daysOfSupply > 180;
+      const barPct = isDanger ? 14 : isSlow ? 100 : Math.min(82, Math.round((s.daysOfSupply / 45) * 100));
+      const barColor = isDanger ? 'var(--red)' : isSlow ? 'var(--amber)' : 'var(--green)';
+      const daysText = isDanger
+        ? '<span class="danger-cell"><span class="dot-red"></span>' + s.daysOfSupply.toFixed(1) + ' 天</span>'
+        : isSlow
+          ? '<span style="color:var(--amber);font-weight:600">' + s.daysOfSupply.toFixed(1) + ' 天</span>'
+          : s.daysOfSupply.toFixed(1) + ' 天';
+
+      return (
+        '<tr>' +
+          '<td><span class="asin-code mono">' + s.asin + '</span></td>' +
+          '<td style="font-weight:500">' + escapeHtml(s.name) + '</td>' +
+          '<td class="num">' + formatNumber(s.sales30d) + '</td>' +
+          '<td class="num">' + formatNumber(s.stock) + '</td>' +
+          '<td class="num"><span class="dos-cell">' + daysText + '<span class="dos-bar"><span class="dos-bar-fill" style="width:' + barPct + '%;background:' + barColor + '"></span></span></span></td>' +
+          '<td>' + statusBadgeHtml(s.status) + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+  }
+
+  function renderOverviewAlerts() {
+    const top4 = DATA.alerts.slice(0, 4);
+    $('overviewAlertsList').innerHTML = top4.map(function (a) {
+      const sku = getSkuByAsin(a.asin);
+      const isHigh = a.level === '高危';
+      return (
+        '<div class="alert-summary-item" data-alert-id="' + a.id + '">' +
+          '<div class="alert-bar ' + (isHigh ? 'high' : 'mid') + '"></div>' +
+          '<div class="alert-summary-body">' +
+            '<div class="alert-summary-top">' +
+              '<span><strong class="mono" style="color:#F4F9FF">' + a.asin + '</strong> · ' + escapeHtml(a.type) + ' · <strong style="color:' + (isHigh ? 'var(--red)' : 'var(--amber)') + '">' + escapeHtml(a.value) + '</strong></span>' +
+              '<span class="mono" style="font-size:11.5px;color:var(--dim)">' + a.time + '</span>' +
+            '</div>' +
+            '<div class="alert-summary-meta">' +
+              '<span>' + escapeHtml(sku.name) + '（' + a.window + ' 窗 / 阈值 ' + a.threshold + '）</span>' +
+              (isHigh ? '<span class="badge badge-red">高危</span>' : '<span class="badge badge-amber">中危</span>') +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  /* ==================== Tab 2 · 实时商情预警雷达 ==================== */
+  function renderAlertsTable(flashFirstId) {
+    $('alertTableCountLabel').textContent = '当前队列 ' + DATA.alerts.length + ' 条告警';
+    if (DATA.alerts.length === 0) {
+      $('alertsTbody').innerHTML = '<tr><td colspan="9" class="empty-state">当前筛选条件下无数据</td></tr>';
+      return;
+    }
+
+    const rowsHtml = [];
+    DATA.alerts.forEach(function (a) {
+      const sku = getSkuByAsin(a.asin);
+      const isHigh = a.level === '高危';
+      const isExpanded = state.expandedAlertId === a.id;
+      const cls = 'alert-row' + (isExpanded ? ' expanded' : '') + (flashFirstId === a.id ? ' flash-new' : '');
+
+      rowsHtml.push(
+        '<tr class="' + cls + '" data-alert-id="' + a.id + '">' +
+          '<td class="mono">' + a.time + '</td>' +
+          '<td><span class="asin-code mono">' + a.asin + '</span></td>' +
+          '<td style="font-weight:500">' + escapeHtml(sku.name) + '</td>' +
+          '<td>' + escapeHtml(a.type) + '</td>' +
+          '<td class="mono">' + a.window + '</td>' +
+          '<td class="num ' + (isHigh ? 'danger-cell' : '') + '" style="' + (isHigh ? '' : 'color:var(--amber);font-weight:600') + '">' + escapeHtml(a.value) + '</td>' +
+          '<td class="num" style="color:var(--dim)">' + escapeHtml(a.threshold) + '</td>' +
+          '<td>' + (isHigh ? '<span class="badge badge-red">高危</span>' : '<span class="badge badge-amber">中危</span>') + '</td>' +
+          '<td><button class="btn btn-cyan btn-sm btn-diagnose" data-asin="' + a.asin + '" type="button">AI 根因诊断</button></td>' +
+        '</tr>'
+      );
+
+      if (isExpanded) {
+        const reviews = DATA.reviewsByAsin[a.asin] || DATA.reviewsByAsin.B0C9K2M7QF;
+        const reviewCards = reviews.map(function (r) {
+          return (
+            '<div class="review-item">' +
+              '<div class="review-meta">' +
+                '<span class="review-stars">' + r.stars + '</span>' +
+                '<span class="mono">' + r.date + '</span>' +
+                (r.verified ? '<span class="verified-tag">Verified Purchase</span>' : '') +
+              '</div>' +
+              '<div class="review-text">"' + escapeHtml(r.text) + '"</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        rowsHtml.push(
+          '<tr class="review-expand-row">' +
+            '<td colspan="9">' +
+              '<div class="review-expand-box">' +
+                '<div class="review-expand-head">' +
+                  '<span>原始差评抽样（' + a.asin + ' · ' + escapeHtml(sku.name) + '）</span>' +
+                  '<span style="color:var(--dim);font-weight:400">共展示 ' + reviews.length + ' 条高置信差评 · 再次点击行收起</span>' +
+                '</div>' +
+                '<div class="review-list">' + reviewCards + '</div>' +
+              '</div>' +
+            '</td>' +
+          '</tr>'
+        );
+      }
+    });
+
+    $('alertsTbody').innerHTML = rowsHtml.join('');
+  }
+
+  function renderWindowBarChart() {
+    const vals = DATA.window30m;
+    const W = 430, H = 224;
+    const padL = 36, padR = 14, padT = 18, padB = 28;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxVal = 45;
+    const threshold = 30;
+    const yOf = function (v) { return padT + plotH - (v / maxVal) * plotH; };
+
+    let grid = '';
+    [0, 15, 30, 45].forEach(function (tick) {
+      const y = yOf(tick);
+      grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,0.1)" stroke-dasharray="3 4"/>';
+      grid += '<text x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#8FA3BF" font-size="10">' + tick + '%</text>';
+    });
+
+    const thY = yOf(threshold);
+    const thLine =
+      '<line x1="' + padL + '" y1="' + thY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + thY.toFixed(1) + '" stroke="#F43F5E" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      '<rect x="' + (W - padR - 58) + '" y="' + (thY - 17).toFixed(1) + '" width="56" height="15" rx="4" fill="rgba(244,63,94,0.2)" stroke="rgba(244,63,94,0.5)"/>' +
+      '<text x="' + (W - padR - 30) + '" y="' + (thY - 6.5).toFixed(1) + '" text-anchor="middle" fill="#FDA4AF" font-size="9.5" font-weight="600">阈值 30%</text>';
+
+    const step = plotW / vals.length;
+    const barW = Math.max(6, step - 3.5);
+    const bars = vals.map(function (v, idx) {
+      const x = padL + idx * step + (step - barW) / 2;
+      const y = yOf(v);
+      const bh = padT + plotH - y;
+      const isAlert = idx >= vals.length - 8 && v > threshold;
+      const fill = isAlert ? 'url(#barRedGrad)' : 'url(#barCyanGrad)';
+      return '<rect class="win-bar" data-idx="' + idx + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + fill + '" style="cursor:pointer"/>';
+    }).join('');
+
+    const xLabels = [
+      { idx: 0, text: '-30m' },
+      { idx: 14, text: '-15m' },
+      { idx: 22, text: '-8m' },
+      { idx: 29, text: '现在' }
+    ].map(function (t) {
+      const x = padL + t.idx * step + step / 2;
+      return '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#8FA3BF" font-size="10">' + t.text + '</text>';
+    }).join('');
+
+    $('barChartWrap').innerHTML =
+      '<svg class="chart-svg" id="windowBarSvg" viewBox="0 0 ' + W + ' ' + H + '">' +
+        '<defs>' +
+          '<linearGradient id="barCyanGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#22D3EE" stop-opacity="0.92"/>' +
+            '<stop offset="100%" stop-color="#3B82F6" stop-opacity="0.28"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="barRedGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#FB7185" stop-opacity="0.98"/>' +
+            '<stop offset="100%" stop-color="#F43F5E" stop-opacity="0.32"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        grid + bars + thLine + xLabels +
+      '</svg>';
+
+    $('windowMiniMetrics').innerHTML =
+      '<div class="mini-metric"><div class="mini-metric-label">近1h差评率</div><div class="mini-metric-val num" style="color:var(--red);text-shadow:0 0 12px rgba(244,63,94,.45)">' + DATA.windowSummary.badRate1h + '</div></div>' +
+      '<div class="mini-metric"><div class="mini-metric-label">连续1星</div><div class="mini-metric-val num" style="color:var(--amber)">' + DATA.windowSummary.streak1Star + '</div></div>' +
+      '<div class="mini-metric"><div class="mini-metric-label">基线差评率</div><div class="mini-metric-val num" style="color:var(--cyan)">' + DATA.windowSummary.baselineRate + '</div></div>';
+  }
+
+  /* ==================== AI 根因诊断抽屉 ==================== */
+  function clearDrawerTimers() {
+    state.drawerTimers.forEach(function (t) { clearTimeout(t); });
+    state.drawerTimers = [];
+  }
+
+  function openDiagnosisDrawer(asin) {
+    clearDrawerTimers();
+    state.drawerCurrentAsin = asin;
+    const sku = getSkuByAsin(asin);
+    $('drawerTitle').textContent = 'AI 根因诊断 · ' + asin;
+    $('drawerBackdrop').classList.add('open');
+    $('diagDrawer').classList.add('open');
+    $('diagDrawer').setAttribute('aria-hidden', 'false');
+
+    const steps = [
+      { call: 'query_recent_alerts(asin="' + asin + '", window="1h")', ms: '耗时 128ms' },
+      { call: 'query_defect_breakdown(asin="' + asin + '", days=14)',  ms: '耗时 96ms'  },
+      { call: 'query_sku_overview(asin="' + asin + '")',               ms: '耗时 74ms'  },
+      { call: 'query_demand_forecast(asin="' + asin + '", horizon=14)', ms: '耗时 152ms' },
+      { call: '生成诊断结论（完成 MySQL 数值对账）',                   ms: '耗时 84ms'  }
+    ];
+
+    const custom = DATA.diagnosis.byAsin[asin];
+    const conclusionHtml = custom ? custom.conclusion : DATA.diagnosis.defaultConclusion;
+    const evidenceList = custom ? custom.evidence : DATA.diagnosis.defaultEvidence;
+    const adviceText = custom ? custom.advice : DATA.diagnosis.defaultAdvice;
+
+    const alreadyDone = Boolean(state.drawerDoneMap[asin]);
+    const emailShown = Boolean(state.drawerEmailShownMap[asin]);
+    const alreadyDispatched = Boolean(state.drawerDispatchedMap[asin]);
+
+    $('drawerBody').innerHTML =
+      '<div class="trace-box">' +
+        '<div class="trace-title">' +
+          '<span>Agent 受控工具思考流（' + escapeHtml(sku.name) + '）</span>' +
+          '<span class="badge badge-cyan badge-nodot">5-Tool 白名单</span>' +
+        '</div>' +
+        '<div class="trace-list" id="traceList">' +
+          steps.map(function (st, idx) {
+            return (
+              '<div class="trace-step' + (alreadyDone ? ' visible' : '') + '" id="traceStep' + idx + '">' +
+                '<div class="trace-left">' +
+                  '<span class="trace-icon" id="traceIcon' + idx + '">' + (alreadyDone ? '<span class="check-ok">✓</span>' : '<span class="spinner"></span>') + '</span>' +
+                  '<span class="trace-call mono">' + escapeHtml(st.call) + '</span>' +
+                '</div>' +
+                '<span class="trace-ms mono" id="traceMs' + idx + '">' + (alreadyDone ? st.ms : '执行中...') + '</span>' +
+              '</div>'
+            );
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="diag-result' + (alreadyDone ? ' show' : '') + '" id="diagResult">' +
+        '<div class="diag-section">' +
+          '<h4>诊断结论</h4>' +
+          '<div class="diag-conclusion">' + conclusionHtml + '</div>' +
+        '</div>' +
+        '<div class="diag-section">' +
+          '<h4>数据证据（已与数仓对账）</h4>' +
+          '<ul class="evidence-list">' +
+            evidenceList.map(function (ev) {
+              return '<li><span>' + ev.html + '</span><span class="source-tag mono">' + ev.source + '</span></li>';
+            }).join('') +
+          '</ul>' +
+        '</div>' +
+        '<div class="diag-section">' +
+          '<h4>处置建议</h4>' +
+          '<div class="diag-conclusion" style="font-size:12.8px">' + escapeHtml(adviceText) + '</div>' +
+        '</div>' +
+        '<div class="diag-actions">' +
+          '<button class="btn btn-cyan" id="btnGenEmail" type="button">生成英文安抚邮件</button>' +
+          '<button class="btn btn-primary" id="btnDispatchTicket" type="button"' + (alreadyDispatched ? ' disabled' : '') + '>' + (alreadyDispatched ? '工单已派发 ✓' : '一键派发整改工单') + '</button>' +
+        '</div>' +
+        '<div class="email-panel' + (emailShown ? ' show' : '') + '" id="emailPanel">' +
+          '<div class="email-bar">' +
+            '<span>AI 生成 · 已通过幻觉质检 · 数据引用 3 处均已对账</span>' +
+            '<button class="btn btn-sm btn-cyan" id="btnCopyEmail" type="button">复制</button>' +
+          '</div>' +
+          '<pre class="email-pre mono" id="emailPre">' + escapeHtml(DATA.email) + '</pre>' +
+        '</div>' +
+      '</div>';
+
+    if (!alreadyDone) {
+      let stepIdx = 0;
+      const runStep = function () {
+        const row = $('traceStep' + stepIdx);
+        if (!row) return;
+        row.classList.add('visible');
+        const finishTimer = setTimeout(function () {
+          const icon = $('traceIcon' + stepIdx);
+          const msEl = $('traceMs' + stepIdx);
+          if (icon) icon.innerHTML = '<span class="check-ok">✓</span>';
+          if (msEl) msEl.textContent = steps[stepIdx].ms;
+          stepIdx++;
+          if (stepIdx < steps.length) {
+            runStep();
+          } else {
+            state.drawerDoneMap[asin] = true;
+            const res = $('diagResult');
+            if (res) res.classList.add('show');
+          }
+        }, 480);
+        state.drawerTimers.push(finishTimer);
+      };
+      runStep();
+    }
+  }
+
+  function closeDiagnosisDrawer() {
+    clearDrawerTimers();
+    $('drawerBackdrop').classList.remove('open');
+    $('diagDrawer').classList.remove('open');
+    $('diagDrawer').setAttribute('aria-hidden', 'true');
+  }
+
+  function copyEmailSafe() {
+    const text = DATA.email;
+    const pre = $('emailPre');
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('英文安抚邮件已复制到剪贴板', 'success');
+      }).catch(function () {
+        fallbackSelectElement(pre);
+      });
+    } else {
+      fallbackSelectElement(pre);
+    }
+  }
+
+  function fallbackSelectElement(el) {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      const ok = document.execCommand && document.execCommand('copy');
+      showToast(ok ? '英文安抚邮件已复制' : '已自动选中邮件全文，请按 Ctrl+C 复制', 'success');
+    } catch (e) {
+      showToast('请手动选中邮件文本复制', 'info');
+    }
+  }
+
+  function dispatchTicketFromDrawer() {
+    const asin = state.drawerCurrentAsin || 'B0C9K2M7QF';
+    const sku = getSkuByAsin(asin);
+    const ticketId = 'T-2026-0' + state.nextTicketSeq;
+    state.nextTicketSeq += 1;
+
+    const defectLabel = asin === 'B0C8L5T3RH' ? '蓝牙断连' : asin === 'B0CD4P6YSL' ? '宣传不符' : '包装破损';
+    DATA.tickets.unshift({
+      id: ticketId,
+      asin: asin,
+      product: sku.name,
+      defect: defectLabel,
+      priority: 'P0',
+      owner: '供应链·张工',
+      status: '待处理',
+      sla: '剩余 18h',
+      justCreated: true
+    });
+    state.drawerDispatchedMap[asin] = true;
+    state.hasUnreadTicketDot = true;
+    $('navDotTickets').classList.add('show');
+
+    const btn = $('btnDispatchTicket');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '工单已派发 ✓';
+    }
+
+    renderKpis();
+    renderKanban();
+    showToast('工单 ' + ticketId + ' 已派发至供应链·张工', 'success');
+  }
+
+  /* ==================== Tab 3 · 销量预测与智能补货台 ==================== */
+  function renderForecastSkuChips() {
+    $('forecastSkuChips').innerHTML = DATA.skus.map(function (s) {
+      const active = s.asin === state.selectedSkuAsin ? ' active' : '';
+      const dot = s.status === '断货高危' ? '<span class="dot-red" style="margin-right:2px"></span>' : '';
+      return '<button class="chip' + active + '" data-asin="' + s.asin + '" type="button">' + dot + '<span class="mono">' + s.asin + '</span> ' + escapeHtml(s.name) + '</button>';
+    }).join('');
+  }
+
+  function renderForecastView() {
+    const sku = getSkuByAsin(state.selectedSkuAsin);
+    const horizon = state.forecastHorizon;
+    const series = computeSkuSeries(sku, horizon);
+
+    $('forecastChartTitle').textContent = '历史销量 + PyTorch PatchTST 预测曲线（' + sku.asin + ' · ' + sku.name + '）';
+
+    const W = 840, H = 316;
+    const padL = 48, padR = 28, padT = 28, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const histLen = series.history.length;
+    const totalPts = histLen + series.forecast.length;
+
+    const allVals = series.history.slice();
+    series.forecast.forEach(function (f) { allVals.push(f.low, f.high); });
+    const maxVal = Math.ceil((Math.max.apply(null, allVals) * 1.14) / 20) * 20;
+
+    const xOf = function (idx) { return padL + (idx / (totalPts - 1)) * plotW; };
+    const yOf = function (v) { return padT + plotH - (v / maxVal) * plotH; };
+
+    let gridSvg = '';
+    const yTicks = 4;
+    for (let s = 0; s <= yTicks; s++) {
+      const y = padT + (plotH / yTicks) * s;
+      const tickVal = Math.round(maxVal - (maxVal / yTicks) * s);
+      gridSvg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="rgba(148,163,184,0.09)" stroke-dasharray="3 5"/>';
+      gridSvg += '<text x="' + (padL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#8FA3BF" font-size="10.5">' + tickVal + '</text>';
+    }
+
+    const allDates = series.historyDates.concat(series.forecast.map(function (f) { return f.date; }));
+    allDates.forEach(function (dt, i) {
+      const x = xOf(i);
+      if (i % 3 === 0 || i === histLen - 1 || i === totalPts - 1) {
+        gridSvg += '<text x="' + x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#8FA3BF" font-size="10.5">' + dt + '</text>';
+      }
+    });
+
+    const histPts = series.history.map(function (v, i) { return [xOf(i), yOf(v)]; });
+    const histLineD = buildSmoothPath(histPts, 0.2);
+    const histAreaD = histLineD + ' L' + xOf(histLen - 1).toFixed(1) + ',' + (padT + plotH) + ' L' + padL + ',' + (padT + plotH) + ' Z';
+
+    const anchorPt = histPts[histLen - 1];
+    const futPts = series.forecast.map(function (f, i) { return [xOf(histLen + i), yOf(f.value)]; });
+    const predLineD = buildSmoothPath([anchorPt].concat(futPts), 0.2);
+
+    const upperPts = [anchorPt].concat(series.forecast.map(function (f, i) { return [xOf(histLen + i), yOf(f.high)]; }));
+    const lowerPts = series.forecast.map(function (f, i) { return [xOf(histLen + i), yOf(f.low)]; }).reverse().concat([anchorPt]);
+    const ciPathD = upperPts.map(function (p, i) { return (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') +
+      ' ' + lowerPts.map(function (p) { return 'L' + p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + ' Z';
+
+    const splitX = xOf(histLen - 1);
+    const splitSvg =
+      '<line x1="' + splitX.toFixed(1) + '" y1="' + padT + '" x2="' + splitX.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="rgba(167,139,250,0.68)" stroke-width="1.4" stroke-dasharray="4 4"/>' +
+      '<rect x="' + (splitX - 31).toFixed(1) + '" y="4" width="62" height="18" rx="5" fill="rgba(167,139,250,0.2)" stroke="rgba(167,139,250,0.5)"/>' +
+      '<text x="' + splitX.toFixed(1) + '" y="16.5" text-anchor="middle" fill="#EDE9FE" font-size="10.5" font-weight="600">预测起点</text>';
+
+    let stockoutSvg = '';
+    if (sku.status === '断货高危') {
+      const dayIdx = Math.min(series.forecast.length - 1, Math.max(1, Math.round(sku.daysOfSupply) - 1));
+      const soPt = futPts[dayIdx];
+      const soDate = series.forecast[dayIdx].date;
+      const tx = soPt[0];
+      const ty = soPt[1];
+      stockoutSvg =
+        '<line x1="' + tx.toFixed(1) + '" y1="' + ty.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="rgba(244,63,94,0.6)" stroke-dasharray="3 3"/>' +
+        '<polygon points="' + tx.toFixed(1) + ',' + (ty - 13).toFixed(1) + ' ' + (tx - 7).toFixed(1) + ',' + (ty - 1).toFixed(1) + ' ' + (tx + 7).toFixed(1) + ',' + (ty - 1).toFixed(1) + '" fill="#F43F5E" stroke="#070B14" stroke-width="1.3"/>' +
+        '<rect x="' + (tx - 48).toFixed(1) + '" y="' + Math.max(padT + 2, ty - 36).toFixed(1) + '" width="96" height="20" rx="5" fill="rgba(244,63,94,0.22)" stroke="#F43F5E"/>' +
+        '<text x="' + tx.toFixed(1) + '" y="' + (Math.max(padT + 2, ty - 36) + 13.5).toFixed(1) + '" text-anchor="middle" fill="#FDA4AF" font-size="10.5" font-weight="600">预计断货 ' + soDate + '</text>';
+    }
+
+    const hitW = plotW / totalPts;
+    const hitRects = allDates.map(function (dt, i) {
+      const rx = Math.max(padL, xOf(i) - hitW / 2);
+      return '<rect class="fc-hit" data-idx="' + i + '" x="' + rx.toFixed(1) + '" y="' + padT + '" width="' + hitW.toFixed(1) + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>';
+    }).join('');
+
+    $('forecastChartWrap').innerHTML =
+      '<svg class="chart-svg" id="forecastSvg" viewBox="0 0 ' + W + ' ' + H + '">' +
+        '<defs>' +
+          '<linearGradient id="fcHistGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#22D3EE" stop-opacity="0.30"/>' +
+            '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0.0"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="fcCiGrad" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%" stop-color="#A78BFA" stop-opacity="0.16"/>' +
+            '<stop offset="100%" stop-color="#A78BFA" stop-opacity="0.32"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        gridSvg +
+        '<path d="' + histAreaD + '" fill="url(#fcHistGrad)"/>' +
+        '<path d="' + ciPathD + '" fill="url(#fcCiGrad)"/>' +
+        '<path d="' + histLineD + '" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="' + predLineD + '" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>' +
+        splitSvg +
+        stockoutSvg +
+        '<line id="fcHoverLine" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + plotH) + '" stroke="rgba(34,211,238,0.52)" stroke-dasharray="2 3" opacity="0"/>' +
+        hitRects +
+      '</svg>';
+
+    $('forecastHealthBadge').innerHTML = statusBadgeHtml(sku.status);
+    const daysColor = sku.daysOfSupply < 8 ? 'var(--red)' : sku.daysOfSupply > 180 ? 'var(--amber)' : 'var(--green)';
+    const daysShadow = sku.daysOfSupply < 8 ? 'text-shadow:0 0 12px rgba(244,63,94,.45);' : '';
+    $('forecastHealthMetrics').innerHTML =
+      '<div class="health-item"><div class="health-label">在库库存</div><div class="health-val num">' + formatNumber(sku.stock) + '</div></div>' +
+      '<div class="health-item"><div class="health-label">预测7日日均</div><div class="health-val num" style="color:var(--purple)">' + formatNumber(series.pred7Avg) + '</div></div>' +
+      '<div class="health-item"><div class="health-label">可售天数</div><div class="health-val num" style="color:' + daysColor + ';' + daysShadow + '">' + sku.daysOfSupply.toFixed(1) + '</div></div>';
+
+    if (sku.replenishQty > 0) {
+      $('forecastReplenishMain').textContent = '建议补货 ' + formatNumber(sku.replenishQty) + ' 件 · 预计 ' + sku.etaDate + ' 到仓';
+      $('forecastReplenishNote').textContent = '按 45 天海运提前期 + 安全库存 ' + formatNumber(sku.safetyStock) + ' 件 + 95% 置信区间上界测算';
+    } else {
+      $('forecastReplenishMain').textContent = '暂缓补货 · 启动清仓促销（目标 4,000 件）';
+      $('forecastReplenishNote').textContent = '当前可售天数达 ' + sku.daysOfSupply.toFixed(1) + ' 天，已触发 FBA 超龄仓储费预警，建议优先消化冗余库存';
+    }
+
+    $('forecastModelMetrics').innerHTML =
+      '<div class="metric-pill"><span>MAE</span><strong class="num">' + sku.metrics.mae + '</strong></div>' +
+      '<div class="metric-pill"><span>RMSE</span><strong class="num">' + sku.metrics.rmse + '</strong></div>' +
+      '<div class="metric-pill"><span>MAPE</span><strong class="num" style="color:var(--cyan)">' + sku.metrics.mape + '</strong></div>';
+
+    $('forecastFeatureBars').innerHTML = DATA.forecastBase.featureImportance.map(function (f) {
+      return (
+        '<div class="feature-row">' +
+          '<div class="feature-head"><span>' + f.name + '</span><strong class="num">' + f.value.toFixed(2) + '</strong></div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + Math.round(f.value * 100) + '%"></div></div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderForecastAlertTable() {
+    $('forecastAlertTbody').innerHTML = DATA.skus.map(function (s) {
+      const series = computeSkuSeries(s, 7);
+      const isDanger = s.daysOfSupply < 8;
+      const isSelected = s.asin === state.selectedSkuAsin;
+      const daysHtml = isDanger
+        ? '<span class="danger-cell"><span class="dot-red"></span>' + s.daysOfSupply.toFixed(1) + ' 天</span>'
+        : s.daysOfSupply > 180
+          ? '<span style="color:var(--amber);font-weight:600">' + s.daysOfSupply.toFixed(1) + ' 天</span>'
+          : s.daysOfSupply.toFixed(1) + ' 天';
+      return (
+        '<tr class="fc-sku-row" data-asin="' + s.asin + '" style="cursor:pointer;' + (isSelected ? 'background:rgba(34,211,238,.09)' : '') + '">' +
+          '<td><span class="asin-code mono">' + s.asin + '</span></td>' +
+          '<td style="font-weight:500">' + escapeHtml(s.name) + '</td>' +
+          '<td class="num">' + formatNumber(s.stock) + '</td>' +
+          '<td class="num" style="color:var(--purple);font-weight:600">' + formatNumber(series.pred7Avg) + '</td>' +
+          '<td class="num">' + daysHtml + '</td>' +
+          '<td>' + statusBadgeHtml(s.status) + '</td>' +
+          '<td>' + escapeHtml(s.actionText) + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+  }
+
+  /* ==================== Tab 4 · AI 经营决策副驾驶 ==================== */
+  function aiAvatarHtml() {
+    return (
+      '<div class="avatar-ai" aria-hidden="true">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none">' +
+          '<rect x="4" y="6" width="16" height="12" rx="3" stroke="#22D3EE" stroke-width="1.7"/>' +
+          '<circle cx="9.5" cy="12" r="1.4" fill="#22D3EE"/>' +
+          '<circle cx="14.5" cy="12" r="1.4" fill="#22D3EE"/>' +
+          '<path d="M12 3V6M9 18V20M15 18V20" stroke="#8FA3BF" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</svg>' +
+      '</div>'
+    );
+  }
+
+  function renderCopilotSidebar() {
+    $('copilotToolList').innerHTML = DATA.toolsWhitelist.map(function (t) {
+      const isWrite = t.perm === '写入';
+      return (
+        '<div class="tool-item" title="' + escapeHtml(t.desc) + '">' +
+          '<span class="mono" style="color:var(--text)">' + t.name + '</span>' +
+          '<span class="tool-perm' + (isWrite ? ' write' : '') + '">' + t.perm + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    $('copilotCallLogs').innerHTML = state.callLogs.slice(0, 8).map(function (log) {
+      return (
+        '<div class="log-item">' +
+          '<code title="' + escapeHtml(log.tool) + '">' + escapeHtml(log.tool) + '</code>' +
+          '<span class="mono" style="color:var(--dim);flex-shrink:0">→ ' + log.ms + 'ms</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    $('copilotGuardBars').innerHTML =
+      '<div class="guard-row"><span>数据引用一致性</span><strong>100%（已验 ' + state.verifiedFieldsCount + ' 项）</strong></div>' +
+      '<div class="guard-row"><span>数值与 MySQL 对账</span><strong>通过 · 0 幻觉</strong></div>';
+  }
+
+  function initCopilotChat() {
+    const chipsHtml = DATA.quickQuestions.map(function (q, idx) {
+      return '<button class="quick-chip" data-q-idx="' + idx + '" type="button">' + escapeHtml(q) + '</button>';
+    }).join('');
+
+    $('chatMessages').innerHTML =
+      '<div class="msg-row agent">' +
+        aiAvatarHtml() +
+        '<div class="msg-bubble">' +
+          '<div>您好，我是您的经营决策副驾驶。我只能通过 <strong>5 个受控工具</strong>查询真实数据，不会编造数字。您可以直接用中文提问：</div>' +
+          '<div class="quick-chips">' + chipsHtml + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function buildCopilotResponse(question) {
+    const q = question.trim();
+
+    if (q.indexOf('退货风险') !== -1 || q.indexOf('哪个缺陷') !== -1) {
+      return {
+        toolCall: 'query_defect_breakdown(scope="top3_return_risk", days=30)',
+        ms: 112,
+        verifiedAdd: 12,
+        html:
+          '<div>上月退货风险最高的 3 款产品主要集中在<strong>包装破损</strong>与<strong>蓝牙断连</strong>两类高损缺陷，合计贡献全店 64.2% 的差评退货成本。</div>' +
+          '<div class="agent-card-table"><table><thead><tr><th>排名</th><th>ASIN</th><th>商品</th><th>主要缺陷</th><th class="num">占比</th><th class="num">退货风险指数</th></tr></thead><tbody>' +
+            '<tr><td>#1</td><td class="mono" style="color:var(--cyan)">B0C9K2M7QF</td><td>65W GaN 快充头 2C1A</td><td>包装破损</td><td class="num danger-cell">68.4%</td><td class="num danger-cell">92.4</td></tr>' +
+            '<tr><td>#2</td><td class="mono" style="color:var(--cyan)">B0C8L5T3RH</td><td>TWS 蓝牙耳机 Pro</td><td>蓝牙断连</td><td class="num" style="color:var(--amber);font-weight:600">54.1%</td><td class="num" style="color:var(--amber);font-weight:600">85.6</td></tr>' +
+            '<tr><td>#3</td><td class="mono" style="color:var(--cyan)">B0CQ3H8ZK5</td><td>30W 迷你快充头</td><td>发烫安全隐患</td><td class="num" style="color:var(--amber);font-weight:600">41.8%</td><td class="num" style="color:var(--amber);font-weight:600">76.2</td></tr>' +
+          '</tbody></table></div>' +
+          '<div class="agent-advice"><strong>行动建议：</strong>优先对 <code>B0C9K2M7QF</code> 更换 5 层瓦楞外箱 + EPE 内衬（预计压降退货率 4.8pp）；同步对 <code>B0C8L5T3RH</code> 推送 V2.1.5 固件修复说明卡。</div>' +
+          '<div class="agent-foot-tag"><span>工具来源：query_defect_breakdown · MySQL 已对账</span><span style="color:var(--green)">✓ 防幻觉校验通过</span></div>'
+      };
+    }
+
+    if (q.indexOf('断货') !== -1 || q.indexOf('补多少') !== -1) {
+      const riskSkus = DATA.skus.filter(function (s) { return s.daysOfSupply < 8; });
+      const rows = riskSkus.map(function (s) {
+        const pred7 = computeSkuSeries(s, 7).pred7Avg;
+        return (
+          '<tr>' +
+            '<td class="mono" style="color:var(--cyan)">' + s.asin + '</td>' +
+            '<td>' + escapeHtml(s.name) + '</td>' +
+            '<td class="num">' + formatNumber(s.stock) + '</td>' +
+            '<td class="num" style="color:var(--purple);font-weight:600">' + formatNumber(pred7) + '</td>' +
+            '<td class="num danger-cell">' + s.daysOfSupply.toFixed(1) + ' 天</td>' +
+            '<td class="num" style="color:var(--cyan);font-weight:600">' + formatNumber(s.replenishQty) + ' 件</td>' +
+          '</tr>'
+        );
+      }).join('');
+      return {
+        toolCall: 'query_demand_forecast(status="stockout_risk", horizon=7)',
+        ms: 138,
+        verifiedAdd: 10,
+        html:
+          '<div>经 PatchTST 模型测算，未来 7 天共有 <strong>' + riskSkus.length + ' 款 SKU</strong> 处于断货高危红线（可售天数 &lt; 8 天），合计需紧急补货 <strong>' + formatNumber(riskSkus.reduce(function (a, b) { return a + b.replenishQty; }, 0)) + ' 件</strong>。</div>' +
+          '<div class="agent-card-table"><table><thead><tr><th>ASIN</th><th>商品</th><th class="num">在库</th><th class="num">预测7日日均</th><th class="num">可售天数</th><th class="num">建议补货量</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '<div class="agent-advice"><strong>行动建议：</strong>建议对 <code>B0CQ3H8ZK5</code>（仅剩 5.7 天）立刻安排 600 件空派头程止血，并同步下达 1,700 件海运补货单；<code>B0C8L5T3RH</code> 同步跟进空海联运。</div>' +
+          '<div class="agent-foot-tag"><span>工具来源：query_demand_forecast + query_sku_overview</span><span style="color:var(--green)">✓ 防幻觉校验通过</span></div>'
+      };
+    }
+
+    if (q.indexOf('告警') !== -1 || q.indexOf('优先处理') !== -1) {
+      const topAlerts = DATA.alerts.slice(0, 5);
+      const highCnt = DATA.alerts.filter(function (a) { return a.level === '高危'; }).length;
+      const rows = topAlerts.map(function (a) {
+        const sku = getSkuByAsin(a.asin);
+        const isHigh = a.level === '高危';
+        return (
+          '<tr>' +
+            '<td class="mono">' + a.time + '</td>' +
+            '<td class="mono" style="color:var(--cyan)">' + a.asin + '</td>' +
+            '<td>' + escapeHtml(sku.name) + '</td>' +
+            '<td>' + escapeHtml(a.type) + '（' + a.window + '）</td>' +
+            '<td class="num ' + (isHigh ? 'danger-cell' : '') + '">' + escapeHtml(a.value) + '</td>' +
+            '<td>' + (isHigh ? '<span class="badge badge-red">高危</span>' : '<span class="badge badge-amber">中危</span>') + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+      return {
+        toolCall: 'query_recent_alerts(window="1h", limit=5)',
+        ms: 94,
+        verifiedAdd: 15,
+        html:
+          '<div>当前流式告警队列共有 <strong>' + DATA.alerts.length + ' 条</strong>未消警记录，其中 <strong>' + highCnt + ' 条高危</strong>需在 2 小时内响应。</div>' +
+          '<div class="agent-card-table"><table><thead><tr><th>时间</th><th>ASIN</th><th>商品</th><th>告警类型</th><th class="num">触发值</th><th>等级</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '<div class="agent-advice"><strong>行动建议：</strong>第一优先级处理 <code>B0C9K2M7QF</code>（1h 差评率 38.6%），建议立即前往「实时预警」点击 AI 根因诊断并一键派发 P0 整改工单。</div>' +
+          '<div class="agent-foot-tag"><span>工具来源：query_recent_alerts · 与 Tab 2 实时同步</span><span style="color:var(--green)">✓ 防幻觉校验通过</span></div>'
+      };
+    }
+
+    if (q.indexOf('对比') !== -1 || (q.indexOf('B0C9K2M7QF') !== -1 && q.indexOf('B0CB7XQ9WD') !== -1)) {
+      return {
+        toolCall: 'query_defect_breakdown(asins=["B0C9K2M7QF","B0CB7XQ9WD"], days=30)',
+        ms: 124,
+        verifiedAdd: 14,
+        html:
+          '<div><code>B0C9K2M7QF</code>（65W 快充头）问题高度集中于<strong>外包装破损</strong>（+51.6pp），而 <code>B0CB7XQ9WD</code>（100W 数据线）则以<strong>接口松动与虚标功率</strong>为主。</div>' +
+          '<div class="agent-card-table"><table><thead><tr><th>缺陷维度</th><th class="num">B0C9K2M7QF（快充头）</th><th class="num">B0CB7XQ9WD（数据线）</th><th class="num">差值</th></tr></thead><tbody>' +
+            '<tr><td>packaging_damage 包装破损</td><td class="num danger-cell">68.4%</td><td class="num">16.8%</td><td class="num danger-cell">+51.6pp</td></tr>' +
+            '<tr><td>connectivity 接口松动/断连</td><td class="num">9.2%</td><td class="num" style="color:var(--amber);font-weight:600">42.5%</td><td class="num">-33.3pp</td></tr>' +
+            '<tr><td>battery_power 功率不达标</td><td class="num">11.1%</td><td class="num">24.3%</td><td class="num">-13.2pp</td></tr>' +
+            '<tr><td>heating_safety 发烫发热</td><td class="num">6.8%</td><td class="num">7.4%</td><td class="num">-0.6pp</td></tr>' +
+          '</tbody></table></div>' +
+          '<div class="agent-advice"><strong>策略区分：</strong>快充头整改归口「供应链包材升级」，无需改动主板；数据线整改归口「工厂 Type-C 端子插拔力抽检与 E-Marker 芯片测试」。</div>' +
+          '<div class="agent-foot-tag"><span>工具来源：query_defect_breakdown</span><span style="color:var(--green)">✓ 防幻觉校验通过</span></div>'
+      };
+    }
+
+    const skuRows = DATA.skus.map(function (s) {
+      return (
+        '<tr>' +
+          '<td class="mono" style="color:var(--cyan)">' + s.asin + '</td>' +
+          '<td>' + escapeHtml(s.name) + '</td>' +
+          '<td class="num">' + formatNumber(s.sales30d) + '</td>' +
+          '<td class="num">' + formatNumber(s.stock) + '</td>' +
+          '<td class="num">' + s.daysOfSupply.toFixed(1) + ' 天</td>' +
+          '<td>' + statusBadgeHtml(s.status) + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+
+    return {
+      toolCall: 'query_sku_overview(query="full_catalog")',
+      ms: 82,
+      verifiedAdd: 12,
+      html:
+        '<div>已通过白名单工具拉取全店 <strong>' + DATA.skus.length + ' 款</strong>核心 3C SKU 的实时经营快照，当前重点风险为 2 款断货高危、1 款滞销积压及 ' + DATA.alerts.length + ' 条实时差评告警。</div>' +
+        '<div class="agent-card-table"><table><thead><tr><th>ASIN</th><th>商品</th><th class="num">30日销量</th><th class="num">在库</th><th class="num">可售天数</th><th>状态</th></tr></thead><tbody>' + skuRows + '</tbody></table></div>' +
+        '<div class="agent-advice"><strong>建议追问：</strong>您可以点击快捷问题进一步查看「退货风险 Top3 缺陷」「7 天断货补货清单」或「高危告警处置优先级」。</div>' +
+        '<div class="agent-foot-tag"><span>工具来源：query_sku_overview</span><span style="color:var(--green)">✓ 防幻觉校验通过</span></div>'
+    };
+  }
+
+  function sendCopilotQuestion(text) {
+    const question = text.trim();
+    if (!question || state.chatBusy) return;
+    state.chatBusy = true;
+    $('chatSendBtn').disabled = true;
+
+    const msgBox = $('chatMessages');
+    const userEl = document.createElement('div');
+    userEl.className = 'msg-row user';
+    userEl.innerHTML = '<div class="msg-bubble">' + escapeHtml(question) + '</div>';
+    msgBox.appendChild(userEl);
+
+    const resp = buildCopilotResponse(question);
+    const loadingEl = document.createElement('div');
+    loadingEl.className = 'msg-row agent';
+    loadingEl.innerHTML =
+      aiAvatarHtml() +
+      '<div class="calling-pill">' +
+        '<span>正在调用 <code class="mono" style="color:var(--cyan)">' + escapeHtml(resp.toolCall) + '</code></span>' +
+        '<span class="dots-bounce"><span></span><span></span><span></span></span>' +
+      '</div>';
+    msgBox.appendChild(loadingEl);
+    msgBox.scrollTop = msgBox.scrollHeight;
+
+    setTimeout(function () {
+      loadingEl.innerHTML = aiAvatarHtml() + '<div class="msg-bubble">' + resp.html + '</div>';
+      msgBox.scrollTop = msgBox.scrollHeight;
+
+      state.callLogs.unshift({ tool: resp.toolCall, ms: resp.ms });
+      if (state.callLogs.length > 8) state.callLogs.length = 8;
+      state.verifiedFieldsCount += resp.verifiedAdd;
+      renderCopilotSidebar();
+
+      state.chatBusy = false;
+      $('chatSendBtn').disabled = false;
+    }, 1150);
+  }
+
+  /* ==================== Tab 5 · 整改工单看板 ==================== */
+  function renderKanban(enteringId) {
+    const todo = DATA.tickets.filter(function (t) { return t.status === '待处理'; });
+    const doing = DATA.tickets.filter(function (t) { return t.status === '处理中'; });
+    const done = DATA.tickets.filter(function (t) { return t.status === '已闭环'; });
+    const total = DATA.tickets.length;
+    const rate = total > 0 ? ((done.length / total) * 100).toFixed(1) : '0.0';
+
+    $('countTodo').textContent = todo.length;
+    $('countDoing').textContent = doing.length;
+    $('countDone').textContent = done.length;
+
+    $('kanbanSummary').innerHTML =
+      '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
+        '<span class="card-title" style="margin:0">供应链 / 运营整改闭环总览</span>' +
+        '<span class="badge badge-gray badge-nodot">总计 <strong class="num">' + total + '</strong> 单</span>' +
+        '<span class="badge badge-red">待处理 <strong class="num">' + todo.length + '</strong></span>' +
+        '<span class="badge badge-amber">处理中 <strong class="num">' + doing.length + '</strong></span>' +
+        '<span class="badge badge-green">已闭环 <strong class="num">' + done.length + '</strong>（闭环率 ' + rate + '%）</span>' +
+      '</div>' +
+      '<div style="font-size:12px;color:var(--dim)">点击卡片右下角「推进 →」流转状态，同步更新经营总览闭环率</div>';
+
+    const renderList = function (list, emptyText) {
+      if (list.length === 0) return '<div class="empty-state">' + emptyText + '</div>';
+      return list.map(function (t) {
+        const isDone = t.status === '已闭环';
+        const isEntering = enteringId === t.id || t.justCreated;
+        if (t.justCreated) t.justCreated = false;
+        return (
+          '<div class="ticket-card' + (isEntering ? ' entering' : '') + '" data-ticket-id="' + t.id + '">' +
+            '<div class="ticket-stripe stripe-' + t.priority + '"></div>' +
+            '<div class="ticket-top">' +
+              '<span class="ticket-id mono">' + t.id + '</span>' +
+              priorityBadgeHtml(t.priority) +
+            '</div>' +
+            '<div class="ticket-name">' + escapeHtml(t.product) + '</div>' +
+            '<div class="ticket-asin mono">' + t.asin + '</div>' +
+            '<div class="ticket-meta-line"><span>缺陷：</span><span class="badge badge-cyan badge-nodot">' + escapeHtml(t.defect) + '</span></div>' +
+            '<div class="ticket-meta-line"><span>负责人：</span><strong style="color:var(--text);font-weight:500">' + escapeHtml(t.owner) + '</strong></div>' +
+            '<div class="ticket-foot">' +
+              '<span class="mono" style="color:' + (isDone ? 'var(--green)' : 'var(--dim)') + '">SLA ' + escapeHtml(t.sla) + '</span>' +
+              (isDone
+                ? '<button class="btn btn-sm" disabled type="button">已完成</button>'
+                : '<button class="btn btn-sm btn-cyan btn-advance-ticket" data-ticket-id="' + t.id + '" type="button">推进 →</button>') +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    };
+
+    $('colTodo').innerHTML = renderList(todo, '暂无待处理工单');
+    $('colDoing').innerHTML = renderList(doing, '暂无处理中工单');
+    $('colDone').innerHTML = renderList(done, '暂无已闭环工单');
+  }
+
+  function advanceTicket(ticketId, cardEl) {
+    const ticket = DATA.tickets.find(function (t) { return t.id === ticketId; });
+    if (!ticket || ticket.status === '已闭环') return;
+
+    if (cardEl) cardEl.classList.add('leaving');
+    setTimeout(function () {
+      if (ticket.status === '待处理') {
+        ticket.status = '处理中';
+      } else if (ticket.status === '处理中') {
+        ticket.status = '已闭环';
+        ticket.sla = '已完成';
+      }
+      renderKanban(ticket.id);
+      renderKpis();
+      showToast('工单 ' + ticket.id + ' 已推进至「' + ticket.status + '」', 'success');
+    }, 180);
+  }
+
+  function injectCrisisEvent() {
+    state.crisisInjectCount += 1;
+    const nowStr = formatTimeNow();
+    const rateVal = (41.2 + ((state.crisisInjectCount - 1) * 0.7) % 4.2).toFixed(1) + '%';
+    const newId = 'AL-INJ-' + state.crisisInjectCount;
+
+    DATA.alerts.unshift({
+      id: newId,
+      time: nowStr,
+      asin: 'B0CD4P6YSL',
+      type: '差评率突增',
+      window: '15m',
+      value: rateVal,
+      threshold: '30%',
+      level: '高危'
+    });
+    DATA.window30m.shift();
+    DATA.window30m.push(parseFloat(rateVal));
+    DATA.windowSummary.badRate1h = rateVal;
+
+    if (state.activeTab !== 'alerts') {
+      state.hasUnreadAlertDot = true;
+      $('navDotAlerts').classList.add('show');
+    }
+
+    renderKpis();
+    renderOverviewAlerts();
+    renderAlertsTable(newId);
+    renderWindowBarChart();
+    showToast('新告警：B0CD4P6YSL 15m 窗口差评率 ' + rateVal, 'danger');
+  }
+
+  /* ==================== 统一事件绑定 ==================== */
+  function bindEvents() {
+    $('navTabs').addEventListener('click', function (e) {
+      const btn = e.target.closest('.nav-tab');
+      if (!btn) return;
+      switchTab(btn.getAttribute('data-tab'));
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeDiagnosisDrawer(); return; }
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const map = { '1': 'overview', '2': 'alerts', '3': 'forecast', '4': 'copilot', '5': 'tickets' };
+      if (map[e.key]) switchTab(map[e.key]);
+    });
+
+    $('btnInjectCrisis').addEventListener('click', injectCrisisEvent);
+
+    $('skuFilterChips').addEventListener('click', function (e) {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.skuFilter = chip.getAttribute('data-filter');
+      $('skuFilterChips').querySelectorAll('.chip').forEach(function (c) {
+        c.classList.toggle('active', c === chip);
+      });
+      renderOverviewSkuTable();
+    });
+
+    $('btnGoAlerts').addEventListener('click', function () { switchTab('alerts'); });
+
+    $('overviewAlertsList').addEventListener('click', function (e) {
+      const item = e.target.closest('.alert-summary-item');
+      if (!item) return;
+      state.expandedAlertId = item.getAttribute('data-alert-id');
+      renderAlertsTable();
+      switchTab('alerts');
+    });
+
+    $('gmvChartWrap').addEventListener('mousemove', function (e) {
+      const rect = e.target.closest('.gmv-hit');
+      if (!rect) return;
+      const idx = Number(rect.getAttribute('data-idx'));
+      const d = DATA.trend14d[idx];
+      const x = 48 + (idx / (DATA.trend14d.length - 1)) * (740 - 92);
+      const yG = 16 + (246 - 46) - ((d.gmv - 20) / 18) * (246 - 46);
+      const yR = 16 + (246 - 46) - (d.badRate / 45) * (246 - 46);
+      const line = $('gmvHoverLine');
+      const dot1 = $('gmvHoverDot1');
+      const dot2 = $('gmvHoverDot2');
+      if (line) { line.setAttribute('x1', x.toFixed(1)); line.setAttribute('x2', x.toFixed(1)); line.setAttribute('opacity', '1'); }
+      if (dot1) { dot1.setAttribute('cx', x.toFixed(1)); dot1.setAttribute('cy', yG.toFixed(1)); dot1.setAttribute('opacity', '1'); }
+      if (dot2) { dot2.setAttribute('cx', x.toFixed(1)); dot2.setAttribute('cy', yR.toFixed(1)); dot2.setAttribute('opacity', '1'); }
+      showTooltip(e.clientX, e.clientY,
+        '<div class="tt-title">2026-' + d.date + '</div>' +
+        '<div class="tt-row"><span style="color:var(--cyan)">● 日 GMV</span><strong class="num">¥' + d.gmv.toFixed(1) + ' 万</strong></div>' +
+        '<div class="tt-row"><span style="color:var(--amber)">● 差评率</span><strong class="num">' + d.badRate.toFixed(1) + '%</strong></div>'
+      );
+    });
+    $('gmvChartWrap').addEventListener('mouseleave', function () {
+      ['gmvHoverLine', 'gmvHoverDot1', 'gmvHoverDot2'].forEach(function (id) {
+        const el = $(id);
+        if (el) el.setAttribute('opacity', '0');
+      });
+      hideTooltip();
+    });
+
+    $('radarChartWrap').addEventListener('mousemove', function (e) {
+      const pt = e.target.closest('.radar-pt');
+      if (!pt) { hideTooltip(); return; }
+      const idx = Number(pt.getAttribute('data-idx'));
+      const d = DATA.defects[idx];
+      $('radarLegend').querySelectorAll('.radar-legend-row').forEach(function (r, i) {
+        r.classList.toggle('active', i === idx);
+      });
+      showTooltip(e.clientX, e.clientY,
+        '<div class="tt-title">' + escapeHtml(d.label) + '</div>' +
+        '<div class="tt-row"><span class="mono" style="color:var(--dim)">' + d.code + '</span><strong class="num" style="color:' + d.color + '">' + d.pct.toFixed(1) + '%</strong></div>'
+      );
+    });
+    $('radarChartWrap').addEventListener('mouseleave', function () {
+      $('radarLegend').querySelectorAll('.radar-legend-row').forEach(function (r) { r.classList.remove('active'); });
+      hideTooltip();
+    });
+
+    $('alertsTbody').addEventListener('click', function (e) {
+      const diagBtn = e.target.closest('.btn-diagnose');
+      if (diagBtn) {
+        e.stopPropagation();
+        openDiagnosisDrawer(diagBtn.getAttribute('data-asin'));
+        return;
+      }
+      const row = e.target.closest('.alert-row');
+      if (!row) return;
+      const id = row.getAttribute('data-alert-id');
+      state.expandedAlertId = (state.expandedAlertId === id) ? null : id;
+      renderAlertsTable();
+    });
+
+    $('barChartWrap').addEventListener('mousemove', function (e) {
+      const bar = e.target.closest('.win-bar');
+      if (!bar) { hideTooltip(); return; }
+      const idx = Number(bar.getAttribute('data-idx'));
+      const v = DATA.window30m[idx];
+      const minsAgo = DATA.window30m.length - 1 - idx;
+      const label = minsAgo === 0 ? '当前分钟' : minsAgo + ' 分钟前';
+      showTooltip(e.clientX, e.clientY,
+        '<div class="tt-title">' + label + '</div>' +
+        '<div class="tt-row"><span>窗口差评率</span><strong class="num" style="color:' + (v > 30 ? 'var(--red)' : 'var(--cyan)') + '">' + v.toFixed(1) + '%</strong></div>' +
+        '<div class="tt-row"><span>告警阈值</span><span class="num" style="color:var(--dim)">30.0%</span></div>'
+      );
+    });
+    $('barChartWrap').addEventListener('mouseleave', hideTooltip);
+
+    $('btnCloseDrawer').addEventListener('click', closeDiagnosisDrawer);
+    $('drawerBackdrop').addEventListener('click', closeDiagnosisDrawer);
+    $('drawerBody').addEventListener('click', function (e) {
+      if (e.target.closest('#btnGenEmail')) {
+        const panel = $('emailPanel');
+        if (panel) {
+          panel.classList.add('show');
+          state.drawerEmailShownMap[state.drawerCurrentAsin] = true;
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return;
+      }
+      if (e.target.closest('#btnCopyEmail')) { copyEmailSafe(); return; }
+      if (e.target.closest('#btnDispatchTicket')) { dispatchTicketFromDrawer(); }
+    });
+
+    $('forecastSkuChips').addEventListener('click', function (e) {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.selectedSkuAsin = chip.getAttribute('data-asin');
+      renderForecastSkuChips();
+      renderForecastView();
+      renderForecastAlertTable();
+    });
+
+    $('horizonSwitch').addEventListener('click', function (e) {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      state.forecastHorizon = Number(btn.getAttribute('data-horizon'));
+      $('horizonSwitch').querySelectorAll('.seg-btn').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      renderForecastView();
+    });
+
+    $('forecastAlertTbody').addEventListener('click', function (e) {
+      const row = e.target.closest('.fc-sku-row');
+      if (!row) return;
+      state.selectedSkuAsin = row.getAttribute('data-asin');
+      renderForecastSkuChips();
+      renderForecastView();
+      renderForecastAlertTable();
+    });
+
+    $('forecastChartWrap').addEventListener('mousemove', function (e) {
+      const rect = e.target.closest('.fc-hit');
+      if (!rect) return;
+      const idx = Number(rect.getAttribute('data-idx'));
+      const sku = getSkuByAsin(state.selectedSkuAsin);
+      const series = computeSkuSeries(sku, state.forecastHorizon);
+      const histLen = series.history.length;
+      const totalPts = histLen + series.forecast.length;
+
+      const line = $('fcHoverLine');
+      if (line) {
+        const x = 48 + (idx / (totalPts - 1)) * (840 - 76);
+        line.setAttribute('x1', x.toFixed(1));
+        line.setAttribute('x2', x.toFixed(1));
+        line.setAttribute('opacity', '1');
+      }
+
+      if (idx < histLen) {
+        showTooltip(e.clientX, e.clientY,
+          '<div class="tt-title">2026-' + series.historyDates[idx] + '（历史实际）</div>' +
+          '<div class="tt-row"><span style="color:var(--cyan)">● 实际销量</span><strong class="num">' + formatNumber(series.history[idx]) + ' 件</strong></div>'
+        );
+      } else {
+        const f = series.forecast[idx - histLen];
+        showTooltip(e.clientX, e.clientY,
+          '<div class="tt-title">2026-' + f.date + '（PatchTST 预测）</div>' +
+          '<div class="tt-row"><span style="color:var(--purple)">● 预测销量</span><strong class="num">' + formatNumber(f.value) + ' 件</strong></div>' +
+          '<div class="tt-row"><span style="color:var(--dim)">95% 置信区间</span><strong class="num">[' + formatNumber(f.low) + ', ' + formatNumber(f.high) + ']</strong></div>'
+        );
+      }
+    });
+    $('forecastChartWrap').addEventListener('mouseleave', function () {
+      const line = $('fcHoverLine');
+      if (line) line.setAttribute('opacity', '0');
+      hideTooltip();
+    });
+
+    $('chatMessages').addEventListener('click', function (e) {
+      const chip = e.target.closest('.quick-chip');
+      if (!chip) return;
+      const idx = Number(chip.getAttribute('data-q-idx'));
+      sendCopilotQuestion(DATA.quickQuestions[idx]);
+    });
+
+    $('chatForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const input = $('chatInput');
+      const val = input.value;
+      if (!val.trim()) return;
+      input.value = '';
+      sendCopilotQuestion(val);
+    });
+
+    $('panel-tickets').addEventListener('click', function (e) {
+      const btn = e.target.closest('.btn-advance-ticket');
+      if (!btn) return;
+      const id = btn.getAttribute('data-ticket-id');
+      const card = btn.closest('.ticket-card');
+      advanceTicket(id, card);
+    });
+  }
+
+  function startClock() {
+    const tick = function () {
+      const t = formatTimeNow();
+      $('liveClock').textContent = t;
+      $('footerTime').textContent = t;
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function init() {
+    renderKpis();
+    renderGmvBadRateChart();
+    renderRadarChart();
+    renderOverviewSkuTable();
+    renderOverviewAlerts();
+
+    renderAlertsTable();
+    renderWindowBarChart();
+
+    renderForecastSkuChips();
+    renderForecastView();
+    renderForecastAlertTable();
+
+    initCopilotChat();
+    renderCopilotSidebar();
+
+    renderKanban();
+
+    bindEvents();
+    startClock();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

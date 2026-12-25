@@ -1,0 +1,44 @@
+# Python / Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+frontend-vue/dist/
+.vite/
+*.local
+
+# Environment & Secrets (never commit real keys)
+.env
+*.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Large Data, Parquet & Model Artifacts
+data/raw/
+data/parquet/
+*.parquet
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.onnx
+*.onnx.data
+*.safetensors
+*.h5
+
+# Logs, OS & IDE
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

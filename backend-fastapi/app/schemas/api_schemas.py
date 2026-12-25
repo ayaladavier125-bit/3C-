@@ -1,0 +1,354 @@
+from datetime import date, datetime
+from typing import Any, Literal, Optional
+from pydantic import BaseModel, Field
+
+
+# ---------- 通用与元数据 ----------
+class HealthResponse(BaseModel):
+    status: str
+    database: str
+    app_version: str
+    table_counts: dict[str, int] = Field(default_factory=dict)
+
+
+class RoiAssumptionMeta(BaseModel):
+    currency: str = "USD"
+    return_rate_drop_assumption: float
+    net_loss_per_return_ratio: float
+    rectification_cost_usd: float
+    basis_note: str
+
+
+# ---------- 经营总览驾驶舱 ----------
+class DashboardKpiSummary(BaseModel):
+    reference_date: Optional[date] = None
+    active_sku_count: int
+    total_sku_count: int
+    total_reviews_window: int
+    negative_reviews_window: int
+    overall_negative_rate: Optional[float] = Field(
+        None, description="当前统计日全盘差评率（1-2 星 / 有效去重评论总数），分母为 0 则为 null"
+    )
+    overall_avg_rating: Optional[float] = None
+    open_or_active_alerts: int
+    high_risk_sku_count: int
+    stockout_risk_sku_count: int
+    open_ticket_count: int
+    in_progress_ticket_count: int
+    closed_ticket_count: int
+    estimated_return_loss_usd: Optional[float] = None
+    recoverable_return_loss_usd: Optional[float] = None
+    estimated_roi: Optional[float] = None
+    roi_calculable: bool
+    roi_assumption: RoiAssumptionMeta
+
+
+class DefectBreakdownItem(BaseModel):
+    defect_label: str
+    defect_name_zh: str
+    review_count: int
+    ratio: float
+    high_risk_count: int
+
+
+class SkuRankingItem(BaseModel):
+    sku_id: str
+    parent_asin: str
+    title: str
+    category: str
+    category_zh: str
+    reference_price: Optional[float] = None
+    currency: Optional[str] = None
+    metric_date: Optional[date] = None
+    review_count: int
+    negative_review_count: int
+    avg_rating: Optional[float] = None
+    negative_rate: Optional[float] = None
+    negative_rate_7d: Optional[float] = None
+    negative_rate_delta_7d: Optional[float] = None
+    primary_defect: Optional[str] = None
+    primary_defect_zh: Optional[str] = None
+    risk_level: Literal["high", "medium", "low"]
+
+
+class DashboardOverviewResponse(BaseModel):
+    kpi: DashboardKpiSummary
+    defect_breakdown: list[DefectBreakdownItem]
+    black_list_skus: list[SkuRankingItem] = Field(description="高风险差评黑榜 SKU")
+    red_list_skus: list[SkuRankingItem] = Field(description="高评分稳健红榜 SKU")
+    recent_alerts: list["AlertItem"]
+
+
+# ---------- SKU 列表与详情 ----------
+class SkuListItem(BaseModel):
+    sku_id: str
+    asin: Optional[str] = None
+    parent_asin: str
+    title: str
+    category: str
+    category_zh: str
+    brand: Optional[str] = None
+    reference_price: Optional[float] = None
+    currency: Optional[str] = None
+    status: str
+    data_source: str
+    latest_metric_date: Optional[date] = None
+    review_count: int = 0
+    negative_review_count: int = 0
+    avg_rating: Optional[float] = None
+    negative_rate: Optional[float] = None
+    negative_rate_7d: Optional[float] = None
+    active_alert_count: int = 0
+    available_units: Optional[int] = None
+    safety_stock_units: Optional[int] = None
+    stock_status: Literal["critical", "warning", "healthy", "unknown"] = "unknown"
+
+
+class SkuListResponse(BaseModel):
+    total: int
+    items: list[SkuListItem]
+
+
+class DailyMetricPoint(BaseModel):
+    metric_date: date
+    review_count: int
+    negative_review_count: int
+    avg_rating: Optional[float] = None
+    negative_rate: Optional[float] = None
+    review_count_7d: Optional[int] = None
+    avg_rating_7d: Optional[float] = None
+    negative_rate_7d: Optional[float] = None
+    negative_rate_delta_7d: Optional[float] = None
+    sales_units: Optional[int] = None
+    sales_basis: str
+
+
+class CompetitorPriceItem(BaseModel):
+    competitor_id: str
+    competitor_name: str
+    source_site: str
+    product_url: str
+    collected_at: datetime
+    price_amount: float
+    original_currency: str
+    fx_rate: Optional[float] = None
+    converted_amount: Optional[float] = None
+    converted_currency: Optional[str] = None
+
+
+class ReviewWithDefectItem(BaseModel):
+    review_id: str
+    sku_id: str
+    rating: int
+    review_text: str
+    verified_purchase: Optional[int] = None
+    reviewed_at: datetime
+    sentiment: Optional[str] = None
+    defect_label: Optional[str] = None
+    defect_name_zh: Optional[str] = None
+    risk_level: Optional[str] = None
+    confidence: Optional[float] = None
+    evidence_role: Optional[str] = None
+
+
+class InventorySnapshotView(BaseModel):
+    sku_id: str
+    snapshot_at: datetime
+    on_hand_units: int
+    reserved_units: int
+    available_units: int
+    inbound_units: int
+    inbound_eta_date: Optional[date] = None
+    inventory_position: int
+    lead_time_days: Optional[int] = None
+    safety_stock_units: Optional[int] = None
+    data_source: str
+
+
+class SkuDetailResponse(BaseModel):
+    sku: SkuListItem
+    daily_metrics: list[DailyMetricPoint]
+    defect_breakdown: list[DefectBreakdownItem]
+    competitor_prices: list[CompetitorPriceItem]
+    inventory: Optional[InventorySnapshotView] = None
+    recent_reviews: list[ReviewWithDefectItem]
+
+
+# ---------- 实时商情预警雷达 ----------
+class AlertItem(BaseModel):
+    alert_id: str
+    sku_id: str
+    sku_title: str
+    category: str
+    category_zh: str
+    alert_type: str
+    severity: Literal["low", "medium", "high"]
+    severity_zh: str
+    rule_code: str
+    window_start_at: datetime
+    window_end_at: datetime
+    triggered_at: datetime
+    metric_name: str
+    metric_value: float
+    threshold_value: float
+    review_count: Optional[int] = None
+    negative_review_count: Optional[int] = None
+    status: Literal["open", "acknowledged", "resolved"]
+    status_zh: str
+    status_updated_at: Optional[datetime] = None
+    data_source: str
+    linked_ticket_id: Optional[str] = None
+    top_defect_label: Optional[str] = None
+    top_defect_name_zh: Optional[str] = None
+
+
+class AlertDetailResponse(BaseModel):
+    alert: AlertItem
+    evidence_reviews: list[ReviewWithDefectItem]
+    related_tickets: list["TicketItem"]
+
+
+class AlertStatusUpdateRequest(BaseModel):
+    status: Literal["open", "acknowledged", "resolved"]
+
+
+# ---------- 销量预测与智能补货台 ----------
+class ForecastPoint(BaseModel):
+    forecast_date: date
+    horizon_day: int
+    predicted_value: float
+    lower_bound: Optional[float] = None
+    upper_bound: Optional[float] = None
+    target_type: str
+    model_version: str
+
+
+class ReplenishmentItem(BaseModel):
+    sku_id: str
+    title: str
+    category: str
+    category_zh: str
+    reference_price: Optional[float] = None
+    currency: Optional[str] = None
+    has_forecast: bool
+    has_inventory: bool
+    target_type: Optional[str] = None
+    model_version: Optional[str] = None
+    forecast_generated_at: Optional[datetime] = None
+    forecast_7d_sum: Optional[float] = None
+    forecast_14d_sum: Optional[float] = None
+    on_hand_units: Optional[int] = None
+    reserved_units: Optional[int] = None
+    available_units: Optional[int] = None
+    inbound_units: Optional[int] = None
+    inbound_eta_date: Optional[date] = None
+    inventory_position: Optional[int] = None
+    lead_time_days: Optional[int] = None
+    protection_days: Optional[int] = None
+    protection_demand: Optional[float] = None
+    safety_stock_units: Optional[int] = None
+    target_stock_units: Optional[float] = None
+    suggested_replenishment_units: Optional[int] = None
+    days_of_supply: Optional[float] = None
+    stock_status: Literal["critical", "warning", "healthy", "unknown"]
+    calculation_note: str
+
+
+class SkuForecastDetailResponse(BaseModel):
+    sku_id: str
+    title: str
+    category_zh: str
+    replenishment: ReplenishmentItem
+    history_points: list[DailyMetricPoint]
+    forecast_points: list[ForecastPoint]
+
+
+# ---------- 整改工单看板 ----------
+class TicketItem(BaseModel):
+    ticket_id: str
+    sku_id: str
+    sku_title: str
+    alert_id: Optional[str] = None
+    issue_description: str
+    recommended_action: str
+    priority: Literal["low", "medium", "high"]
+    owner_role: str
+    owner_role_zh: str
+    status: Literal["pending", "in_progress", "closed"]
+    status_zh: str
+    agent_suggestion: Optional[str] = None
+    agent_model_version: Optional[str] = None
+    human_confirmation_status: Literal["unreviewed", "confirmed", "rejected"]
+    human_confirmation_status_zh: str
+    human_confirmed_at: Optional[datetime] = None
+    confirmation_note: Optional[str] = None
+    created_at: datetime
+    updated_at: datetime
+    closed_at: Optional[datetime] = None
+    data_source: str
+
+
+class TicketCreateRequest(BaseModel):
+    sku_id: str = Field(..., min_length=1, max_length=32)
+    alert_id: Optional[str] = Field(None, min_length=64, max_length=64)
+    issue_description: str = Field(..., min_length=2, max_length=1024)
+    recommended_action: str = Field(..., min_length=2)
+    priority: Literal["low", "medium", "high"] = "high"
+    owner_role: str = Field("supply_chain", max_length=32)
+    agent_suggestion: Optional[str] = None
+    agent_model_version: Optional[str] = None
+    data_source: Literal["agent_action", "manual_action"] = "manual_action"
+
+
+class TicketUpdateRequest(BaseModel):
+    status: Optional[Literal["pending", "in_progress", "closed"]] = None
+    priority: Optional[Literal["low", "medium", "high"]] = None
+    owner_role: Optional[str] = Field(None, max_length=32)
+    recommended_action: Optional[str] = None
+    human_confirmation_status: Optional[Literal["unreviewed", "confirmed", "rejected"]] = None
+    confirmation_note: Optional[str] = Field(None, max_length=512)
+
+
+# ---------- FDE AI 副驾驶 ----------
+class CopilotToolSpec(BaseModel):
+    name: str
+    description: str
+    parameters: dict[str, Any]
+
+
+class CitationCard(BaseModel):
+    label: str
+    value: str
+    source_table: str
+    detail: Optional[str] = None
+
+
+class AlertDiagnosisResponse(BaseModel):
+    mode: str
+    alert_id: str
+    sku_id: str
+    sku_title: str
+    tools_invoked: list[str]
+    citations: list[CitationCard]
+    root_cause_report: str
+    apology_email_en: str
+    restock_and_loss_stop_plan: str
+    suggested_ticket_payload: TicketCreateRequest
+
+
+class CopilotChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=2000)
+    sku_id: Optional[str] = None
+    alert_id: Optional[str] = None
+
+
+class CopilotChatResponse(BaseModel):
+    mode: str
+    reply_markdown: str
+    tools_invoked: list[str]
+    citations: list[CitationCard]
+    suggested_ticket_payload: Optional[TicketCreateRequest] = None
+
+
+DashboardOverviewResponse.model_rebuild()
+AlertDetailResponse.model_rebuild()

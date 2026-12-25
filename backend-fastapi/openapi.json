@@ -1,0 +1,3279 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统 API",
+    "description": "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统后端服务（核心 B 第 1 周全栈底座）。严格对齐 contracts/mysql_schema.sql（10 张表）与 contracts/3C业务指标口径.md。",
+    "version": "1.0.0-week1"
+  },
+  "paths": {
+    "/api/v1/dashboard/overview": {
+      "get": {
+        "tags": [
+          "经营总览驾驶舱"
+        ],
+        "summary": "获取经营总览驾驶舱核心数据",
+        "operationId": "read_dashboard_overview_api_v1_dashboard_overview_get",
+        "parameters": [
+          {
+            "name": "return_rate_drop",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 0.5,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "预计退货率压降幅度（情景假设）",
+              "title": "Return Rate Drop"
+            },
+            "description": "预计退货率压降幅度（情景假设）"
+          },
+          {
+            "name": "net_loss_ratio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 2.0,
+                  "minimum": 0.1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "单笔退货净损失占客单价比例",
+              "title": "Net Loss Ratio"
+            },
+            "description": "单笔退货净损失占客单价比例"
+          },
+          {
+            "name": "rectification_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "整改成本估算（USD）",
+              "title": "Rectification Cost Usd"
+            },
+            "description": "整改成本估算（USD）"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/defects": {
+      "get": {
+        "tags": [
+          "经营总览驾驶舱"
+        ],
+        "summary": "获取全盘或指定 SKU 的缺陷归因分布",
+        "operationId": "read_defect_breakdown_api_v1_dashboard_defects_get",
+        "parameters": [
+          {
+            "name": "sku_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "可选 SKU ID",
+              "title": "Sku Id"
+            },
+            "description": "可选 SKU ID"
+          },
+          {
+            "name": "include_positive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "是否包含纯正向好评",
+              "default": false,
+              "title": "Include Positive"
+            },
+            "description": "是否包含纯正向好评"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DefectBreakdownItem"
+                  },
+                  "title": "Response Read Defect Breakdown Api V1 Dashboard Defects Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/rankings": {
+      "get": {
+        "tags": [
+          "经营总览驾驶舱"
+        ],
+        "summary": "获取红黑榜 SKU 排行",
+        "operationId": "read_sku_rankings_api_v1_dashboard_rankings_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 30,
+              "minimum": 1,
+              "default": 8,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/SkuRankingItem"
+                    }
+                  },
+                  "title": "Response Read Sku Rankings Api V1 Dashboard Rankings Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skus": {
+      "get": {
+        "tags": [
+          "3C 商品管理"
+        ],
+        "summary": "分页查询 3C SKU 列表",
+        "operationId": "read_skus_api_v1_skus_get",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "商品类目代码",
+              "title": "Category"
+            },
+            "description": "商品类目代码"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "active 或 inactive",
+              "title": "Status"
+            },
+            "description": "active 或 inactive"
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "按 SKU/标题/父 ASIN 模糊检索",
+              "title": "Keyword"
+            },
+            "description": "按 SKU/标题/父 ASIN 模糊检索"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkuListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skus/{sku_id}": {
+      "get": {
+        "tags": [
+          "3C 商品管理"
+        ],
+        "summary": "获取单品完整经营详情与竞品/评论证据",
+        "operationId": "read_sku_detail_api_v1_skus__sku_id__get",
+        "parameters": [
+          {
+            "name": "sku_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sku Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkuDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "get": {
+        "tags": [
+          "实时商情预警雷达"
+        ],
+        "summary": "获取实时商情预警列表",
+        "operationId": "read_alerts_api_v1_alerts_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "open / acknowledged / resolved",
+              "title": "Status"
+            },
+            "description": "open / acknowledged / resolved"
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "high / medium / low",
+              "title": "Severity"
+            },
+            "description": "high / medium / low"
+          },
+          {
+            "name": "sku_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "按 SKU 筛选",
+              "title": "Sku Id"
+            },
+            "description": "按 SKU 筛选"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertItem"
+                  },
+                  "title": "Response Read Alerts Api V1 Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_id}": {
+      "get": {
+        "tags": [
+          "实时商情预警雷达"
+        ],
+        "summary": "获取单条告警详情与触发差评证据",
+        "operationId": "read_alert_detail_api_v1_alerts__alert_id__get",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_id}/status": {
+      "patch": {
+        "tags": [
+          "实时商情预警雷达"
+        ],
+        "summary": "更新告警响应状态",
+        "operationId": "patch_alert_status_api_v1_alerts__alert_id__status_patch",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertStatusUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecasts/replenishment": {
+      "get": {
+        "tags": [
+          "销量预测与智能补货台"
+        ],
+        "summary": "获取智能补货建议总表",
+        "operationId": "read_replenishment_list_api_v1_forecasts_replenishment_get",
+        "parameters": [
+          {
+            "name": "only_with_data",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "是否仅返回存在预测或库存数据的 SKU",
+              "default": false,
+              "title": "Only With Data"
+            },
+            "description": "是否仅返回存在预测或库存数据的 SKU"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReplenishmentItem"
+                  },
+                  "title": "Response Read Replenishment List Api V1 Forecasts Replenishment Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecasts/{sku_id}": {
+      "get": {
+        "tags": [
+          "销量预测与智能补货台"
+        ],
+        "summary": "获取指定 SKU 历史与未来 14 天置信区间预测曲线",
+        "operationId": "read_sku_forecast_api_v1_forecasts__sku_id__get",
+        "parameters": [
+          {
+            "name": "sku_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sku Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkuForecastDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets": {
+      "get": {
+        "tags": [
+          "供应链/运营整改工单"
+        ],
+        "summary": "查询整改工单列表",
+        "operationId": "read_tickets_api_v1_tickets_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "pending / in_progress / closed",
+              "title": "Status"
+            },
+            "description": "pending / in_progress / closed"
+          },
+          {
+            "name": "sku_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sku Id"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "high / medium / low",
+              "title": "Priority"
+            },
+            "description": "high / medium / low"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TicketItem"
+                  },
+                  "title": "Response Read Tickets Api V1 Tickets Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "供应链/运营整改工单"
+        ],
+        "summary": "新建或由 AI 派发整改工单",
+        "operationId": "post_ticket_api_v1_tickets_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{ticket_id}": {
+      "patch": {
+        "tags": [
+          "供应链/运营整改工单"
+        ],
+        "summary": "更新工单流转状态或人工确认结果",
+        "operationId": "patch_ticket_api_v1_tickets__ticket_id__patch",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "供应链/运营整改工单"
+        ],
+        "summary": "删除整改工单",
+        "operationId": "remove_ticket_api_v1_tickets__ticket_id__delete",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copilot/tools": {
+      "get": {
+        "tags": [
+          "FDE AI 经营决策副驾驶"
+        ],
+        "summary": "查看已注册的 5 个受控查询与建单工具",
+        "operationId": "read_copilot_tools_api_v1_copilot_tools_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CopilotToolSpec"
+                  },
+                  "type": "array",
+                  "title": "Response Read Copilot Tools Api V1 Copilot Tools Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copilot/diagnose-alert/{alert_id}": {
+      "post": {
+        "tags": [
+          "FDE AI 经营决策副驾驶"
+        ],
+        "summary": "针对指定实时告警执行一键根因诊断",
+        "operationId": "post_diagnose_alert_api_v1_copilot_diagnose_alert__alert_id__post",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertDiagnosisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copilot/chat": {
+      "post": {
+        "tags": [
+          "FDE AI 经营决策副驾驶"
+        ],
+        "summary": "与 AI 经营决策副驾驶进行受控数据对话",
+        "operationId": "post_copilot_chat_api_v1_copilot_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopilotChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CopilotChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "系统健康检查"
+        ],
+        "summary": "检查 API 与 MySQL 连通状态",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta/dictionaries": {
+      "get": {
+        "tags": [
+          "元数据字典"
+        ],
+        "summary": "获取类目、缺陷标签与工单状态中英文映射",
+        "operationId": "read_dictionaries_api_v1_meta_dictionaries_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlertDetailResponse": {
+        "properties": {
+          "alert": {
+            "$ref": "#/components/schemas/AlertItem"
+          },
+          "evidence_reviews": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewWithDefectItem"
+            },
+            "type": "array",
+            "title": "Evidence Reviews"
+          },
+          "related_tickets": {
+            "items": {
+              "$ref": "#/components/schemas/TicketItem"
+            },
+            "type": "array",
+            "title": "Related Tickets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert",
+          "evidence_reviews",
+          "related_tickets"
+        ],
+        "title": "AlertDetailResponse"
+      },
+      "AlertDiagnosisResponse": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "alert_id": {
+            "type": "string",
+            "title": "Alert Id"
+          },
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "sku_title": {
+            "type": "string",
+            "title": "Sku Title"
+          },
+          "tools_invoked": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tools Invoked"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationCard"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "root_cause_report": {
+            "type": "string",
+            "title": "Root Cause Report"
+          },
+          "apology_email_en": {
+            "type": "string",
+            "title": "Apology Email En"
+          },
+          "restock_and_loss_stop_plan": {
+            "type": "string",
+            "title": "Restock And Loss Stop Plan"
+          },
+          "suggested_ticket_payload": {
+            "$ref": "#/components/schemas/TicketCreateRequest"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "alert_id",
+          "sku_id",
+          "sku_title",
+          "tools_invoked",
+          "citations",
+          "root_cause_report",
+          "apology_email_en",
+          "restock_and_loss_stop_plan",
+          "suggested_ticket_payload"
+        ],
+        "title": "AlertDiagnosisResponse"
+      },
+      "AlertItem": {
+        "properties": {
+          "alert_id": {
+            "type": "string",
+            "title": "Alert Id"
+          },
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "sku_title": {
+            "type": "string",
+            "title": "Sku Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "category_zh": {
+            "type": "string",
+            "title": "Category Zh"
+          },
+          "alert_type": {
+            "type": "string",
+            "title": "Alert Type"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Severity"
+          },
+          "severity_zh": {
+            "type": "string",
+            "title": "Severity Zh"
+          },
+          "rule_code": {
+            "type": "string",
+            "title": "Rule Code"
+          },
+          "window_start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Window Start At"
+          },
+          "window_end_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Window End At"
+          },
+          "triggered_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Triggered At"
+          },
+          "metric_name": {
+            "type": "string",
+            "title": "Metric Name"
+          },
+          "metric_value": {
+            "type": "number",
+            "title": "Metric Value"
+          },
+          "threshold_value": {
+            "type": "number",
+            "title": "Threshold Value"
+          },
+          "review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Count"
+          },
+          "negative_review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Review Count"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "acknowledged",
+              "resolved"
+            ],
+            "title": "Status"
+          },
+          "status_zh": {
+            "type": "string",
+            "title": "Status Zh"
+          },
+          "status_updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Updated At"
+          },
+          "data_source": {
+            "type": "string",
+            "title": "Data Source"
+          },
+          "linked_ticket_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked Ticket Id"
+          },
+          "top_defect_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Defect Label"
+          },
+          "top_defect_name_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Defect Name Zh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_id",
+          "sku_id",
+          "sku_title",
+          "category",
+          "category_zh",
+          "alert_type",
+          "severity",
+          "severity_zh",
+          "rule_code",
+          "window_start_at",
+          "window_end_at",
+          "triggered_at",
+          "metric_name",
+          "metric_value",
+          "threshold_value",
+          "status",
+          "status_zh",
+          "data_source"
+        ],
+        "title": "AlertItem"
+      },
+      "AlertStatusUpdateRequest": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "acknowledged",
+              "resolved"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "AlertStatusUpdateRequest"
+      },
+      "CitationCard": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "source_table": {
+            "type": "string",
+            "title": "Source Table"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "value",
+          "source_table"
+        ],
+        "title": "CitationCard"
+      },
+      "CompetitorPriceItem": {
+        "properties": {
+          "competitor_id": {
+            "type": "string",
+            "title": "Competitor Id"
+          },
+          "competitor_name": {
+            "type": "string",
+            "title": "Competitor Name"
+          },
+          "source_site": {
+            "type": "string",
+            "title": "Source Site"
+          },
+          "product_url": {
+            "type": "string",
+            "title": "Product Url"
+          },
+          "collected_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Collected At"
+          },
+          "price_amount": {
+            "type": "number",
+            "title": "Price Amount"
+          },
+          "original_currency": {
+            "type": "string",
+            "title": "Original Currency"
+          },
+          "fx_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fx Rate"
+          },
+          "converted_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Converted Amount"
+          },
+          "converted_currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Converted Currency"
+          }
+        },
+        "type": "object",
+        "required": [
+          "competitor_id",
+          "competitor_name",
+          "source_site",
+          "product_url",
+          "collected_at",
+          "price_amount",
+          "original_currency"
+        ],
+        "title": "CompetitorPriceItem"
+      },
+      "CopilotChatRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "sku_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku Id"
+          },
+          "alert_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alert Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "CopilotChatRequest"
+      },
+      "CopilotChatResponse": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "reply_markdown": {
+            "type": "string",
+            "title": "Reply Markdown"
+          },
+          "tools_invoked": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tools Invoked"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationCard"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "suggested_ticket_payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TicketCreateRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "reply_markdown",
+          "tools_invoked",
+          "citations"
+        ],
+        "title": "CopilotChatResponse"
+      },
+      "CopilotToolSpec": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "parameters": {
+            "type": "object",
+            "title": "Parameters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "parameters"
+        ],
+        "title": "CopilotToolSpec"
+      },
+      "DailyMetricPoint": {
+        "properties": {
+          "metric_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Metric Date"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          },
+          "negative_review_count": {
+            "type": "integer",
+            "title": "Negative Review Count"
+          },
+          "avg_rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Rating"
+          },
+          "negative_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Rate"
+          },
+          "review_count_7d": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Count 7D"
+          },
+          "avg_rating_7d": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Rating 7D"
+          },
+          "negative_rate_7d": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Rate 7D"
+          },
+          "negative_rate_delta_7d": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Rate Delta 7D"
+          },
+          "sales_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sales Units"
+          },
+          "sales_basis": {
+            "type": "string",
+            "title": "Sales Basis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metric_date",
+          "review_count",
+          "negative_review_count",
+          "sales_basis"
+        ],
+        "title": "DailyMetricPoint"
+      },
+      "DashboardKpiSummary": {
+        "properties": {
+          "reference_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Date"
+          },
+          "active_sku_count": {
+            "type": "integer",
+            "title": "Active Sku Count"
+          },
+          "total_sku_count": {
+            "type": "integer",
+            "title": "Total Sku Count"
+          },
+          "total_reviews_window": {
+            "type": "integer",
+            "title": "Total Reviews Window"
+          },
+          "negative_reviews_window": {
+            "type": "integer",
+            "title": "Negative Reviews Window"
+          },
+          "overall_negative_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall Negative Rate",
+            "description": "当前统计日全盘差评率（1-2 星 / 有效去重评论总数），分母为 0 则为 null"
+          },
+          "overall_avg_rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall Avg Rating"
+          },
+          "open_or_active_alerts": {
+            "type": "integer",
+            "title": "Open Or Active Alerts"
+          },
+          "high_risk_sku_count": {
+            "type": "integer",
+            "title": "High Risk Sku Count"
+          },
+          "stockout_risk_sku_count": {
+            "type": "integer",
+            "title": "Stockout Risk Sku Count"
+          },
+          "open_ticket_count": {
+            "type": "integer",
+            "title": "Open Ticket Count"
+          },
+          "in_progress_ticket_count": {
+            "type": "integer",
+            "title": "In Progress Ticket Count"
+          },
+          "closed_ticket_count": {
+            "type": "integer",
+            "title": "Closed Ticket Count"
+          },
+          "estimated_return_loss_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Return Loss Usd"
+          },
+          "recoverable_return_loss_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recoverable Return Loss Usd"
+          },
+          "estimated_roi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Roi"
+          },
+          "roi_calculable": {
+            "type": "boolean",
+            "title": "Roi Calculable"
+          },
+          "roi_assumption": {
+            "$ref": "#/components/schemas/RoiAssumptionMeta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "active_sku_count",
+          "total_sku_count",
+          "total_reviews_window",
+          "negative_reviews_window",
+          "open_or_active_alerts",
+          "high_risk_sku_count",
+          "stockout_risk_sku_count",
+          "open_ticket_count",
+          "in_progress_ticket_count",
+          "closed_ticket_count",
+          "roi_calculable",
+          "roi_assumption"
+        ],
+        "title": "DashboardKpiSummary"
+      },
+      "DashboardOverviewResponse": {
+        "properties": {
+          "kpi": {
+            "$ref": "#/components/schemas/DashboardKpiSummary"
+          },
+          "defect_breakdown": {
+            "items": {
+              "$ref": "#/components/schemas/DefectBreakdownItem"
+            },
+            "type": "array",
+            "title": "Defect Breakdown"
+          },
+          "black_list_skus": {
+            "items": {
+              "$ref": "#/components/schemas/SkuRankingItem"
+            },
+            "type": "array",
+            "title": "Black List Skus",
+            "description": "高风险差评黑榜 SKU"
+          },
+          "red_list_skus": {
+            "items": {
+              "$ref": "#/components/schemas/SkuRankingItem"
+            },
+            "type": "array",
+            "title": "Red List Skus",
+            "description": "高评分稳健红榜 SKU"
+          },
+          "recent_alerts": {
+            "items": {
+              "$ref": "#/components/schemas/AlertItem"
+            },
+            "type": "array",
+            "title": "Recent Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kpi",
+          "defect_breakdown",
+          "black_list_skus",
+          "red_list_skus",
+          "recent_alerts"
+        ],
+        "title": "DashboardOverviewResponse"
+      },
+      "DefectBreakdownItem": {
+        "properties": {
+          "defect_label": {
+            "type": "string",
+            "title": "Defect Label"
+          },
+          "defect_name_zh": {
+            "type": "string",
+            "title": "Defect Name Zh"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          },
+          "ratio": {
+            "type": "number",
+            "title": "Ratio"
+          },
+          "high_risk_count": {
+            "type": "integer",
+            "title": "High Risk Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "defect_label",
+          "defect_name_zh",
+          "review_count",
+          "ratio",
+          "high_risk_count"
+        ],
+        "title": "DefectBreakdownItem"
+      },
+      "ForecastPoint": {
+        "properties": {
+          "forecast_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Forecast Date"
+          },
+          "horizon_day": {
+            "type": "integer",
+            "title": "Horizon Day"
+          },
+          "predicted_value": {
+            "type": "number",
+            "title": "Predicted Value"
+          },
+          "lower_bound": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lower Bound"
+          },
+          "upper_bound": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upper Bound"
+          },
+          "target_type": {
+            "type": "string",
+            "title": "Target Type"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "forecast_date",
+          "horizon_day",
+          "predicted_value",
+          "target_type",
+          "model_version"
+        ],
+        "title": "ForecastPoint"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "database": {
+            "type": "string",
+            "title": "Database"
+          },
+          "app_version": {
+            "type": "string",
+            "title": "App Version"
+          },
+          "table_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Table Counts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "database",
+          "app_version"
+        ],
+        "title": "HealthResponse"
+      },
+      "InventorySnapshotView": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "snapshot_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Snapshot At"
+          },
+          "on_hand_units": {
+            "type": "integer",
+            "title": "On Hand Units"
+          },
+          "reserved_units": {
+            "type": "integer",
+            "title": "Reserved Units"
+          },
+          "available_units": {
+            "type": "integer",
+            "title": "Available Units"
+          },
+          "inbound_units": {
+            "type": "integer",
+            "title": "Inbound Units"
+          },
+          "inbound_eta_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inbound Eta Date"
+          },
+          "inventory_position": {
+            "type": "integer",
+            "title": "Inventory Position"
+          },
+          "lead_time_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Time Days"
+          },
+          "safety_stock_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safety Stock Units"
+          },
+          "data_source": {
+            "type": "string",
+            "title": "Data Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "snapshot_at",
+          "on_hand_units",
+          "reserved_units",
+          "available_units",
+          "inbound_units",
+          "inventory_position",
+          "data_source"
+        ],
+        "title": "InventorySnapshotView"
+      },
+      "ReplenishmentItem": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "category_zh": {
+            "type": "string",
+            "title": "Category Zh"
+          },
+          "reference_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Price"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "has_forecast": {
+            "type": "boolean",
+            "title": "Has Forecast"
+          },
+          "has_inventory": {
+            "type": "boolean",
+            "title": "Has Inventory"
+          },
+          "target_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Type"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "forecast_generated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Generated At"
+          },
+          "forecast_7d_sum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast 7D Sum"
+          },
+          "forecast_14d_sum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast 14D Sum"
+          },
+          "on_hand_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Hand Units"
+          },
+          "reserved_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reserved Units"
+          },
+          "available_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Units"
+          },
+          "inbound_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inbound Units"
+          },
+          "inbound_eta_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inbound Eta Date"
+          },
+          "inventory_position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inventory Position"
+          },
+          "lead_time_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Time Days"
+          },
+          "protection_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protection Days"
+          },
+          "protection_demand": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protection Demand"
+          },
+          "safety_stock_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safety Stock Units"
+          },
+          "target_stock_units": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Stock Units"
+          },
+          "suggested_replenishment_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Replenishment Units"
+          },
+          "days_of_supply": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Of Supply"
+          },
+          "stock_status": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "warning",
+              "healthy",
+              "unknown"
+            ],
+            "title": "Stock Status"
+          },
+          "calculation_note": {
+            "type": "string",
+            "title": "Calculation Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "title",
+          "category",
+          "category_zh",
+          "has_forecast",
+          "has_inventory",
+          "stock_status",
+          "calculation_note"
+        ],
+        "title": "ReplenishmentItem"
+      },
+      "ReviewWithDefectItem": {
+        "properties": {
+          "review_id": {
+            "type": "string",
+            "title": "Review Id"
+          },
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "rating": {
+            "type": "integer",
+            "title": "Rating"
+          },
+          "review_text": {
+            "type": "string",
+            "title": "Review Text"
+          },
+          "verified_purchase": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified Purchase"
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Reviewed At"
+          },
+          "sentiment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sentiment"
+          },
+          "defect_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defect Label"
+          },
+          "defect_name_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defect Name Zh"
+          },
+          "risk_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Level"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "evidence_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "review_id",
+          "sku_id",
+          "rating",
+          "review_text",
+          "reviewed_at"
+        ],
+        "title": "ReviewWithDefectItem"
+      },
+      "RoiAssumptionMeta": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "default": "USD"
+          },
+          "return_rate_drop_assumption": {
+            "type": "number",
+            "title": "Return Rate Drop Assumption"
+          },
+          "net_loss_per_return_ratio": {
+            "type": "number",
+            "title": "Net Loss Per Return Ratio"
+          },
+          "rectification_cost_usd": {
+            "type": "number",
+            "title": "Rectification Cost Usd"
+          },
+          "basis_note": {
+            "type": "string",
+            "title": "Basis Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "return_rate_drop_assumption",
+          "net_loss_per_return_ratio",
+          "rectification_cost_usd",
+          "basis_note"
+        ],
+        "title": "RoiAssumptionMeta"
+      },
+      "SkuDetailResponse": {
+        "properties": {
+          "sku": {
+            "$ref": "#/components/schemas/SkuListItem"
+          },
+          "daily_metrics": {
+            "items": {
+              "$ref": "#/components/schemas/DailyMetricPoint"
+            },
+            "type": "array",
+            "title": "Daily Metrics"
+          },
+          "defect_breakdown": {
+            "items": {
+              "$ref": "#/components/schemas/DefectBreakdownItem"
+            },
+            "type": "array",
+            "title": "Defect Breakdown"
+          },
+          "competitor_prices": {
+            "items": {
+              "$ref": "#/components/schemas/CompetitorPriceItem"
+            },
+            "type": "array",
+            "title": "Competitor Prices"
+          },
+          "inventory": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InventorySnapshotView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recent_reviews": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewWithDefectItem"
+            },
+            "type": "array",
+            "title": "Recent Reviews"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku",
+          "daily_metrics",
+          "defect_breakdown",
+          "competitor_prices",
+          "recent_reviews"
+        ],
+        "title": "SkuDetailResponse"
+      },
+      "SkuForecastDetailResponse": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category_zh": {
+            "type": "string",
+            "title": "Category Zh"
+          },
+          "replenishment": {
+            "$ref": "#/components/schemas/ReplenishmentItem"
+          },
+          "history_points": {
+            "items": {
+              "$ref": "#/components/schemas/DailyMetricPoint"
+            },
+            "type": "array",
+            "title": "History Points"
+          },
+          "forecast_points": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastPoint"
+            },
+            "type": "array",
+            "title": "Forecast Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "title",
+          "category_zh",
+          "replenishment",
+          "history_points",
+          "forecast_points"
+        ],
+        "title": "SkuForecastDetailResponse"
+      },
+      "SkuListItem": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "asin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asin"
+          },
+          "parent_asin": {
+            "type": "string",
+            "title": "Parent Asin"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "category_zh": {
+            "type": "string",
+            "title": "Category Zh"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "reference_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Price"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "data_source": {
+            "type": "string",
+            "title": "Data Source"
+          },
+          "latest_metric_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Metric Date"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count",
+            "default": 0
+          },
+          "negative_review_count": {
+            "type": "integer",
+            "title": "Negative Review Count",
+            "default": 0
+          },
+          "avg_rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Rating"
+          },
+          "negative_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Rate"
+          },
+          "negative_rate_7d": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Rate 7D"
+          },
+          "active_alert_count": {
+            "type": "integer",
+            "title": "Active Alert Count",
+            "default": 0
+          },
+          "available_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Units"
+          },
+          "safety_stock_units": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safety Stock Units"
+          },
+          "stock_status": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "warning",
+              "healthy",
+              "unknown"
+            ],
+            "title": "Stock Status",
+            "default": "unknown"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "parent_asin",
+          "title",
+          "category",
+          "category_zh",
+          "status",
+          "data_source"
+        ],
+        "title": "SkuListItem"
+      },
+      "SkuListResponse": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SkuListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "SkuListResponse"
+      },
+      "SkuRankingItem": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "parent_asin": {
+            "type": "string",
+            "title": "Parent Asin"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "category_zh": {
+            "type": "string",
+            "title": "Category Zh"
+          },
+          "reference_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Price"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "metric_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Date"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          },
+          "negative_review_count": {
+            "type": "integer",
+            "title": "Negative Review Count"
+          },
+          "avg_rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Rating"
+          },
+          "negative_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Rate"
+          },
+          "negative_rate_7d": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Rate 7D"
+          },
+          "negative_rate_delta_7d": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative Rate Delta 7D"
+          },
+          "primary_defect": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Defect"
+          },
+          "primary_defect_zh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Defect Zh"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Risk Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "parent_asin",
+          "title",
+          "category",
+          "category_zh",
+          "review_count",
+          "negative_review_count",
+          "risk_level"
+        ],
+        "title": "SkuRankingItem"
+      },
+      "TicketCreateRequest": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Sku Id"
+          },
+          "alert_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alert Id"
+          },
+          "issue_description": {
+            "type": "string",
+            "maxLength": 1024,
+            "minLength": 2,
+            "title": "Issue Description"
+          },
+          "recommended_action": {
+            "type": "string",
+            "minLength": 2,
+            "title": "Recommended Action"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Priority",
+            "default": "high"
+          },
+          "owner_role": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Owner Role",
+            "default": "supply_chain"
+          },
+          "agent_suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Suggestion"
+          },
+          "agent_model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Model Version"
+          },
+          "data_source": {
+            "type": "string",
+            "enum": [
+              "agent_action",
+              "manual_action"
+            ],
+            "title": "Data Source",
+            "default": "manual_action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "issue_description",
+          "recommended_action"
+        ],
+        "title": "TicketCreateRequest"
+      },
+      "TicketItem": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "sku_title": {
+            "type": "string",
+            "title": "Sku Title"
+          },
+          "alert_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alert Id"
+          },
+          "issue_description": {
+            "type": "string",
+            "title": "Issue Description"
+          },
+          "recommended_action": {
+            "type": "string",
+            "title": "Recommended Action"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Priority"
+          },
+          "owner_role": {
+            "type": "string",
+            "title": "Owner Role"
+          },
+          "owner_role_zh": {
+            "type": "string",
+            "title": "Owner Role Zh"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "in_progress",
+              "closed"
+            ],
+            "title": "Status"
+          },
+          "status_zh": {
+            "type": "string",
+            "title": "Status Zh"
+          },
+          "agent_suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Suggestion"
+          },
+          "agent_model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Model Version"
+          },
+          "human_confirmation_status": {
+            "type": "string",
+            "enum": [
+              "unreviewed",
+              "confirmed",
+              "rejected"
+            ],
+            "title": "Human Confirmation Status"
+          },
+          "human_confirmation_status_zh": {
+            "type": "string",
+            "title": "Human Confirmation Status Zh"
+          },
+          "human_confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Confirmed At"
+          },
+          "confirmation_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmation Note"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "data_source": {
+            "type": "string",
+            "title": "Data Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "sku_id",
+          "sku_title",
+          "issue_description",
+          "recommended_action",
+          "priority",
+          "owner_role",
+          "owner_role_zh",
+          "status",
+          "status_zh",
+          "human_confirmation_status",
+          "human_confirmation_status_zh",
+          "created_at",
+          "updated_at",
+          "data_source"
+        ],
+        "title": "TicketItem"
+      },
+      "TicketUpdateRequest": {
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "closed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "owner_role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Role"
+          },
+          "recommended_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommended Action"
+          },
+          "human_confirmation_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "unreviewed",
+                  "confirmed",
+                  "rejected"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Confirmation Status"
+          },
+          "confirmation_note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmation Note"
+          }
+        },
+        "type": "object",
+        "title": "TicketUpdateRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

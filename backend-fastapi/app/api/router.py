@@ -1,0 +1,11 @@
+from fastapi import APIRouter
+
+from app.api.routes import alerts, copilot, dashboard, forecasts, skus, tickets
+
+api_router = APIRouter()
+api_router.include_router(dashboard.router)
+api_router.include_router(skus.router)
+api_router.include_router(alerts.router)
+api_router.include_router(forecasts.router)
+api_router.include_router(tickets.router)
+api_router.include_router(copilot.router)
