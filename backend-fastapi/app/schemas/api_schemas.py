@@ -134,6 +134,86 @@ class CompetitorPriceItem(BaseModel):
     fx_rate: Optional[float] = None
     converted_amount: Optional[float] = None
     converted_currency: Optional[str] = None
+    list_price_amount: Optional[float] = None
+    discount_rate: Optional[float] = None
+    promo_tag: Optional[str] = None
+    data_source: str = "mock_seed"
+
+
+# ---------- Phase 1: 2026 实时竞品监控 ----------
+class CompetitorMonitorItem(BaseModel):
+    sku_id: str
+    sku_title: str
+    category: str
+    category_zh: str
+    our_reference_price: Optional[float] = None
+    our_currency: Optional[str] = None
+    competitor_id: str
+    competitor_name: str
+    source_site: str
+    product_url: str
+    collected_at: datetime
+    price_amount: float
+    original_currency: str
+    fx_rate: Optional[float] = None
+    converted_amount: Optional[float] = None
+    converted_currency: Optional[str] = None
+    list_price_amount: Optional[float] = None
+    discount_rate: Optional[float] = None
+    promo_tag: Optional[str] = None
+    data_source: str
+    price_diff_usd: Optional[float] = Field(
+        None, description="竞品 USD 折算价 - 我方参考价（负值表示竞品更便宜）"
+    )
+    price_diff_pct: Optional[float] = Field(
+        None, description="(竞品 USD 折算价 - 我方参考价) / 我方参考价"
+    )
+    is_below_our_price: bool = False
+    recent_price_change_usd: Optional[float] = Field(
+        None, description="相对上一条快照的价格变动（USD 折算或原币）"
+    )
+    recent_price_change_pct: Optional[float] = None
+    previous_collected_at: Optional[datetime] = None
+
+
+class CompetitorListResponse(BaseModel):
+    total: int
+    latest_collected_at: Optional[datetime] = None
+    items: list[CompetitorMonitorItem]
+
+
+class CompetitorSummary(BaseModel):
+    monitored_competitor_count: int
+    covered_sku_count: int
+    below_our_price_count: int
+    promo_competitor_count: int
+    live_fact_count: int
+    mock_seed_count: int
+    latest_collected_at: Optional[datetime] = None
+    active_provider: str
+    fx_base_currency: str = "USD"
+
+
+class CompetitorSyncRequest(BaseModel):
+    sku_ids: Optional[list[str]] = Field(None, description="限定同步的 SKU ID 列表，为空则按 watchlist 全部同步")
+    provider: Literal["auto", "serpapi", "rainforest", "shopify_fallback"] = Field(
+        "auto", description="采集适配器选择：auto 按配置自动降级"
+    )
+    max_items_per_sku: int = Field(3, ge=1, le=10, description="每个 SKU 最多拉取的竞品条数")
+    async_mode: bool = Field(False, description="是否交由后台 BackgroundTasks 异步执行")
+
+
+class CompetitorSyncResponse(BaseModel):
+    status: Literal["completed", "partial", "fallback_completed", "queued", "failed"]
+    provider_requested: str
+    provider_used: str
+    synced_rows: int
+    skus_attempted: int
+    skus_succeeded: int
+    existing_snapshot_count: int
+    synced_at: Optional[datetime] = None
+    message: str
+    warnings: list[str] = Field(default_factory=list)
 
 
 class ReviewWithDefectItem(BaseModel):

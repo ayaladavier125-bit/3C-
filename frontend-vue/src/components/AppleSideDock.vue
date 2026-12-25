@@ -7,6 +7,7 @@ import {
   KanbanSquare,
   LayoutGrid,
   Sparkles,
+  Tags,
   TrendingUp,
 } from 'lucide-vue-next'
 import AppleSideDockItem from '@/components/AppleSideDockItem.vue'
@@ -25,6 +26,7 @@ const mouseY = useMotionValue(Infinity)
 // 注：lucide-vue-next 0.469 兼容性——如无 MessageSquareSparkles 则改用 Sparkles
 const navItems = [
   { name: 'overview', to: '/', label: '经营总览', icon: LayoutGrid },
+  { name: 'competitors', to: '/competitors', label: '竞品监控', icon: Tags },
   { name: 'alerts', to: '/alerts', label: '预警雷达', icon: BellRing },
   { name: 'forecasts', to: '/forecasts', label: '预测补货', icon: TrendingUp },
   { name: 'tickets', to: '/tickets', label: '整改工单', icon: KanbanSquare },

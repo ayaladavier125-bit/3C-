@@ -3,6 +3,10 @@ import type {
   AlertDetailResponse,
   AlertDiagnosisResponse,
   AlertItem,
+  CompetitorListResponse,
+  CompetitorSummary,
+  CompetitorSyncRequest,
+  CompetitorSyncResponse,
   CopilotChatResponse,
   CopilotToolSpec,
   DashboardOverviewResponse,
@@ -107,6 +111,28 @@ export const api = {
     alert_id?: string
   }): Promise<CopilotChatResponse> {
     const { data } = await http.post<CopilotChatResponse>('/copilot/chat', payload)
+    return data
+  },
+
+  async getCompetitors(params?: {
+    sku_id?: string
+    only_promo?: boolean
+    data_source?: 'collector_fact' | 'mock_seed'
+    only_below_our_price?: boolean
+  }): Promise<CompetitorListResponse> {
+    const { data } = await http.get<CompetitorListResponse>('/competitors', { params })
+    return data
+  },
+
+  async getCompetitorSummary(): Promise<CompetitorSummary> {
+    const { data } = await http.get<CompetitorSummary>('/competitors/summary')
+    return data
+  },
+
+  async syncCompetitors(payload?: CompetitorSyncRequest): Promise<CompetitorSyncResponse> {
+    const { data } = await http.post<CompetitorSyncResponse>('/competitors/sync', payload ?? {}, {
+      timeout: 45000,
+    })
     return data
   },
 }

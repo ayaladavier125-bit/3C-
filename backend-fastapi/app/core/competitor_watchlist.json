@@ -1,0 +1,105 @@
+[
+  {
+    "sku_id": "SIM-001",
+    "category": "wireless_earbuds",
+    "amazon_query": "wireless earbuds bluetooth 5.3 noise cancelling",
+    "target_asins": ["B0B1LVC5VZ", "B0C3HCD34R"],
+    "shopify_sources": [
+      {
+        "source_site": "soundcore_dtc",
+        "base_url": "https://us.soundcore.com",
+        "currency": "USD",
+        "keywords": ["earbuds", "liberty", "space a40", "p20i", "p30i", "p40i", "sport x", "aerofit"],
+        "exclude_keywords": ["gift card", "case only", "ear tips", "cable", "mystery"]
+      },
+      {
+        "source_site": "baseus_dtc",
+        "base_url": "https://www.baseus.com",
+        "currency": "USD",
+        "keywords": ["earbuds", "bowie", "headphones", "earphone"],
+        "exclude_keywords": ["gift", "mystery", "case only", "bundle"]
+      }
+    ]
+  },
+  {
+    "sku_id": "SIM-002",
+    "category": "fast_charger",
+    "amazon_query": "65W USB C GaN fast charger",
+    "target_asins": ["B09C5RG6KV", "B08T5QN2TR"],
+    "shopify_sources": [
+      {
+        "source_site": "ugreen_dtc",
+        "base_url": "https://www.ugreen.com",
+        "currency": "USD",
+        "keywords": ["charger", "gan", "nexode", "65w", "45w", "100w"],
+        "exclude_keywords": ["gift", "mystery", "cable only", "mount", "hub", "nas"]
+      },
+      {
+        "source_site": "aukey_dtc",
+        "base_url": "https://www.aukey.com",
+        "currency": "USD",
+        "keywords": ["charger", "gan", "adapter", "65w", "pd"],
+        "exclude_keywords": ["gift", "mystery", "cable"]
+      }
+    ]
+  },
+  {
+    "sku_id": "SIM-003",
+    "category": "data_cable",
+    "amazon_query": "100W USB C to USB C fast charging cable braided",
+    "target_asins": ["B08PVPTNZL", "B09LCJPZ1P"],
+    "shopify_sources": [
+      {
+        "source_site": "ugreen_dtc",
+        "base_url": "https://www.ugreen.com",
+        "currency": "USD",
+        "keywords": ["cable", "usb-c", "usb c", "braided", "100w", "240w"],
+        "exclude_keywords": ["gift", "mystery", "nas", "hub", "dock"]
+      },
+      {
+        "source_site": "satechi_dtc",
+        "base_url": "https://satechi.net",
+        "currency": "USD",
+        "keywords": ["cable", "usb-c", "usb4", "thunderbolt"],
+        "exclude_keywords": ["gift", "mystery", "keyboard", "mouse", "stand"]
+      }
+    ]
+  },
+  {
+    "sku_id": "SIM-004",
+    "category": "power_bank",
+    "amazon_query": "20000mAh 65W portable charger power bank USB C",
+    "target_asins": ["B08THCNNCS", "B09VPHVT2Z"],
+    "shopify_sources": [
+      {
+        "source_site": "sharge_dtc",
+        "base_url": "https://sharge.com",
+        "currency": "USD",
+        "keywords": ["power bank", "shargeek", "flow", "carbonmag", "icemand", "mah", "portable"],
+        "exclude_keywords": ["gift", "mystery", "box", "case", "strap", "cable"]
+      },
+      {
+        "source_site": "baseus_dtc",
+        "base_url": "https://www.baseus.com",
+        "currency": "USD",
+        "keywords": ["power bank", "portable charger", "mah", "blade", "adaman"],
+        "exclude_keywords": ["gift", "mystery", "set"]
+      }
+    ]
+  },
+  {
+    "sku_id": "SIM-005",
+    "category": "phone_accessory",
+    "amazon_query": "MagSafe magnetic phone case stand accessory",
+    "target_asins": ["B0C5S8N37B", "B0CCZ29W56"],
+    "shopify_sources": [
+      {
+        "source_site": "spigen_dtc",
+        "base_url": "https://www.spigen.com",
+        "currency": "USD",
+        "keywords": ["case", "magsafe", "magfit", "protector", "stand", "wallet", "mount"],
+        "exclude_keywords": ["gift", "mystery", "ipad", "watch", "macbook"]
+      }
+    ]
+  }
+]

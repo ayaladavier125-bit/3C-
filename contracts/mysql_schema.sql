@@ -189,11 +189,16 @@ CREATE TABLE IF NOT EXISTS ods_competitor_prices (
     fx_rate DECIMAL(14,8) NULL COMMENT '一单位原币可换目标币数量|正数，无法换算为空|1.10000000',
     converted_amount DECIMAL(14,2) NULL COMMENT '换算金额|目标币，非负|25.30',
     converted_currency CHAR(3) NULL COMMENT '目标币|ISO 4217|USD',
+    list_price_amount DECIMAL(12,2) NULL COMMENT '划线原价|原币，非负',
+    discount_rate DECIMAL(6,4) NULL COMMENT '折扣率|0–1，如 0.2000 表示 8 折',
+    promo_tag VARCHAR(128) NULL COMMENT '营销标签|Coupon/Deal/Prime 等',
     data_source VARCHAR(24) NOT NULL COMMENT '记录来源|mock_seed 或 collector_fact|mock_seed',
     PRIMARY KEY (sku_id, source_site, competitor_id, data_source, collected_at),
     KEY idx_price_latest (sku_id, data_source, collected_at),
     CONSTRAINT fk_price_sku FOREIGN KEY (sku_id) REFERENCES dim_sku(sku_id),
     CONSTRAINT ck_price CHECK (price_amount >= 0 AND data_source IN ('mock_seed','collector_fact')
+        AND (list_price_amount IS NULL OR list_price_amount >= 0)
+        AND (discount_rate IS NULL OR discount_rate BETWEEN 0 AND 1)
         AND ((fx_rate IS NULL AND converted_amount IS NULL AND converted_currency IS NULL)
           OR (fx_rate IS NOT NULL AND fx_rate > 0 AND converted_amount IS NOT NULL
               AND converted_amount = ROUND(price_amount * fx_rate, 2) AND converted_currency IS NOT NULL

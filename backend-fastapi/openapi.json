@@ -3,7 +3,7 @@
   "info": {
     "title": "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统 API",
     "description": "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统后端服务（核心 B 第 1 周全栈底座）。严格对齐 contracts/mysql_schema.sql（10 张表）与 contracts/3C业务指标口径.md。",
-    "version": "1.0.0-week1"
+    "version": "1.1.0-phase1"
   },
   "paths": {
     "/api/v1/dashboard/overview": {
@@ -978,6 +978,172 @@
         }
       }
     },
+    "/api/v1/competitors": {
+      "get": {
+        "tags": [
+          "2026 实时竞品监控"
+        ],
+        "summary": "获取实时竞品价格与促销快照列表",
+        "operationId": "read_competitors_api_v1_competitors_get",
+        "parameters": [
+          {
+            "name": "sku_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "按关联自有 SKU 筛选",
+              "title": "Sku Id"
+            },
+            "description": "按关联自有 SKU 筛选"
+          },
+          {
+            "name": "only_promo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "仅看含促销/折扣活动的竞品",
+              "default": false,
+              "title": "Only Promo"
+            },
+            "description": "仅看含促销/折扣活动的竞品"
+          },
+          {
+            "name": "data_source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "collector_fact",
+                    "mock_seed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "按数据来源筛选（collector_fact 或 mock_seed）",
+              "title": "Data Source"
+            },
+            "description": "按数据来源筛选（collector_fact 或 mock_seed）"
+          },
+          {
+            "name": "only_below_our_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "仅看折算价低于我方参考价的威胁竞品",
+              "default": false,
+              "title": "Only Below Our Price"
+            },
+            "description": "仅看折算价低于我方参考价的威胁竞品"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitorListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/competitors/summary": {
+      "get": {
+        "tags": [
+          "2026 实时竞品监控"
+        ],
+        "summary": "获取总览页竞品监控摘要聚合指标",
+        "operationId": "read_competitors_summary_api_v1_competitors_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitorSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/competitors/sync": {
+      "post": {
+        "tags": [
+          "2026 实时竞品监控"
+        ],
+        "summary": "触发实时竞品价格与促销同步",
+        "operationId": "trigger_competitors_sync_api_v1_competitors_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CompetitorSyncRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompetitorSyncResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "tags": [
@@ -1342,6 +1508,260 @@
         ],
         "title": "CitationCard"
       },
+      "CompetitorListResponse": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "latest_collected_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Collected At"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CompetitorMonitorItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "CompetitorListResponse"
+      },
+      "CompetitorMonitorItem": {
+        "properties": {
+          "sku_id": {
+            "type": "string",
+            "title": "Sku Id"
+          },
+          "sku_title": {
+            "type": "string",
+            "title": "Sku Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "category_zh": {
+            "type": "string",
+            "title": "Category Zh"
+          },
+          "our_reference_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Our Reference Price"
+          },
+          "our_currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Our Currency"
+          },
+          "competitor_id": {
+            "type": "string",
+            "title": "Competitor Id"
+          },
+          "competitor_name": {
+            "type": "string",
+            "title": "Competitor Name"
+          },
+          "source_site": {
+            "type": "string",
+            "title": "Source Site"
+          },
+          "product_url": {
+            "type": "string",
+            "title": "Product Url"
+          },
+          "collected_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Collected At"
+          },
+          "price_amount": {
+            "type": "number",
+            "title": "Price Amount"
+          },
+          "original_currency": {
+            "type": "string",
+            "title": "Original Currency"
+          },
+          "fx_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fx Rate"
+          },
+          "converted_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Converted Amount"
+          },
+          "converted_currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Converted Currency"
+          },
+          "list_price_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "List Price Amount"
+          },
+          "discount_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discount Rate"
+          },
+          "promo_tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Tag"
+          },
+          "data_source": {
+            "type": "string",
+            "title": "Data Source"
+          },
+          "price_diff_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Diff Usd",
+            "description": "竞品 USD 折算价 - 我方参考价（负值表示竞品更便宜）"
+          },
+          "price_diff_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Diff Pct",
+            "description": "(竞品 USD 折算价 - 我方参考价) / 我方参考价"
+          },
+          "is_below_our_price": {
+            "type": "boolean",
+            "title": "Is Below Our Price",
+            "default": false
+          },
+          "recent_price_change_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Price Change Usd",
+            "description": "相对上一条快照的价格变动（USD 折算或原币）"
+          },
+          "recent_price_change_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Price Change Pct"
+          },
+          "previous_collected_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Collected At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sku_id",
+          "sku_title",
+          "category",
+          "category_zh",
+          "competitor_id",
+          "competitor_name",
+          "source_site",
+          "product_url",
+          "collected_at",
+          "price_amount",
+          "original_currency",
+          "data_source"
+        ],
+        "title": "CompetitorMonitorItem"
+      },
       "CompetitorPriceItem": {
         "properties": {
           "competitor_id": {
@@ -1405,6 +1825,44 @@
               }
             ],
             "title": "Converted Currency"
+          },
+          "list_price_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "List Price Amount"
+          },
+          "discount_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Discount Rate"
+          },
+          "promo_tag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Tag"
+          },
+          "data_source": {
+            "type": "string",
+            "title": "Data Source",
+            "default": "mock_seed"
           }
         },
         "type": "object",
@@ -1418,6 +1876,187 @@
           "original_currency"
         ],
         "title": "CompetitorPriceItem"
+      },
+      "CompetitorSummary": {
+        "properties": {
+          "monitored_competitor_count": {
+            "type": "integer",
+            "title": "Monitored Competitor Count"
+          },
+          "covered_sku_count": {
+            "type": "integer",
+            "title": "Covered Sku Count"
+          },
+          "below_our_price_count": {
+            "type": "integer",
+            "title": "Below Our Price Count"
+          },
+          "promo_competitor_count": {
+            "type": "integer",
+            "title": "Promo Competitor Count"
+          },
+          "live_fact_count": {
+            "type": "integer",
+            "title": "Live Fact Count"
+          },
+          "mock_seed_count": {
+            "type": "integer",
+            "title": "Mock Seed Count"
+          },
+          "latest_collected_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Collected At"
+          },
+          "active_provider": {
+            "type": "string",
+            "title": "Active Provider"
+          },
+          "fx_base_currency": {
+            "type": "string",
+            "title": "Fx Base Currency",
+            "default": "USD"
+          }
+        },
+        "type": "object",
+        "required": [
+          "monitored_competitor_count",
+          "covered_sku_count",
+          "below_our_price_count",
+          "promo_competitor_count",
+          "live_fact_count",
+          "mock_seed_count",
+          "active_provider"
+        ],
+        "title": "CompetitorSummary"
+      },
+      "CompetitorSyncRequest": {
+        "properties": {
+          "sku_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku Ids",
+            "description": "限定同步的 SKU ID 列表，为空则按 watchlist 全部同步"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "serpapi",
+              "rainforest",
+              "shopify_fallback"
+            ],
+            "title": "Provider",
+            "description": "采集适配器选择：auto 按配置自动降级",
+            "default": "auto"
+          },
+          "max_items_per_sku": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Max Items Per Sku",
+            "description": "每个 SKU 最多拉取的竞品条数",
+            "default": 3
+          },
+          "async_mode": {
+            "type": "boolean",
+            "title": "Async Mode",
+            "description": "是否交由后台 BackgroundTasks 异步执行",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "CompetitorSyncRequest"
+      },
+      "CompetitorSyncResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "partial",
+              "fallback_completed",
+              "queued",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "provider_requested": {
+            "type": "string",
+            "title": "Provider Requested"
+          },
+          "provider_used": {
+            "type": "string",
+            "title": "Provider Used"
+          },
+          "synced_rows": {
+            "type": "integer",
+            "title": "Synced Rows"
+          },
+          "skus_attempted": {
+            "type": "integer",
+            "title": "Skus Attempted"
+          },
+          "skus_succeeded": {
+            "type": "integer",
+            "title": "Skus Succeeded"
+          },
+          "existing_snapshot_count": {
+            "type": "integer",
+            "title": "Existing Snapshot Count"
+          },
+          "synced_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Synced At"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "provider_requested",
+          "provider_used",
+          "synced_rows",
+          "skus_attempted",
+          "skus_succeeded",
+          "existing_snapshot_count",
+          "message"
+        ],
+        "title": "CompetitorSyncResponse"
       },
       "CopilotChatRequest": {
         "properties": {

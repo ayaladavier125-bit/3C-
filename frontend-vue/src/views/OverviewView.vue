@@ -1,37 +1,47 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   AlertTriangle,
   ArrowUpRight,
   HelpCircle,
   RefreshCw,
   Sparkles,
+  Tags,
 } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import ForecastChart from '@/components/ForecastChart.vue'
 import DefectBarChart from '@/components/DefectBarChart.vue'
 import NumberTicker from '@/components/NumberTicker.vue'
 import { useCopilotStore } from '@/stores/copilot'
-import { cleanSkuTitle, shortDefectLabel } from '@/utils/format'
-import type { DashboardOverviewResponse, SkuForecastDetailResponse } from '@/types/api'
+import { cleanSkuTitle, shortDefectLabel, shortTime } from '@/utils/format'
+import type {
+  CompetitorSummary,
+  DashboardOverviewResponse,
+  SkuForecastDetailResponse,
+} from '@/types/api'
 
+const router = useRouter()
 const copilot = useCopilotStore()
 const loading = ref(true)
 const errorMsg = ref('')
 const overview = ref<DashboardOverviewResponse | null>(null)
 const forecastDetail = ref<SkuForecastDetailResponse | null>(null)
+const competitorSummary = ref<CompetitorSummary | null>(null)
 const rankingTab = ref<'black' | 'red'>('black')
 
 async function loadData() {
   loading.value = true
   errorMsg.value = ''
   try {
-    const [ov, fc] = await Promise.all([
+    const [ov, fc, compSum] = await Promise.all([
       api.getDashboardOverview(),
       api.getSkuForecast('SIM-001').catch(() => null),
+      api.getCompetitorSummary().catch(() => null),
     ])
     overview.value = ov
     forecastDetail.value = fc
+    competitorSummary.value = compSum
     copilot.activeAlertCount = ov.kpi.open_or_active_alerts
   } catch (e: unknown) {
     errorMsg.value =
@@ -46,6 +56,13 @@ async function loadData() {
 function fmtPct(v: number | null | undefined) {
   if (v === null || v === undefined) return '—'
   return `${(v * 100).toFixed(1)}%`
+}
+
+function providerLabel(provider: string | undefined) {
+  if (!provider) return '独立站兜底'
+  if (provider === 'serpapi') return 'SerpAPI 实时通道'
+  if (provider === 'rainforest') return 'Rainforest 实时通道'
+  return '3C 独立站公开接口'
 }
 
 onMounted(loadData)
@@ -209,6 +226,85 @@ watch(() => copilot.dataVersion, loadData)
 
           <div class="mt-4 text-[13px] text-slate-500 tabular-nums">
             ★ {{ overview.kpi.overall_avg_rating ?? '—' }}
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 1.5: Phase 1 实时竞品价格与促销监控摘要卡片（整卡可点击跳转 /competitors） -->
+      <section v-if="competitorSummary">
+        <div
+          role="button"
+          tabindex="0"
+          @click="router.push('/competitors')"
+          @keydown.enter="router.push('/competitors')"
+          class="surface-card surface-card-interactive group cursor-pointer px-6 py-5"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-5">
+            <div class="flex items-center gap-3.5">
+              <div
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0071E3]/[0.09] text-[#0071E3] transition group-hover:bg-[#0071E3] group-hover:text-white"
+              >
+                <Tags class="h-5 w-5" />
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h2 class="card-heading">竞品价格与促销监控</h2>
+                  <span
+                    class="rounded-full bg-slate-900/[0.05] px-2.5 py-0.5 text-[11.5px] font-medium text-slate-500"
+                  >
+                    {{ providerLabel(competitorSummary.active_provider) }}
+                  </span>
+                </div>
+                <p class="mt-0.5 text-[12.5px] text-slate-400 tabular-nums">
+                  最近采集：{{
+                    competitorSummary.latest_collected_at
+                      ? shortTime(competitorSummary.latest_collected_at) + ' UTC'
+                      : '待首次同步'
+                  }}
+                  · 覆盖 {{ competitorSummary.covered_sku_count }} 个重点 SKU
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 sm:gap-8">
+              <div class="text-right tabular-nums">
+                <div class="text-[12px] text-slate-400">监控竞品</div>
+                <div class="mt-0.5 text-[20px] font-semibold text-slate-900">
+                  {{ competitorSummary.monitored_competitor_count }}
+                  <span class="text-[12px] font-normal text-[#059669]">
+                    ({{ competitorSummary.live_fact_count }} 实时)
+                  </span>
+                </div>
+              </div>
+
+              <div class="text-right tabular-nums">
+                <div class="text-[12px] text-slate-400">低价威胁</div>
+                <div
+                  class="mt-0.5 text-[20px] font-semibold"
+                  :class="
+                    competitorSummary.below_our_price_count > 0
+                      ? 'text-[#E5484D]'
+                      : 'text-[#059669]'
+                  "
+                >
+                  {{ competitorSummary.below_our_price_count }}
+                </div>
+              </div>
+
+              <div class="text-right tabular-nums">
+                <div class="text-[12px] text-slate-400">促销异动</div>
+                <div class="mt-0.5 text-[20px] font-semibold text-[#D97706]">
+                  {{ competitorSummary.promo_competitor_count }}
+                </div>
+              </div>
+
+              <span
+                class="inline-flex items-center gap-1 rounded-full bg-[#0071E3]/[0.09] px-4 py-2 text-[13px] font-medium text-[#0071E3] transition group-hover:bg-[#0071E3] group-hover:text-white"
+              >
+                <span>查看竞品台</span>
+                <ArrowUpRight class="h-4 w-4" />
+              </span>
+            </div>
           </div>
         </div>
       </section>

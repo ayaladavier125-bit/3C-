@@ -194,6 +194,10 @@ def get_sku_detail(db: Session, sku_id: str) -> Optional[SkuDetailResponse]:
             fx_rate=_to_float(c.fx_rate),
             converted_amount=_to_float(c.converted_amount),
             converted_currency=c.converted_currency,
+            list_price_amount=_to_float(c.list_price_amount),
+            discount_rate=_to_float(c.discount_rate),
+            promo_tag=c.promo_tag,
+            data_source=c.data_source,
         )
         for c in comp_rows
     ]

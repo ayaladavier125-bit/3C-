@@ -33,6 +33,12 @@ const router = createRouter({
       component: () => import('@/views/TicketsKanbanView.vue'),
       meta: { title: '供应链/运营整改工单看板' },
     },
+    {
+      path: '/competitors',
+      name: 'competitors',
+      component: () => import('@/views/CompetitorMonitorView.vue'),
+      meta: { title: '2026 实时竞品监控' },
+    },
   ],
 })
 

@@ -260,3 +260,70 @@ export interface HealthResponse {
   app_version: string
   table_counts: Record<string, number>
 }
+
+export interface CompetitorMonitorItem {
+  sku_id: string
+  sku_title: string
+  category: string
+  category_zh: string
+  our_reference_price: number | null
+  our_currency: string | null
+  competitor_id: string
+  competitor_name: string
+  source_site: string
+  product_url: string
+  collected_at: string
+  price_amount: number
+  original_currency: string
+  fx_rate: number | null
+  converted_amount: number | null
+  converted_currency: string | null
+  list_price_amount: number | null
+  discount_rate: number | null
+  promo_tag: string | null
+  data_source: 'collector_fact' | 'mock_seed' | string
+  price_diff_usd: number | null
+  price_diff_pct: number | null
+  is_below_our_price: boolean
+  recent_price_change_usd: number | null
+  recent_price_change_pct: number | null
+  previous_collected_at: string | null
+}
+
+export interface CompetitorListResponse {
+  total: number
+  latest_collected_at: string | null
+  items: CompetitorMonitorItem[]
+}
+
+export interface CompetitorSummary {
+  monitored_competitor_count: number
+  covered_sku_count: number
+  below_our_price_count: number
+  promo_competitor_count: number
+  live_fact_count: number
+  mock_seed_count: number
+  latest_collected_at: string | null
+  active_provider: string
+  fx_base_currency: string
+}
+
+export interface CompetitorSyncRequest {
+  sku_ids?: string[] | null
+  provider?: 'auto' | 'serpapi' | 'rainforest' | 'shopify_fallback'
+  max_items_per_sku?: number
+  async_mode?: boolean
+}
+
+export interface CompetitorSyncResponse {
+  status: 'completed' | 'partial' | 'fallback_completed' | 'queued' | 'failed'
+  provider_requested: string
+  provider_used: string
+  synced_rows: number
+  skus_attempted: number
+  skus_succeeded: number
+  existing_snapshot_count: number
+  synced_at: string | null
+  message: string
+  warnings: string[]
+}

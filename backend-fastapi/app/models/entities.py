@@ -157,6 +157,9 @@ class OdsCompetitorPrice(Base):
     fx_rate: Mapped[Optional[Decimal]] = mapped_column(DECIMAL(14, 8), nullable=True)
     converted_amount: Mapped[Optional[Decimal]] = mapped_column(DECIMAL(14, 2), nullable=True)
     converted_currency: Mapped[Optional[str]] = mapped_column(CHAR(3), nullable=True)
+    list_price_amount: Mapped[Optional[Decimal]] = mapped_column(DECIMAL(12, 2), nullable=True)
+    discount_rate: Mapped[Optional[Decimal]] = mapped_column(DECIMAL(6, 4), nullable=True)
+    promo_tag: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
 
 
 class BizActionTicket(Base):
