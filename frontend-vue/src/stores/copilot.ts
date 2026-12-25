@@ -13,6 +13,7 @@ export interface CopilotMessage {
   role: 'user' | 'assistant'
   text: string
   timestamp: string
+  mode?: string
   toolsInvoked?: string[]
   citations?: CitationCard[]
   diagnosis?: AlertDiagnosisResponse
@@ -63,6 +64,7 @@ export const useCopilotStore = defineStore('copilot', () => {
         role: 'assistant',
         text: `已完成对 **${diag.sku_id} · ${diag.sku_title}** 的受控工具链全量核查：`,
         timestamp: nowTime(),
+        mode: diag.mode,
         toolsInvoked: diag.tools_invoked,
         citations: diag.citations,
         diagnosis: diag,
@@ -99,6 +101,7 @@ export const useCopilotStore = defineStore('copilot', () => {
         role: 'assistant',
         text: res.reply_markdown,
         timestamp: nowTime(),
+        mode: res.mode,
         toolsInvoked: res.tools_invoked,
         citations: res.citations,
         suggestedTicket: res.suggested_ticket_payload ?? null,

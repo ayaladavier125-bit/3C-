@@ -110,7 +110,9 @@ export const api = {
     sku_id?: string
     alert_id?: string
   }): Promise<CopilotChatResponse> {
-    const { data } = await http.post<CopilotChatResponse>('/copilot/chat', payload)
+    const { data } = await http.post<CopilotChatResponse>('/copilot/chat', payload, {
+      timeout: 45000,
+    })
     return data
   },
 

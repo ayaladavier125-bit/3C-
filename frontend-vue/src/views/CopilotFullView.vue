@@ -41,6 +41,13 @@ const demoScripts = [
       await copilot.sendChat('退货风险最高的 3 款产品主要差评原因是什么？')
     },
   },
+  {
+    title: '竞品价格与促销分析',
+    desc: '调用第 6 个竞品工具，核对 2026 实时促销竞品与低价威胁。',
+    action: async () => {
+      await copilot.sendChat('查询当前正在促销的竞品以及 SIM-002 关联竞品的价差情况')
+    },
+  },
 ]
 
 onMounted(async () => {

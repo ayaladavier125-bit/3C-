@@ -35,8 +35,12 @@ const starterPrompts = [
     prompt: '检查 SIM-001 的 14 天销量预测与断货补货建议',
   },
   {
-    title: '单品危机深度体检',
+    title: '单品危机与竞品联查',
     prompt: '分析 SIM-002 近期差评率飙升原因与竞品价格',
+  },
+  {
+    title: '2026 竞品促销情报',
+    prompt: '查询当前正在促销和低于我方参考价的竞品情况',
   },
 ]
 
@@ -164,19 +168,38 @@ watch(
 
         <!-- AI 响应 -->
         <div v-else class="space-y-3.5">
-          <!-- 单行可展开工具核验胶囊 -->
-          <div class="flex items-center justify-between gap-2">
-            <button
-              v-if="msg.toolsInvoked?.length"
-              type="button"
-              @click="toggleTools(msg.id)"
-              class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-900/[0.07] bg-white/85 px-3 py-1 text-[12px] font-medium text-slate-600 transition hover:border-[#0071E3]/30 hover:text-[#0071E3]"
-            >
-              <CheckCircle2 class="h-3.5 w-3.5 text-[#10B981]" />
-              <span>已核查 {{ msg.toolsInvoked.length }} 项数据</span>
-              <ChevronUp v-if="expandedTools[msg.id]" class="h-3.5 w-3.5 text-slate-400" />
-              <ChevronDown v-else class="h-3.5 w-3.5 text-slate-400" />
-            </button>
+          <!-- 单行可展开工具核验胶囊 + 引擎运行模式透明标识 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                v-if="msg.toolsInvoked?.length"
+                type="button"
+                @click="toggleTools(msg.id)"
+                class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-900/[0.07] bg-white/85 px-3 py-1 text-[12px] font-medium text-slate-600 transition hover:border-[#0071E3]/30 hover:text-[#0071E3]"
+              >
+                <CheckCircle2 class="h-3.5 w-3.5 text-[#10B981]" />
+                <span>已核查 {{ msg.toolsInvoked.length }} 项数据</span>
+                <ChevronUp v-if="expandedTools[msg.id]" class="h-3.5 w-3.5 text-slate-400" />
+                <ChevronDown v-else class="h-3.5 w-3.5 text-slate-400" />
+              </button>
+
+              <span
+                v-if="msg.mode"
+                :title="`后端响应模式: ${msg.mode}`"
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium"
+                :class="
+                  msg.mode === 'llm_tool_grounded'
+                    ? 'bg-[#0071E3]/[0.1] text-[#0071E3]'
+                    : 'bg-slate-900/[0.05] text-slate-500'
+                "
+              >
+                {{
+                  msg.mode === 'llm_tool_grounded'
+                    ? 'LLM 多轮工具调用'
+                    : '规则工具引擎（降级）'
+                }}
+              </span>
+            </div>
             <span class="text-[12px] text-slate-400 ml-auto tabular-nums">{{ msg.timestamp }}</span>
           </div>
 

@@ -3,7 +3,7 @@
   "info": {
     "title": "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统 API",
     "description": "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统后端服务（核心 B 第 1 周全栈底座）。严格对齐 contracts/mysql_schema.sql（10 张表）与 contracts/3C业务指标口径.md。",
-    "version": "1.1.0-phase1"
+    "version": "1.2.0-phase2"
   },
   "paths": {
     "/api/v1/dashboard/overview": {
@@ -875,7 +875,7 @@
         "tags": [
           "FDE AI 经营决策副驾驶"
         ],
-        "summary": "查看已注册的 5 个受控查询与建单工具",
+        "summary": "查看已注册的 6 个受控查询与建单工具",
         "operationId": "read_copilot_tools_api_v1_copilot_tools_get",
         "responses": {
           "200": {
@@ -942,7 +942,7 @@
         "tags": [
           "FDE AI 经营决策副驾驶"
         ],
-        "summary": "与 AI 经营决策副驾驶进行受控数据对话",
+        "summary": "与 AI 经营决策副驾驶进行受控数据对话（支持 OpenAI 兼容多轮 Tool Calling 与自动降级）",
         "operationId": "post_copilot_chat_api_v1_copilot_chat_post",
         "requestBody": {
           "content": {

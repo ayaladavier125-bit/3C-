@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     mysql_database: str = "amazon_3c_dss"
 
     app_name: str = "面向亚马逊 3C 跨境卖家的商情预警与智能经营决策系统 API"
-    app_version: str = "1.1.0-phase1"
+    app_version: str = "1.2.0-phase2"
     app_env: str = "development"
     api_v1_prefix: str = "/api/v1"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
