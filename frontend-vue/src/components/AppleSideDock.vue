@@ -62,7 +62,7 @@ function onPointerLeave() {
         3C
       </button>
 
-      <!-- 5 大核心视图磁吸图标 -->
+      <!-- 6 大核心视图磁吸图标 -->
       <AppleSideDockItem
         v-for="item in navItems"
         :key="item.name"
@@ -70,7 +70,13 @@ function onPointerLeave() {
         :icon="item.icon"
         :mouse-y="mouseY"
         :active="route.name === item.name"
-        :badge="item.name === 'alerts' ? copilot.activeAlertCount : 0"
+        :badge="
+          item.name === 'alerts'
+            ? copilot.activeAlertCount
+            : item.name === 'tickets'
+              ? copilot.openTicketCount
+              : 0
+        "
         @select="router.push(item.to)"
       />
 
@@ -80,7 +86,7 @@ function onPointerLeave() {
       <!-- 快捷唤起右侧液态玻璃 AI 抽屉 -->
       <AppleSideDockItem
         v-if="route.name !== 'copilot'"
-        :label="copilot.drawerOpen ? '收起 AI 副驾驶' : 'AI 副驾驶'"
+        :label="copilot.drawerOpen ? '收起 AI 副驾驶 (⌘K)' : 'AI 副驾驶 (⌘K)'"
         :icon="Bot"
         :mouse-y="mouseY"
         :active="copilot.drawerOpen"

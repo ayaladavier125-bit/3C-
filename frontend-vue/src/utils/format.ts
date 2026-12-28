@@ -21,3 +21,34 @@ export function shortTime(iso: string | null | undefined): string {
   if (!iso) return ''
   return iso.replace('T', ' ').slice(5, 16)
 }
+
+/**
+ * 将工单/预警/补货说明中的研发规则编码与数据库字段名转换为卖家可读中文表述
+ */
+export function humanizeIssueText(text: string | null | undefined): string {
+  if (!text) return ''
+  return text
+    .replace(/\[NEG_RATE_V1\]\s*/gi, '【差评率飙升】')
+    .replace(/触发\s*NEG_RATE_V1\s*告警/gi, '触发差评率飙升预警')
+    .replace(/\bNEG_RATE_V1\b/gi, '差评率飙升规则')
+    .replace(/\bactual_sales_units\b/gi, '真实销量')
+    .replace(/\bsimulated_sales_units\b/gi, '模拟基线销量')
+    .replace(/\breview_demand_proxy\b/gi, '评论热度代理')
+    .trim()
+}
+
+/**
+ * 判断工单业务类别（品控差评 vs 断货补货 vs 运营综合）
+ */
+export function classifyTicketCategory(
+  issueDescription: string,
+  alertId?: string | null,
+  ownerRole?: string | null,
+): 'quality' | 'replenishment' | 'general' {
+  if (alertId) return 'quality'
+  const text = issueDescription || ''
+  if (/库存|补货|断货|可售|安全库存|在途/.test(text)) return 'replenishment'
+  if (/差评|破损|退货|告警|NEG_RATE|质量|续航|发烫|品控|实单/.test(text)) return 'quality'
+  if (ownerRole === 'quality_assurance' || ownerRole === 'customer_support') return 'quality'
+  return 'general'
+}

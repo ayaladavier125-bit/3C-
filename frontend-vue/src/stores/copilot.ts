@@ -24,9 +24,11 @@ export interface CopilotMessage {
 export const useCopilotStore = defineStore('copilot', () => {
   // 方案 1A：默认收起为液态玻璃悬浮抽屉，解放主驾驶舱完整宽屏视野
   const drawerOpen = ref(false)
+  const drawerWide = ref(false)
   const loading = ref(false)
   const dispatchingId = ref<string | null>(null)
   const activeAlertCount = ref(0)
+  const openTicketCount = ref(0)
   const dataVersion = ref(0)
 
   const messages = ref<CopilotMessage[]>([])
@@ -37,6 +39,10 @@ export const useCopilotStore = defineStore('copilot', () => {
 
   function toggleDrawer(force?: boolean) {
     drawerOpen.value = force !== undefined ? force : !drawerOpen.value
+  }
+
+  function toggleDrawerWide(force?: boolean) {
+    drawerWide.value = force !== undefined ? force : !drawerWide.value
   }
 
   function clearConversation() {
@@ -133,13 +139,16 @@ export const useCopilotStore = defineStore('copilot', () => {
 
   return {
     drawerOpen,
+    drawerWide,
     loading,
     dispatchingId,
     activeAlertCount,
+    openTicketCount,
     dataVersion,
     messages,
     bumpDataVersion,
     toggleDrawer,
+    toggleDrawerWide,
     clearConversation,
     runAlertDiagnosis,
     sendChat,

@@ -29,7 +29,29 @@ from app.services.sku_service import get_sku_detail
 
 logger = logging.getLogger(__name__)
 
-MAX_TOOL_ROUNDS = 3
+MAX_TOOL_ROUNDS = 4
+
+# DeepSeek 兼容接口在少数场景（尤其是 tool_choice="none" 后仍尝试调工具）
+# 可能把内部 DSML 标签原样泄露到 message.content 中，这里统一检测与剥离。
+_DSML_DETECT_RE = re.compile(r"<\s*/?\s*(?:[｜|]\s*)+DSML\s*(?:[｜|]\s*)+", re.IGNORECASE)
+_DSML_BLOCK_RE = re.compile(
+    r"<\s*(?:[｜|]\s*)+DSML\s*(?:[｜|]\s*)+(?:calls|function_calls|invoke)\b[\s\S]*?(?:<\s*/\s*(?:[｜|]\s*)+DSML\s*(?:[｜|]\s*)+(?:calls|function_calls|invoke)\s*>|$)",
+    re.IGNORECASE,
+)
+_DSML_TAG_RE = re.compile(r"<\s*/?\s*(?:[｜|]\s*)+DSML\s*(?:[｜|]\s*)+[^>]*>", re.IGNORECASE)
+
+
+def _contains_dsml_markup(text: str) -> bool:
+    return bool(text and _DSML_DETECT_RE.search(text))
+
+
+def _strip_dsml_markup(text: str) -> str:
+    if not text:
+        return ""
+    cleaned = _DSML_BLOCK_RE.sub("", text)
+    cleaned = _DSML_TAG_RE.sub("", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    return cleaned
 VALID_PRIORITIES = {"low", "medium", "high"}
 VALID_OWNER_ROLES = set(OWNER_ROLE_LABELS.keys())
 
@@ -39,7 +61,11 @@ SYSTEM_PROMPT = """你是「面向亚马逊 3C 跨境卖家的商情预警与智
 2. 当工具返回为空、`exists=false` 或某项指标为 `null` 时，必须明确回答“暂无数据”或“未在商品库中查到该 SKU”，严禁猜测、推算或编造任何数字、日期或不存在的 `sku_id`。
 3. 如需给运营建议整改工单，必须先查询真实 SKU/告警数据确认存在，再调用 `create_action_ticket` 生成工单草稿；工单草稿需要用户在前端点击确认后才落库，严禁声称工单已经自动落库或自动执行。
 4. 涉及竞品价格对比、促销分析或差评归因时，主动结合 `query_competitor_intel`、`query_defect_breakdown`、`query_recent_alerts` 等工具交叉验证。
-5. 使用清晰、精炼的中文 Markdown 回答，重点标出核心数字、数据依据与可执行建议。"""
+5. 输出排版规范（便于跨境卖家快速扫读）：
+   - **结论先行**：先用 1～2 句话直接给出核心结论与关键数字，再展开表格或分点说明。
+   - **表格精简克制**：使用标准 GFM Markdown 表格，**最多 5 列**，禁止输出超过 6 列的超宽表；可合并关联信息（如「现价 / 折算USD」「价差 (USD / %)」各占 1 列），数值列使用右对齐（`---:`）。
+   - **列名与术语卖家化**：多币种混合时列名写「现价 / 折算USD」而非「现价(USD)」；禁止直接向用户暴露 `collector_fact`、`mock_seed`、`fx_rate 为 null`、`actual_sales_units` 等底层字段名，统一写「实时采集」「基线数据」「待补汇率」「真实销量」，无数据单元格统一填 `—`。
+   - **层次清晰**：使用简短 `###` 小标题与无序列表区分「核心结论 / 数据对比 / 可执行建议」，必要处用 `---` 分隔，避免大段密不透风的文字墙。"""
 
 # ---------- 6 个标准受控工具（供 GET /copilot/tools 展示） ----------
 CONTROLLED_TOOLS: list[CopilotToolSpec] = [
@@ -431,8 +457,22 @@ def _execute_controlled_tool(
                 "reason": f"SKU {sku_id} 不存在于 dim_sku，严禁编造不存在的商品编号。",
             }, None
 
-        issue_desc = str(arguments.get("issue_description") or "").strip()
-        rec_action = str(arguments.get("recommended_action") or "").strip()
+        # 兼容部分大模型偶发输出的常见别名参数名，防止因字段名偏差导致草稿被拒
+        issue_desc = str(
+            arguments.get("issue_description")
+            or arguments.get("description")
+            or arguments.get("issue")
+            or arguments.get("title")
+            or ""
+        ).strip()
+        rec_action = str(
+            arguments.get("recommended_action")
+            or arguments.get("action")
+            or arguments.get("suggestion")
+            or arguments.get("plan")
+            or arguments.get("solution")
+            or ""
+        ).strip()
         if len(issue_desc) < 2 or len(rec_action) < 2:
             return {
                 "status": "rejected",
@@ -692,6 +732,18 @@ async def _run_llm_tool_chat(
         raw_tool_calls = assistant_msg.get("tool_calls") or []
         if not raw_tool_calls:
             content = str(assistant_msg.get("content") or "").strip()
+            if _contains_dsml_markup(content):
+                logger.warning("检测到 LLM 返回包含未解析 DSML 标签，触发清洗重试或降级")
+                cleaned = _strip_dsml_markup(content)
+                if len(cleaned) >= 40:
+                    return CopilotChatResponse(
+                        mode="llm_tool_grounded",
+                        reply_markdown=cleaned,
+                        tools_invoked=tools_invoked,
+                        citations=citations,
+                        suggested_ticket_payload=suggested_ticket,
+                    )
+                raise LlmClientError("LLM 返回了未解析的 DSML 工具调用文本，已拦截并降级")
             if not content:
                 raise LlmClientError("LLM 返回空文本响应")
             return CopilotChatResponse(
@@ -749,14 +801,31 @@ async def _run_llm_tool_chat(
                 }
             )
 
-    # 达到 3 轮工具上限后，强制禁用工具做最终综合汇总
+    # 达到工具调用轮数上限后，明确禁止继续输出任何工具调用/DSML 标签，要求做最终中文 Markdown 汇总
+    summary_messages = [
+        *messages,
+        {
+            "role": "system",
+            "content": (
+                "已达到工具调用上限，请停止调用任何工具。"
+                "严禁输出任何 XML、DSML、`<｜DSML｜...>` 或函数调用标记。"
+                "请仅基于上述已获取的工具返回结果，用精炼的中文 Markdown 直接输出最终分析与建议。"
+            ),
+        },
+    ]
     final_msg = await llm_client.chat_completions(
-        messages=messages,
+        messages=summary_messages,
         tools=OPENAI_TOOL_DEFINITIONS,
         tool_choice="none",
         http_client=http_client,
     )
     final_content = str(final_msg.get("content") or "").strip()
+    if _contains_dsml_markup(final_content):
+        logger.warning("最终汇总阶段检测到 DeepSeek DSML 标签泄露，执行剥离拦截")
+        cleaned = _strip_dsml_markup(final_content)
+        if len(cleaned) < 40:
+            raise LlmClientError("LLM 最终汇总包含未解析 DSML 标签且正文过短，已拦截并降级")
+        final_content = cleaned
     if not final_content:
         raise LlmClientError("LLM 最终汇总返回空文本")
 
@@ -1081,11 +1150,30 @@ def _run_rule_tool_chat(db: Session, payload: CopilotChatRequest) -> CopilotChat
             f"- **首要缺陷**：{top_def.defect_name_zh if top_def else '暂无非好评缺陷聚类'}\n"
             f"- **在途告警数**：当前活跃告警 **{s.active_alert_count}** 条{comp_section}"
         )
+        # 若用户明确要求生成/派发工单，兜底规则引擎同样生成待确认工单草稿
+        if any(k in msg_lower for k in ("工单", "派发", "建单", "草拟", "ticket")):
+            sku_alerts = list_alerts(db, sku_id=target_sku, limit=1)
+            linked_alert_id = sku_alerts[0].alert_id if sku_alerts else None
+            defect_text = top_def.defect_name_zh if top_def else "综合口碑/经营风险"
+            suggested_ticket = TicketCreateRequest(
+                sku_id=s.sku_id,
+                alert_id=linked_alert_id,
+                issue_description=f"{s.sku_id}（{s.title}）差评率 {neg_pct}，首要缺陷聚焦：{defect_text}",
+                recommended_action=f"围绕【{defect_text}】在 24 小时内安排抽检、复核详情页表述并跟进买家安抚与库存止损。",
+                priority="high" if ((s.negative_rate or 0) >= 0.4 or s.active_alert_count > 0) else "medium",
+                owner_role="supply_chain"
+                if (top_def and top_def.defect_label in ("packaging_damage", "quality_material", "heating_safety", "battery_power"))
+                else "operations",
+                agent_suggestion=f"由规则兜底引擎基于 {s.sku_id} 实时差评与缺陷数据生成，待人工确认后落库。",
+                agent_model_version="fde-copilot-tool-v2.0",
+                data_source="agent_action",
+            )
         return CopilotChatResponse(
             mode="rule_tool_grounded",
             reply_markdown=reply,
             tools_invoked=tools_invoked,
             citations=citations,
+            suggested_ticket_payload=suggested_ticket,
         )
 
     # 场景 E：明确询问实时告警列表
