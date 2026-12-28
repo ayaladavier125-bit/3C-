@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { Sparkles, X } from 'lucide-vue-next'
+import { X } from 'lucide-vue-next'
 import AppleSideDock from '@/components/AppleSideDock.vue'
 import CopilotPanel from '@/components/CopilotPanel.vue'
 import { useCopilotStore } from '@/stores/copilot'
@@ -12,13 +12,31 @@ const copilot = useCopilotStore()
 const apiHealthy = ref<boolean | null>(null)
 const dbName = ref('amazon_3c_dss')
 
+async function syncGlobalBadges() {
+  try {
+    const [alerts, tickets] = await Promise.all([
+      api.getAlerts().catch(() => null),
+      api.getTickets().catch(() => null),
+    ])
+    if (alerts) {
+      copilot.activeAlertCount = alerts.filter((a) => a.status !== 'resolved').length
+    }
+    if (tickets) {
+      copilot.openTicketCount = tickets.filter(
+        (t) => t.status !== 'closed' && (t.status === 'pending' || t.human_confirmation_status === 'unreviewed'),
+      ).length
+    }
+  } catch {
+    // 忽略局部徽标刷新失败
+  }
+}
+
 async function checkHealth() {
   try {
     const res = await api.getHealth()
     apiHealthy.value = res.status === 'ok'
     dbName.value = res.database
-    const alerts = await api.getAlerts()
-    copilot.activeAlertCount = alerts.filter((a) => a.status !== 'resolved').length
+    await syncGlobalBadges()
   } catch {
     apiHealthy.value = false
   }
@@ -35,6 +53,8 @@ function handleKeydown(e: KeyboardEvent) {
   }
 }
 
+watch(() => copilot.dataVersion, syncGlobalBadges)
+
 onMounted(() => {
   checkHealth()
   window.addEventListener('keydown', handleKeydown)
@@ -46,13 +66,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-screen w-full ambient-canvas relative overflow-x-hidden">
+  <!-- 使用 overflow-x-clip 避免破坏子页面 position: sticky -->
+  <div class="min-h-screen w-full ambient-canvas relative overflow-x-clip">
     <!-- 左侧垂直悬浮液态玻璃 Apple Dock -->
     <AppleSideDock :api-healthy="apiHealthy" :db-name="dbName" />
 
-    <!-- 主内容区域：解放完整宽屏视野，左侧留出悬浮 Dock 呼吸安全区 -->
-    <main class="min-h-screen w-full pl-[104px] pr-6 md:pr-12 py-8">
-      <div class="mx-auto max-w-[1360px]">
+    <!-- 主内容区域：宽屏友好容器，移除右下角悬浮遮挡物，释放完整视野 -->
+    <main class="min-h-screen w-full pl-[96px] pr-5 md:pr-8 py-5">
+      <div class="mx-auto max-w-[1540px]">
         <router-view v-slot="{ Component }">
           <transition name="page-fade" mode="out-in">
             <component :is="Component" />
@@ -61,24 +82,7 @@ onBeforeUnmount(() => {
       </div>
     </main>
 
-    <!-- 右下角极精致液态玻璃 AI 副驾驶悬浮胶囊（去掉冗余按键符号） -->
-    <transition name="page-fade">
-      <button
-        v-if="route.name !== 'copilot' && !copilot.drawerOpen"
-        type="button"
-        @click="copilot.toggleDrawer(true)"
-        class="fixed bottom-6 right-7 z-30 liquid-glass flex items-center gap-2.5 rounded-full py-2.5 pl-3.5 pr-5 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_42px_-10px_rgba(0,113,227,0.28)]"
-      >
-        <span
-          class="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-b from-[#0A84FF] to-[#0071E3] text-white shadow-[0_4px_12px_rgba(0,113,227,0.4)]"
-        >
-          <Sparkles class="h-3.5 w-3.5" />
-        </span>
-        <span class="text-[14px] font-medium text-slate-900">AI 副驾驶</span>
-      </button>
-    </transition>
-
-    <!-- 右侧滑出液态玻璃 AI 副驾驶抽屉（方案 1A） -->
+    <!-- 右侧滑出液态玻璃 AI 副驾驶抽屉 -->
     <transition name="backdrop-fade">
       <div
         v-if="route.name !== 'copilot' && copilot.drawerOpen"
@@ -90,13 +94,14 @@ onBeforeUnmount(() => {
     <transition name="drawer-slide">
       <div
         v-if="route.name !== 'copilot' && copilot.drawerOpen"
-        class="fixed top-4 right-4 bottom-4 z-50 w-[calc(100vw-32px)] max-w-[450px] liquid-glass rounded-[26px] overflow-hidden flex flex-col"
+        class="fixed top-4 right-4 bottom-4 z-50 w-[calc(100vw-32px)] liquid-glass rounded-[24px] overflow-hidden flex flex-col transition-[max-width] duration-300 ease-out"
+        :class="copilot.drawerWide ? 'max-w-[900px]' : 'max-w-[580px]'"
       >
         <button
           type="button"
           @click="copilot.toggleDrawer(false)"
           aria-label="关闭 AI 副驾驶"
-          class="absolute top-4 right-4 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-slate-900/[0.05] text-slate-500 hover:bg-slate-900/[0.1] hover:text-slate-900 transition"
+          class="absolute top-4 right-4 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-600 hover:bg-slate-900/[0.12] hover:text-slate-950 transition"
         >
           <X class="h-4 w-4" />
         </button>

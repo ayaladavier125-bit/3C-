@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   ArrowUp,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Copy,
+  Maximize2,
+  Minimize2,
   RotateCcw,
   Sparkles,
   Wrench,
@@ -18,7 +21,13 @@ defineProps<{
   fullMode?: boolean
 }>()
 
+const router = useRouter()
 const store = useCopilotStore()
+
+function jumpToDispatchedTicket(ticketId: string) {
+  store.toggleDrawer(false)
+  router.push({ path: '/tickets', query: { id: ticketId } })
+}
 const inputText = ref('')
 const scrollBox = ref<HTMLDivElement | null>(null)
 const copiedMsgId = ref<string | null>(null)
@@ -110,15 +119,28 @@ watch(
         </div>
       </div>
 
-      <button
-        v-if="store.messages.length > 0"
-        type="button"
-        @click="store.clearConversation()"
-        title="清空当前对话"
-        class="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-[12px] font-medium text-slate-500 transition hover:bg-slate-900/[0.05] hover:text-slate-900"
-      >
-        <RotateCcw class="h-3.5 w-3.5" /> 新对话
-      </button>
+      <div class="flex items-center gap-1.5">
+        <button
+          v-if="store.messages.length > 0"
+          type="button"
+          @click="store.clearConversation()"
+          title="清空当前对话"
+          class="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-[12px] font-medium text-slate-500 transition hover:bg-slate-900/[0.05] hover:text-slate-900"
+        >
+          <RotateCcw class="h-3.5 w-3.5" /> 新对话
+        </button>
+
+        <button
+          v-if="!fullMode"
+          type="button"
+          @click="store.toggleDrawerWide()"
+          :title="store.drawerWide ? '切回标准宽度' : '加宽面板以便阅读宽表格'"
+          class="hidden sm:inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-900/[0.06] hover:text-slate-900"
+        >
+          <Minimize2 v-if="store.drawerWide" class="h-3.5 w-3.5" />
+          <Maximize2 v-else class="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
 
     <!-- 对话主区域 -->
@@ -299,21 +321,26 @@ watch(
           <!-- 普通 Markdown 回答 -->
           <div
             v-else
-            class="rounded-2xl border border-slate-900/[0.06] bg-white/95 px-4 py-3.5 text-[14px] text-slate-700 md-prose shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]"
+            class="rounded-2xl border border-slate-900/[0.06] bg-white/95 px-4 py-3.5 text-[14px] text-slate-700 md-prose shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)] overflow-hidden"
             v-html="renderMarkdown(msg.text)"
           ></div>
 
           <!-- 一键派发整改工单 -->
           <div v-if="msg.suggestedTicket" class="pt-0.5">
-            <div
+            <button
               v-if="msg.dispatchedTicket"
-              class="flex items-center gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/90 px-4 py-3 text-[13.5px] text-emerald-800"
+              type="button"
+              @click="jumpToDispatchedTicket(msg.dispatchedTicket.ticket_id)"
+              class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/90 px-4 py-3 text-[13.5px] text-emerald-800 transition hover:bg-emerald-100/80"
             >
-              <CheckCircle2 class="h-4 w-4 shrink-0 text-[#10B981]" />
-              <span>
-                已派发工单 <span class="font-mono font-medium">{{ msg.dispatchedTicket.ticket_id }}</span>
+              <span class="flex items-center gap-2">
+                <CheckCircle2 class="h-4 w-4 shrink-0 text-[#10B981]" />
+                <span>
+                  已派发工单 <span class="font-mono font-medium">{{ msg.dispatchedTicket.ticket_id }}</span>
+                </span>
               </span>
-            </div>
+              <span class="text-[12.5px] font-medium text-[#047857]">查看高亮 →</span>
+            </button>
             <button
               v-else
               type="button"

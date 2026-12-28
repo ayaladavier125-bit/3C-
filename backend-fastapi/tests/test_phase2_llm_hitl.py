@@ -306,6 +306,56 @@ class TestPhase2ToolRegistrationAndLlmLoop(unittest.TestCase):
         finally:
             db.close()
 
+    def test_dsml_raw_tool_markup_is_intercepted_and_never_leaked(self) -> None:
+        """若 DeepSeek 将内部 < | | DSML | | calls> 泄露进 content，必须拦截或剥离，绝不展示给前端。"""
+        db = SessionLocal()
+        try:
+            leaked_content = (
+                "数据已齐备。现在为 SIM-002 生成整改工单草稿。\n"
+                "< | | DSML | | calls>\n"
+                '< | | DSML | | invoke name="create_action_ticket">\n'
+                '< | | DSML | | parameter name="sku_id" string="true">SIM-002</ | | DSML | | parameter>\n'
+            )
+
+            def dsml_handler(request: httpx.Request) -> httpx.Response:
+                return httpx.Response(
+                    200,
+                    json={
+                        "choices": [
+                            {
+                                "message": {
+                                    "role": "assistant",
+                                    "content": leaked_content,
+                                }
+                            }
+                        ]
+                    },
+                )
+
+            cfg = Settings(
+                llm_api_base_url="https://mock-llm.local/v1",
+                llm_api_key="sk-test-valid-mock",
+                llm_model="deepseek-chat",
+            )
+
+            async def _run():
+                async with httpx.AsyncClient(
+                    transport=httpx.MockTransport(dsml_handler)
+                ) as client:
+                    return await chat_with_copilot(
+                        db,
+                        CopilotChatRequest(message="分析 SIM-002 差评原因并生成工单", sku_id="SIM-002"),
+                        settings=cfg,
+                        http_client=client,
+                    )
+
+            res = asyncio.run(_run())
+            self.assertNotIn("DSML", res.reply_markdown)
+            self.assertNotIn("< | |", res.reply_markdown)
+            self.assertEqual(res.mode, "rule_tool_grounded")
+        finally:
+            db.close()
+
 
 class TestPhase2AntiHallucination12Questions(unittest.TestCase):
     """使用 12 个典型问题实测副驾驶，核对数字与页面接口 100% 一致，无编造幻觉。"""
