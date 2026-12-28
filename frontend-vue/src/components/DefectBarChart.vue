@@ -20,15 +20,16 @@ const maxCount = computed(() => Math.max(1, ...topItems.value.map((i) => i.revie
       :title="`${item.defect_name_zh}：共 ${item.review_count} 条`"
       class="space-y-2"
     >
-      <div class="flex items-center justify-between text-[14px]">
+      <div class="flex items-center justify-between text-[14.5px]">
         <div class="flex items-center gap-2.5 min-w-0">
           <span
-            class="h-2 w-2 rounded-full shrink-0"
+            class="h-2.5 w-2.5 rounded-full shrink-0"
             :class="item.high_risk_count > 0 ? 'bg-[#E5484D]' : 'bg-[#0071E3]'"
           ></span>
-          <span class="text-slate-800 truncate">{{ shortDefectLabel(item.defect_name_zh) }}</span>
+          <span class="font-medium text-slate-800 truncate">{{ shortDefectLabel(item.defect_name_zh) }}</span>
+          <span class="text-[12.5px] text-slate-500 shrink-0 tabular-nums">({{ item.review_count }}条)</span>
         </div>
-        <span class="font-medium text-slate-900 tabular-nums shrink-0">
+        <span class="font-semibold text-slate-950 tabular-nums shrink-0">
           {{ (item.ratio * 100).toFixed(1) }}%
         </span>
       </div>

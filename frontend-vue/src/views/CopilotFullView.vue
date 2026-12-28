@@ -60,23 +60,23 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex h-[calc(100vh-64px)] flex-col gap-6">
+  <div class="workspace-shell">
     <header class="flex shrink-0 flex-wrap items-center justify-between gap-3">
       <h1 class="page-heading">AI 工作台</h1>
 
       <span
-        class="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-[13px] font-medium text-slate-600 ring-1 ring-slate-900/[0.07]"
+        class="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-1.5 text-[13.5px] font-medium text-slate-700 ring-1 ring-slate-900/[0.08]"
       >
-        <ShieldCheck class="h-4 w-4 text-[#10B981]" />
+        <ShieldCheck class="h-4 w-4 text-[#059669]" />
         <span>受控数据实证模式</span>
       </span>
     </header>
 
-    <div class="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-12">
+    <div class="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-12">
       <!-- 左侧：演示剧本与可折叠受控工具 -->
-      <section class="space-y-5 overflow-y-auto pr-1 lg:col-span-5">
+      <section class="space-y-4 overflow-y-auto pr-1 lg:col-span-5">
         <div class="surface-card p-6 space-y-4">
-          <h2 class="card-heading">快捷场景</h2>
+          <h2 class="card-heading">高频经营诊断场景</h2>
 
           <div class="space-y-3">
             <button
@@ -85,15 +85,15 @@ onMounted(async () => {
               type="button"
               @click="s.action"
               :disabled="copilot.loading"
-              class="group w-full cursor-pointer rounded-2xl border border-slate-900/[0.06] bg-[#F8F9FB] p-4 text-left transition hover:border-[#0071E3]/35 hover:bg-white hover:shadow-[0_10px_24px_-10px_rgba(0,113,227,0.16)] disabled:opacity-50"
+              class="group w-full cursor-pointer rounded-2xl border border-slate-900/[0.07] bg-[#F8FAFC] p-4.5 text-left transition hover:border-[#0071E3]/40 hover:bg-white hover:shadow-[0_10px_24px_-10px_rgba(0,113,227,0.16)] disabled:opacity-50"
             >
               <div class="flex items-center justify-between">
-                <span class="text-[15px] font-medium text-slate-900">{{ s.title }}</span>
-                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-500 shadow-2xs transition group-hover:bg-[#0071E3] group-hover:text-white">
+                <span class="text-[15.5px] font-semibold text-slate-900">{{ s.title }}</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-600 shadow-2xs transition group-hover:bg-[#0071E3] group-hover:text-white">
                   <Play class="h-3.5 w-3.5 fill-current" />
                 </span>
               </div>
-              <p class="mt-1.5 text-[13px] leading-relaxed text-slate-500">{{ s.desc }}</p>
+              <p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{{ s.desc }}</p>
             </button>
           </div>
         </div>
